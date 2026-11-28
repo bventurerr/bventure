@@ -38,6 +38,8 @@
 
     <link rel="stylesheet" href="css/responsivo.css">
 
+  <link rel="stylesheet" href="css/recomendacoes.css?v=3">
+
     <!-- PWA -->
 
     <link rel="manifest" href="./manifest.json">
@@ -585,9 +587,43 @@
 
                 </div>
 
-            </div>
+          
+
+                <section class="bv-explore-perto">
+                <div class="bv-recomendacoes-titulo">
+                    
+                    <h2>
+                        <svg
+                            class="bv-heroicon"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M12 21s7-5.25 7-12a7 7 0 1 0-14 0c0 6.75 7 12 7 12Z"
+                            />
+                            <circle cx="12" cy="9" r="2.5" />
+                        </svg>
+
+                        Explore perto de você
+                    </h2>
+
+                    <p>Descubra os pontos turísticos mais próximos!</p>
+                </div>
+
+                <div
+                    id="recomendacoesProximas"
+                    class="bv-recomendacoes-lista"
+                ></div>
+            </section>
+
+             </div> <!-- Fecha .inicio -->
 
         </section>
+
+
+       
+
 
 
         <!-- =================================================
@@ -1074,6 +1110,11 @@
             RECOMPENSAS
         ====================================================== -->
 
+        
+        <!-- =====================================================
+            BVENTURE — TELA DE RECOMPENSAS
+        ===================================================== -->
+
         <section
             class="tela tela-recompensas"
             data-tela="recompensas"
@@ -1081,119 +1122,175 @@
 
             <div class="recompensas-container">
 
-
                 <!-- CABEÇALHO -->
 
                 <header class="recompensas-cabecalho">
 
                     <span class="recompensas-etiqueta">
-                        BENEFÍCIOS
+                        BENEFÍCIOS EXCLUSIVOS
                     </span>
 
-                    <h1>
-                        Recompensas
-                    </h1>
+                    <h1>Recompensas</h1>
 
+                    <p class="recompensas-descricao">
+                        Explore Boa Vista, desbloqueie pontos
+                        turísticos e aproveite benefícios
+                        especiais dos nossos parceiros.
+                    </p>
 
                 </header>
 
 
-                <!-- EM BREVE -->
+                <!-- RECOMPENSA BOM CAFÉ -->
 
-                <section class="recompensas-em-breve">
+                <article class="recompensa-card">
 
+                    <!-- IMAGEM / DESTAQUE -->
 
-                    <!-- ÍCONE -->
+                    <div class="recompensa-card-destaque">
 
-                    <div class="recompensas-em-breve-ilustracao">
+                        <span class="recompensa-parceiro">
+                            PARCEIRO BVENTURE
+                        </span>
 
-                        <div class="recompensas-em-breve-icone">
+                        <div class="recompensa-desconto">
 
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                aria-hidden="true"
-                            >
+                            <strong>15%</strong>
 
-                                <rect
-                                    x="3"
-                                    y="8"
-                                    width="18"
-                                    height="13"
-                                    rx="2"
-                                />
-
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M12 8v13"
-                                />
-
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M3 12h18"
-                                />
-
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M12 8H8.5A2.5 2.5 0 1 1 11 5.5L12 8Z"
-                                />
-
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M12 8h3.5A2.5 2.5 0 1 0 13 5.5L12 8Z"
-                                />
-
-                            </svg>
+                            <span>DE DESCONTO</span>
 
                         </div>
 
+                        <div class="recompensa-estabelecimento">
 
-                        <!-- DETALHES DECORATIVOS -->
+                            <span>BENEFÍCIO EXCLUSIVO</span>
 
-                        <span class="recompensas-ponto ponto-1"></span>
-                        <span class="recompensas-ponto ponto-2"></span>
-                        <span class="recompensas-ponto ponto-3"></span>
+                            <h2>Bom Café</h2>
+
+                        </div>
 
                     </div>
 
 
-                    <!-- CARD -->
+                    <!-- INFORMAÇÕES -->
 
-                    <div class="recompensas-em-breve-card">
+                    <div class="recompensa-card-conteudo">
 
-                        <span class="recompensas-em-breve-etiqueta">
-                            EM BREVE
-                        </span>
+                        <div class="recompensa-card-topo">
 
-                        <h2>
-                            Recompensas a caminho
-                        </h2>
+                            <span
+                                class="recompensa-status"
+                                id="recompensaBomCafeStatus"
+                                data-status="carregando"
+                            >
+                                Verificando...
+                            </span>
 
-                        <p>
-                            Estamos preparando novos benefícios
-                            para tornar suas explorações ainda
-                            mais especiais.
+                            <span class="recompensa-categoria">
+                                Gastronomia
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            Uma pausa especial na sua aventura!
+                        </h3>
+
+                        <p class="recompensa-texto">
+
+                            Desbloqueie pelo menos um ponto
+                            turístico de Boa Vista e ganhe
+                            acesso a um voucher exclusivo
+                            de 15% de desconto na Bom Café.
+
                         </p>
 
 
-                        <div class="recompensas-em-breve-aviso">
+                        <!-- REQUISITO -->
 
-                            <span></span>
+                                                
+                        <div class="recompensa-requisito">
 
-                            Em breve, novas recompensas estarão
-                            disponíveis por aqui.
+                            <span class="recompensa-requisito-icone">
+                                ★
+                            </span>
+
+                            <div>
+                                <strong>
+                                    Como liberar
+                                </strong>
+
+                                <p id="recompensaBomCafeRequisito">
+                                    Explore 1 ponto turístico para liberar.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- BOTÃO -->
+
+                        <button
+                            type="button"
+                            class="recompensa-botao"
+                            id="recompensaBomCafeBotao"
+                            disabled
+                        >
+                            Verificando recompensa...
+                        </button>
+
+
+                        <!-- FEEDBACK -->
+
+                        <p
+                            class="recompensa-feedback"
+                            id="recompensaBomCafeFeedback"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+
+
+                        <!-- VOUCHER EMITIDO -->
+
+                        <div
+                            class="recompensa-voucher"
+                            id="recompensaBomCafeVoucher"
+                            hidden
+                        >
+
+                            <div class="recompensa-voucher-topo">
+
+                                <span>
+                                    SEU VOUCHER BVENTURE
+                                </span>
+
+                                <strong>
+                                    BOM CAFÉ
+                                </strong>
+
+                            </div>
+
+                            <div class="recompensa-voucher-desconto">
+                                15% OFF
+                            </div>
+
+                            <p id="recompensaBomCafeVoucherTexto">
+                                Seu voucher foi emitido.
+                            </p>
+
+                            <div
+                                class="recompensa-voucher-codigo"
+                                id="recompensaBomCafeCodigo"
+                            >
+                                Voucher vinculado à sua conta
+                            </div>
 
                         </div>
 
                     </div>
 
-                </section>
+                </article>
 
 
             </div>
@@ -1869,6 +1966,49 @@
                     </button>
 
 
+        <!-- AVALIAR O BVENTURE -->
+
+        <button
+            type="button"
+            class="perfil-opcao"
+            id="botaoAvaliarBventure"
+        >
+            <div class="perfil-opcao-icone">
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#BAFF45"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>
+                </svg>
+            </div>
+
+            <div class="perfil-opcao-texto">
+                <strong>Deixe uma avaliação</strong>
+                <span>Compartilhe sua experiência com o BVenture</span>
+            </div>
+
+            <svg
+                class="perfil-opcao-seta"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m9 18 6-6-6-6"
+                />
+            </svg>
+        </button>
+
+
                     <!-- SAIR -->
 
                     <button
@@ -2369,9 +2509,127 @@
 
 </div>
 
+
+<!-- ==========================================
+     BVENTURE — POPUP DE AVALIAÇÃO
+========================================== -->
+
+<div
+    class="bv-avaliacao-overlay"
+    id="avaliacaoModal"
+    aria-hidden="true"
+>
+    <div
+        class="bv-avaliacao-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="avaliacaoTitulo"
+    >
+        <button
+            type="button"
+            class="bv-avaliacao-fechar"
+            id="fecharAvaliacao"
+            aria-label="Fechar avaliação"
+        >×</button>
+
+        <span class="bv-avaliacao-etiqueta">
+            SUA OPINIÃO IMPORTA
+        </span>
+
+        <h2 id="avaliacaoTitulo">
+            Avalie sua aventura!
+        </h2>
+
+        <p class="bv-avaliacao-descricao">
+            Como está sendo sua experiência com o BVenture?
+        </p>
+
+        <form id="formAvaliacaoBventure">
+
+            <div
+                class="bv-avaliacao-estrelas"
+                id="avaliacaoEstrelas"
+                role="group"
+                aria-label="Avaliação de 1 a 5 estrelas"
+            >
+                <button type="button" data-nota="1" aria-label="1 estrela">★</button>
+                <button type="button" data-nota="2" aria-label="2 estrelas">★</button>
+                <button type="button" data-nota="3" aria-label="3 estrelas">★</button>
+                <button type="button" data-nota="4" aria-label="4 estrelas">★</button>
+                <button type="button" data-nota="5" aria-label="5 estrelas">★</button>
+            </div>
+
+            <p class="bv-avaliacao-nota" id="avaliacaoNotaTexto">
+                Selecione uma nota
+            </p>
+
+            <label for="avaliacaoComentario">
+                Conte sua experiência
+            </label>
+
+            <textarea
+                id="avaliacaoComentario"
+                maxlength="1000"
+                rows="5"
+                placeholder="O que você gostou? O que podemos melhorar?"
+            ></textarea>
+
+            <p class="bv-avaliacao-erro" id="avaliacaoErro" role="alert"></p>
+
+            <button
+                type="submit"
+                class="bv-avaliacao-enviar"
+                id="enviarAvaliacao"
+            >
+                Enviar avaliação
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- ==========================================
+     BVENTURE — AGRADECIMENTO
+========================================== -->
+
+<div
+    class="bv-avaliacao-overlay"
+    id="agradecimentoModal"
+    aria-hidden="true"
+>
+    <div
+        class="bv-avaliacao-card bv-avaliacao-agradecimento"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="agradecimentoTitulo"
+    >
+        <div class="bv-avaliacao-sucesso-icone">✓</div>
+
+        <h2 id="agradecimentoTitulo">
+            Obrigado pela sua avaliação!
+        </h2>
+
+        <p>
+            Sua opinião nos ajuda a transformar cada
+            descoberta em uma aventura ainda melhor.
+            Obrigado por explorar e crescer com o BVenture!
+        </p>
+
+        <button
+            type="button"
+            class="bv-avaliacao-enviar"
+            id="fecharAgradecimento"
+        >
+            Continuar explorando
+        </button>
+    </div>
+</div>
+
+
            <!-- ======================================================
      POPUP — SOBRE O BVENTURE
 ======================================================= -->
+
+
 
 <div class="sobre-modal" id="sobreModal" aria-hidden="true">
 
@@ -2714,6 +2972,153 @@
 
     </nav>
 
+    <!-- =================================================
+         PERMISSÃO DE LOCALIZAÇÃO
+    ================================================== -->
+
+    <div
+        class="localizacao-modal"
+        id="localizacaoModal"
+        aria-hidden="true"
+    >
+
+        <!-- FUNDO -->
+
+        <div
+            class="localizacao-modal-fundo"
+            id="localizacaoModalFundo"
+        ></div>
+
+
+        <!-- CARD -->
+
+        <section
+            class="localizacao-modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="localizacaoTitulo"
+        >
+
+
+            <!-- =========================================
+                 ÍCONE
+            ========================================== -->
+
+            <div class="localizacao-modal-icone">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 21s6-5.686 6-12A6 6 0 1 0 6 9c0 6.314 6 12 6 12Z"
+                    />
+
+                    <circle
+                        cx="12"
+                        cy="9"
+                        r="2"
+                    />
+                </svg>
+
+            </div>
+
+
+            <!-- =========================================
+                 TEXTO
+            ========================================== -->
+
+            <span class="localizacao-modal-etiqueta">
+                EXPLORAÇÃO
+            </span>
+
+
+            <h2 id="localizacaoTitulo">
+                Ative sua localização
+            </h2>
+
+
+            <p class="localizacao-modal-texto">
+                Para explorar Boa Vista e desbloquear
+                locais próximos, o BVenture precisa
+                acessar sua localização durante a exploração.
+            </p>
+
+
+            <!-- =========================================
+                 AÇÕES
+            ========================================== -->
+
+            <div class="localizacao-modal-acoes">
+
+
+                <!-- AGORA NÃO -->
+
+                <button
+                    type="button"
+                    class="localizacao-botao-secundario"
+                    id="negarLocalizacao"
+                >
+                    Agora não
+                </button>
+
+
+                <!-- PERMITIR -->
+
+                <button
+                    type="button"
+                    class="localizacao-botao-principal"
+                    id="permitirLocalizacao"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M12 21s6-5.686 6-12A6 6 0 1 0 6 9c0 6.314 6 12 6 12Z"
+                        />
+
+                        <circle
+                            cx="12"
+                            cy="9"
+                            r="2"
+                        />
+                    </svg>
+
+                    <span>
+                        Permitir localização
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+            <!-- =========================================
+                 AVISO
+            ========================================== -->
+
+            <small class="localizacao-modal-aviso">
+                Sua localização será usada apenas para
+                verificar sua proximidade dos pontos de exploração.
+            </small>
+
+
+        </section>
+
+    </div>
 
 </div>
 
@@ -2722,6 +3127,7 @@
         JAVASCRIPT
     ========================================================= -->
 
+        
     <script src="js/app.js"></script>
 
     <script src="js/navegacao.js"></script>
@@ -2730,20 +3136,29 @@
 
     <script src="js/locais.js"></script>
 
+    <!-- TELA DE CARREGAMENTO -->
+    <script src="js/loading.js"></script>
+
+    <!-- LOCALIZAÇÃO E RECOMENDAÇÕES -->
+    <script src="js/permissao-localizacao.js"></script>
+
+    <script src="js/recomendacoes.js"></script>
+
     <script type="module" src="js/missoes.js"></script>
 
-    <script src="js/recompensas.js"></script>
+    <script type="module" src="js/recompensas.js"></script>
 
     <script src="js/empresas.js"></script>
 
     <script src="js/idiomas.js"></script>
 
-    <script src="js/loading.js"></script>
-
-
     <script type="module" src="js/perfil.js"></script>
 
+    <script type="module" src="js/avaliacoes.js"></script>
+
     <script src="./js/pwa.js"></script>
+
+
 
 </body>
 

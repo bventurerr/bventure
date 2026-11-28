@@ -5760,3 +5760,320 @@ p {
     font-weight: 800 !important;
     text-align: center;
 }
+
+
+/* ==========================================
+   BVENTURE — SISTEMA DE AVALIAÇÃO
+========================================== */
+
+.bv-avaliacao-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 12, 20, 0.82);
+    backdrop-filter: blur(7px);
+}
+
+.bv-avaliacao-overlay.ativo {
+    display: flex;
+}
+
+.bv-avaliacao-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 30px 24px;
+    border: 2px solid #6FDC43;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #073E4D, #031923);
+    box-shadow: 0 8px 0 rgba(111,220,67,.22),
+                0 24px 55px rgba(0,0,0,.45);
+    color: white;
+    text-align: center;
+}
+
+.bv-avaliacao-fechar {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: #A9C5C9;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.bv-avaliacao-etiqueta {
+    display: block;
+    margin-bottom: 9px;
+    color: #BAFF45;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.bv-avaliacao-card h2 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-size: 25px;
+    line-height: 1.2;
+}
+
+.bv-avaliacao-descricao {
+    margin: 0 0 20px;
+    color: #B5D0D5;
+    font-size: 14px;
+}
+
+.bv-avaliacao-estrelas {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.bv-avaliacao-estrelas button {
+    padding: 2px;
+    border: none;
+    background: transparent;
+    color: #637B80;
+    font-size: clamp(34px, 9vw, 43px);
+    cursor: pointer;
+    transition: transform .2s, color .2s;
+}
+
+.bv-avaliacao-estrelas button.selecionada {
+    color: #FFD54A;
+}
+
+.bv-avaliacao-estrelas button:active {
+    transform: scale(1.2);
+}
+
+.bv-avaliacao-nota {
+    margin: 8px 0 24px;
+    color: #BAFF45;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#formAvaliacaoBventure label {
+    display: block;
+    margin-bottom: 10px;
+    color: white;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+#avaliacaoComentario {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid #327C78;
+    border-radius: 13px;
+    outline: none;
+    background: #062D39;
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+#avaliacaoComentario:focus {
+    border-color: #BAFF45;
+}
+
+#avaliacaoComentario::placeholder {
+    color: #91AEB4;
+}
+
+.bv-avaliacao-erro {
+    min-height: 18px;
+    margin: 10px 0;
+    color: #FF9B9B;
+    font-size: 12px;
+}
+
+.bv-avaliacao-enviar {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #BAFF45, #6FDC43);
+    color: #06312D;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.bv-avaliacao-enviar:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.bv-avaliacao-agradecimento {
+    max-width: 350px;
+}
+
+.bv-avaliacao-sucesso-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #BAFF45;
+    color: #06312D;
+    font-size: 36px;
+    font-weight: 900;
+}
+
+.bv-avaliacao-agradecimento p {
+    margin: 12px 0 24px;
+    color: #B5D0D5;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.bv-avaliacao-overlay.ativo {
+    display: flex !important;
+    z-index: 99999 !important;
+}
+
+
+/* ==========================================
+   BVENTURE — ANIMAÇÃO DOS POP-UPS
+========================================== */
+
+.bv-avaliacao-overlay {
+    display: flex !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.bv-avaliacao-overlay.ativo {
+    display: flex !important;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.bv-avaliacao-overlay .bv-avaliacao-card {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bv-avaliacao-overlay.ativo .bv-avaliacao-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bv-avaliacao-overlay,
+    .bv-avaliacao-overlay .bv-avaliacao-card {
+        transition: none;
+    }
+}
+
+
+/* ==========================================
+   CORREÇÃO — POPUPS BVENTURE
+========================================== */
+
+.bv-avaliacao-overlay {
+    display: flex !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.bv-avaliacao-overlay.ativo {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+.bv-avaliacao-overlay .bv-avaliacao-card {
+    opacity: 0;
+    transform: translateY(15px) scale(0.96);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.bv-avaliacao-overlay.ativo .bv-avaliacao-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+
+/* ==========================================
+   BVENTURE — TRANSIÇÃO SUAVE DOS POP-UPS
+========================================== */
+
+.bv-avaliacao-overlay {
+    display: flex !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 350ms ease,
+        visibility 350ms ease;
+}
+
+.bv-avaliacao-overlay.ativo {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+/* Animação do cartão */
+
+.bv-avaliacao-overlay .bv-avaliacao-card {
+    opacity: 0;
+    transform: translateY(25px) scale(0.94);
+
+    transition:
+        opacity 400ms ease,
+        transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bv-avaliacao-overlay.ativo .bv-avaliacao-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+    .bv-avaliacao-overlay,
+    .bv-avaliacao-overlay .bv-avaliacao-card {
+        transition: none;
+    }
+}
+
+
+/* Título do pop-up de avaliação */
+#avaliacaoModal .bv-avaliacao-card h2 {
+    font-family: 'Baloo 2', cursive !important;
+    font-weight: 700;
+}

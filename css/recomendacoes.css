@@ -1,0 +1,540 @@
+
+/* ==================================================
+   BVENTURE — CARROSSEL DE RECOMENDAÇÕES
+   VISUAL ATUALIZADO
+================================================== */
+
+.bv-explore-perto {
+    width: 100%;
+    min-width: 0;
+    margin: 22px 0 28px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* ==================================================
+   TÍTULO DA SEÇÃO
+================================================== */
+
+.bv-recomendacoes-titulo {
+    margin-bottom: 17px;
+}
+
+.bv-recomendacoes-titulo h2 {
+    margin: 0 0 6px;
+
+    font-family: "Baloo 2", sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.4px;
+
+    color: #ffffff;
+}
+
+.bv-recomendacoes-titulo p {
+    margin: 0;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: #C7DDDD;
+}
+
+/* ==================================================
+   CARROSSEL HORIZONTAL
+================================================== */
+
+.bv-recomendacoes-lista {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+
+    gap: 14px;
+
+    width: 100%;
+    max-width: 100%;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    padding: 4px 2px 14px;
+}
+
+.bv-recomendacoes-lista::-webkit-scrollbar {
+    display: none;
+}
+
+/* ==================================================
+   CARD PRINCIPAL
+================================================== */
+
+.bv-recomendacao-card {
+    box-sizing: border-box;
+
+    flex: 0 0 94%;
+    width: 94%;
+    min-width: 0;
+    max-width: 420px;
+
+    scroll-snap-align: start;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    gap: 15px;
+    padding: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #064451 0%,
+        #063442 50%,
+        #031923 100%
+    );
+
+    border: 3px solid #6FDC43;
+    border-radius: 23px;
+
+    color: #ffffff;
+    text-decoration: none;
+
+    box-shadow:
+        0 6px 0 rgba(111, 220, 67, 0.25),
+        0 12px 25px rgba(0, 0, 0, 0.22);
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+@media (hover: hover) {
+    .bv-recomendacao-card:hover {
+        border-color: #BAFF45;
+
+        box-shadow:
+            0 7px 0 rgba(111, 220, 67, 0.32),
+            0 16px 30px rgba(0, 0, 0, 0.28);
+    }
+}
+
+/* ==================================================
+   IMAGEM DO PONTO TURÍSTICO
+================================================== */
+
+.bv-recomendacao-card img {
+    display: block;
+
+    width: 110px;
+    height: 112px;
+
+    min-width: 110px;
+    max-width: 110px;
+
+    flex: 0 0 110px;
+
+    object-fit: cover;
+
+    border: 2px solid rgba(186, 255, 69, 0.30);
+    border-radius: 16px;
+
+    background: #104956;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.22);
+}
+
+/* ==================================================
+   INFORMAÇÕES DO CARD
+================================================== */
+
+.bv-recomendacao-conteudo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-width: 0;
+}
+
+/* NOME DO LOCAL */
+
+.bv-recomendacao-conteudo strong {
+    display: -webkit-box;
+
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+
+    margin: 0;
+
+    font-family: "Baloo 2", sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.15;
+
+    color: #ffffff;
+}
+
+/* DISTÂNCIA */
+
+.bv-recomendacao-conteudo span {
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+
+    padding: 6px 10px;
+
+    border: 1px solid rgba(186, 255, 69, 0.35);
+    border-radius: 10px;
+
+    background: rgba(186, 255, 69, 0.09);
+
+    color: #BAFF45;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* ==================================================
+   BOTÃO VER NO MAPA
+================================================== */
+
+.bv-recomendacao-conteudo .bv-recomendacao-explorar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 42px;
+
+    padding: 9px 15px;
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 13px;
+
+    background: linear-gradient(
+        90deg,
+        #BAFF45,
+        #6FDC43
+    );
+
+    color: #031923 !important;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1.2;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 4px 0 rgba(111, 220, 67, 0.30);
+
+    transition:
+        filter 0.2s ease,
+        transform 0.2s ease;
+}
+
+@media (hover: hover) {
+    .bv-recomendacao-conteudo
+    .bv-recomendacao-explorar:hover {
+        filter: brightness(1.07);
+        transform: translateY(-2px);
+    }
+}
+
+/* ==================================================
+   INDICADORES DO CARROSSEL
+================================================== */
+
+.bv-recomendacoes-indicadores {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.bv-recomendacoes-indicadores span {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 20px;
+
+    background: rgba(199, 221, 221, 0.30);
+
+    transition:
+        width 0.25s ease,
+        background 0.25s ease;
+}
+
+.bv-recomendacoes-indicadores span.ativo {
+    width: 26px;
+
+    background: #BAFF45;
+}
+
+/* ==================================================
+   MENSAGENS DE LOCALIZAÇÃO
+================================================== */
+
+.bv-recomendacoes-mensagem {
+    color: #C7DDDD;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    padding: 17px;
+
+    text-align: center;
+}
+
+/* ==================================================
+   BOTÃO ATIVAR LOCALIZAÇÃO
+================================================== */
+
+.bv-recomendacoes-botao {
+    padding: 12px 17px;
+
+    border: 2px solid #BAFF45;
+    border-radius: 14px;
+
+    background: rgba(186, 255, 69, 0.12);
+
+    color: #BAFF45;
+
+    font-family: "Nunito", sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+@media (hover: hover) {
+    .bv-recomendacoes-botao:hover {
+        background: rgba(186, 255, 69, 0.20);
+        transform: translateY(-2px);
+    }
+}
+
+/* ==================================================
+   RESPONSIVIDADE — CELULARES PEQUENOS
+================================================== */
+
+@media (max-width: 380px) {
+    .bv-recomendacao-card {
+        flex-basis: 96%;
+        width: 96%;
+
+        gap: 11px;
+        padding: 11px;
+
+        border-radius: 19px;
+    }
+
+    .bv-recomendacao-card img {
+        width: 88px;
+        height: 95px;
+
+        min-width: 88px;
+        max-width: 88px;
+
+        flex-basis: 88px;
+
+        border-radius: 12px;
+    }
+
+    .bv-recomendacao-conteudo {
+        gap: 7px;
+    }
+
+    .bv-recomendacao-conteudo strong {
+        font-size: 14px;
+    }
+
+    .bv-recomendacao-conteudo span {
+        font-size: 11px;
+        padding: 5px 8px;
+    }
+
+    .bv-recomendacao-conteudo
+    .bv-recomendacao-explorar {
+        min-height: 37px;
+
+        padding: 7px 11px;
+
+        font-size: 11px;
+    }
+}
+
+/* ==================================================
+   ACESSIBILIDADE
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .bv-recomendacao-card,
+    .bv-recomendacoes-indicadores span,
+    .bv-recomendacao-explorar {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ==========================================
+   BVENTURE — AJUSTES FINAIS DOS CARDS
+========================================== */
+
+/* DISTÂNCIA: APENAS UMA CAIXA */
+
+.bv-recomendacao-conteudo > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    width: fit-content;
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+
+    background: transparent;
+    box-shadow: none;
+
+    color: #BAFF45;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* Evita que elementos internos criem outra caixa */
+.bv-recomendacao-conteudo > span span {
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* BOTÃO MENOR */
+
+.bv-recomendacao-conteudo .bv-recomendacao-explorar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+    min-height: 0;
+
+    gap: 7px;
+    padding: 8px 12px;
+
+    border: 1px solid #6FDC43;
+    border-radius: 11px;
+
+    background: linear-gradient(
+        90deg,
+        #BAFF45,
+        #6FDC43
+    );
+
+    color: #FFFFFF !important;
+
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1.2;
+
+    box-shadow:
+        0 3px 0 rgba(111, 220, 67, 0.25);
+}
+
+/* TEXTO DENTRO DO BOTÃO */
+
+.bv-recomendacao-conteudo
+.bv-recomendacao-explorar span {
+    color: #FFFFFF !important;
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: inherit;
+}
+
+/* SETA DO BOTÃO */
+
+.bv-recomendacao-explorar svg {
+    width: 16px;
+    height: 16px;
+    color: #FFFFFF;
+    stroke: currentColor;
+}
+
+
+/* ==========================================
+   BVENTURE — ÍCONE EXPLORE PERTO DE VOCÊ
+========================================== */
+
+.bv-recomendacoes-titulo h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Ícone de localização */
+
+.bv-recomendacoes-titulo .bv-heroicon {
+    display: block;
+
+    width: 24px !important;
+    height: 24px !important;
+
+    min-width: 24px;
+    min-height: 24px;
+
+    max-width: 24px;
+    max-height: 24px;
+
+    flex: 0 0 24px;
+
+    fill: none !important;
+    stroke: #BAFF45 !important;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Garante que o desenho não fique preto */
+
+.bv-recomendacoes-titulo .bv-heroicon path,
+.bv-recomendacoes-titulo .bv-heroicon circle {
+    fill: none !important;
+    stroke: #BAFF45 !important;
+    stroke-width: 2;
+}
+

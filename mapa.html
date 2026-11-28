@@ -61,6 +61,9 @@
         rel="stylesheet"
         href="css/conexao.css"
     >
+
+   <link rel="stylesheet" href="css/recomendacoes.css?v=3">
+
 </head>
 
 
@@ -168,9 +171,24 @@
         </header>
 
 
+
+        
+
         <!-- =============================================
              INFORMAÇÃO INFERIOR
         ============================================== -->
+
+        <section class="bv-explore-perto">
+            <div class="bv-recomendacoes-titulo">
+                <h2>🧭 Lugares próximos</h2>
+                <p>Explore os pontos turísticos ao seu redor.</p>
+            </div>
+
+            <div
+                id="recomendacoesProximas"
+                class="bv-recomendacoes-lista"
+            ></div>
+        </section>
 
         <section class="mapa-status">
 
@@ -1207,6 +1225,8 @@
     <script src="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.js"></script>
 
     <script src="js/locais.js"></script>
+
+    <script src="js/recomendacoes.js"></script>
     <script src="js/idiomas.js"></script>
     <script src="js/loading.js"></script>
     <script src="js/conexao.js"></script>

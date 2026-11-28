@@ -1,792 +1,534 @@
-/* =========================================================
-   BVENTURE
-   SISTEMA DE RECOMPENSAS
-========================================================= */
-
 
 /* =========================================================
-   RECOMPENSAS DE TESTE
+   BVENTURE — RECOMPENSAS
+   PARCEIRO: BOM CAFÉ
+   DESCONTO: 15%
 
-   Depois podemos trocar pelos benefícios
-   e empresas reais.
+   Firebase Auth + Firestore + Google Apps Script
 ========================================================= */
 
-const recompensasBVenture = [
+import { auth, db } from "./firebase.js";
 
-    {
-        id: "recompensa-1",
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 
-        locais: 1,
+import {
+  doc,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
 
-        titulo: "5% de desconto",
+/* =========================================================
+   CONFIGURAÇÃO
+========================================================= */
 
-        empresa: "Café Aventura"
-    },
+// COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT.
+// Ela deve terminar em /exec.
 
-    {
-        id: "recompensa-2",
+const APPS_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbzfkXYr6j12SqIMitzTVKvOuCjT0tvKBLLd3E1M8v3wWo_h5f9T_kFfsMJs5RXQBHV2/exec";
 
-        locais: 3,
-
-        titulo: "Cupom de R$ 10",
-
-        empresa: "Loja Horizonte"
-    },
-
-    {
-        id: "recompensa-3",
-
-        locais: 5,
-
-        titulo: "Brinde exclusivo",
-
-        empresa: "Roraima Store"
-    },
-
-    {
-        id: "recompensa-4",
-
-        locais: 8,
-
-        titulo: "15% de desconto",
-
-        empresa: "Sabores do Norte"
-    },
-
-    {
-        id: "recompensa-5",
-
-        locais: 12,
-
-        titulo: "Cupom de R$ 25",
-
-        empresa: "Boa Vista Café"
-    },
-
-    {
-        id: "recompensa-6",
-
-        locais: 20,
-
-        titulo: "Recompensa especial",
-
-        empresa: "Parceiro BVenture"
-    }
-
-];
-
+const RECOMPENSA_ID = "bom-cafe-15";
 
 /* =========================================================
    ELEMENTOS
 ========================================================= */
 
-const totalLocaisRecompensas =
-    document.getElementById(
-        "totalLocaisRecompensas"
-    );
+const elementos = {
+  status: document.getElementById(
+    "recompensaBomCafeStatus"
+  ),
 
-const barraRecompensas =
-    document.getElementById(
-        "barraRecompensas"
-    );
+  requisito: document.getElementById(
+    "recompensaBomCafeRequisito"
+  ),
 
-const textoProximaRecompensa =
-    document.getElementById(
-        "textoProximaRecompensa"
-    );
+  botao: document.getElementById(
+    "recompensaBomCafeBotao"
+  ),
 
-const metaProximaRecompensa =
-    document.getElementById(
-        "metaProximaRecompensa"
-    );
+  feedback: document.getElementById(
+    "recompensaBomCafeFeedback"
+  ),
 
-const recompensasGrid =
-    document.getElementById(
-        "recompensasGrid"
-    );
+  voucher: document.getElementById(
+    "recompensaBomCafeVoucher"
+  ),
 
-const proximaRecompensa =
-    document.getElementById(
-        "proximaRecompensa"
-    );
+  voucherTexto: document.getElementById(
+    "recompensaBomCafeVoucherTexto"
+  ),
 
-const destaqueMeta =
-    document.getElementById(
-        "destaqueMeta"
-    );
-
-const destaqueTitulo =
-    document.getElementById(
-        "destaqueTitulo"
-    );
-
-const destaqueEmpresa =
-    document.getElementById(
-        "destaqueEmpresa"
-    );
-
-const destaqueFalta =
-    document.getElementById(
-        "destaqueFalta"
-    );
-
+  codigo: document.getElementById(
+    "recompensaBomCafeCodigo"
+  )
+};
 
 /* =========================================================
-   ÍCONES
+   ESTADO
 ========================================================= */
 
-const iconePresente = `
-    <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        aria-hidden="true"
-    >
-        <rect
-            x="3"
-            y="8"
-            width="18"
-            height="13"
-            rx="2"
-        ></rect>
+let usuarioAtual = null;
+let locaisDesbloqueados = [];
+let voucherAtual = null;
 
-        <path d="M12 8v13"></path>
-        <path d="M3 12h18"></path>
+let carregandoProgresso = true;
+let carregandoVoucher = true;
+let emitindoVoucher = false;
 
-        <path
-            d="M12 8H8.5A2.5 2.5 0 1 1 11 5.5L12 8Z"
-        ></path>
+let cancelarProgresso = null;
+let cancelarVoucher = null;
 
-        <path
-            d="M12 8h3.5A2.5 2.5 0 1 0 13 5.5L12 8Z"
-        ></path>
-    </svg>
-`;
-
-
-const iconeLocal = `
-    <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        aria-hidden="true"
-    >
-        <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11Z"
-        ></path>
-
-        <circle
-            cx="12"
-            cy="10"
-            r="2"
-        ></circle>
-    </svg>
-`;
-
-
-const iconeCadeado = `
-    <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        aria-hidden="true"
-    >
-        <rect
-            x="5"
-            y="10"
-            width="14"
-            height="10"
-            rx="2"
-        ></rect>
-
-        <path
-            d="M8 10V7a4 4 0 0 1 8 0v3"
-        ></path>
-    </svg>
-`;
-
-
-const iconeCheck = `
-    <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.4"
-        aria-hidden="true"
-    >
-        <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="m5 12 4 4L19 6"
-        ></path>
-    </svg>
-`;
-
+let iframeEnvio = null;
+let qrImagem = null;
 
 /* =========================================================
-   PEGAR LOCAIS DESBLOQUEADOS
+   UTILITÁRIOS
 ========================================================= */
 
-function obterLocaisBoaVista() {
+function mostrarMensagem(mensagem) {
+  if (elementos.feedback) {
+    elementos.feedback.textContent = mensagem;
+  }
+}
+
+function urlConfigurada() {
+  return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/
+    .test(APPS_SCRIPT_URL);
+}
+
+function criarURLVoucher(codigo) {
+  const url = new URL(APPS_SCRIPT_URL);
+  url.searchParams.set("codigo", codigo);
+  return url.toString();
+}
+
+function criarQRCode(url) {
+  return (
+    "https://api.qrserver.com/v1/create-qr-code/" +
+    "?size=240x240&margin=12&data=" +
+    encodeURIComponent(url)
+  );
+}
+
+/* =========================================================
+   QR CODE DO VOUCHER
+========================================================= */
+
+function atualizarQRCode() {
+  if (!elementos.voucher) return;
+
+  if (!qrImagem) {
+    qrImagem = document.createElement("img");
+
+    qrImagem.id = "qrCodeBomCafe";
+    qrImagem.alt = "QR Code do voucher Bom Café";
+
+    qrImagem.style.width = "180px";
+    qrImagem.style.height = "180px";
+    qrImagem.style.maxWidth = "100%";
+    qrImagem.style.display = "block";
+    qrImagem.style.margin = "16px auto";
+    qrImagem.style.borderRadius = "12px";
+    qrImagem.style.background = "#ffffff";
+    qrImagem.style.padding = "8px";
+
+    elementos.voucher.appendChild(qrImagem);
+  }
+
+  if (
+    !voucherAtual ||
+    !voucherAtual.codigoExibicao ||
+    !urlConfigurada()
+  ) {
+    qrImagem.hidden = true;
+    return;
+  }
+
+  const url = criarURLVoucher(
+    voucherAtual.codigoExibicao
+  );
+
+  qrImagem.src = criarQRCode(url);
+  qrImagem.hidden = false;
+}
+
+/* =========================================================
+   INTERFACE
+========================================================= */
+
+function atualizarRecompensa() {
+  if (!elementos.botao) return;
+
+  const carregando =
+    carregandoProgresso || carregandoVoucher;
+
+  const possuiLocal =
+    locaisDesbloqueados.length >= 1;
+
+  const elegivel =
+    !carregando &&
+    !!usuarioAtual &&
+    possuiLocal;
+
+  const statusVoucher = voucherAtual?.status;
+
+  const emitido =
+    statusVoucher === "emitido" ||
+    statusVoucher === "resgatado";
+
+  const resgatado =
+    statusVoucher === "resgatado";
+
+  let estado = "bloqueado";
+
+  if (carregando) {
+    estado = "carregando";
+  } else if (resgatado) {
+    estado = "resgatado";
+  } else if (emitido) {
+    estado = "emitido";
+  } else if (elegivel) {
+    estado = "disponivel";
+  }
+
+  /* STATUS */
+
+  if (elementos.status) {
+    const textos = {
+      carregando: "Verificando...",
+      bloqueado: "Bloqueada",
+      disponivel: "Disponível",
+      emitido: "Voucher emitido",
+      resgatado: "Resgatado"
+    };
+
+    elementos.status.dataset.status = estado;
+    elementos.status.textContent = textos[estado];
+  }
+
+  /* REQUISITO */
+
+  if (elementos.requisito) {
+    if (carregando) {
+      elementos.requisito.textContent =
+        "Consultando seu progresso...";
+    } else if (!usuarioAtual) {
+      elementos.requisito.textContent =
+        "Entre na sua conta para acessar recompensas.";
+    } else if (!possuiLocal && !emitido) {
+      elementos.requisito.textContent =
+        "Desbloqueie 1 ponto turístico para liberar o desconto.";
+    } else {
+      elementos.requisito.textContent =
+        "Requisito cumprido! Desconto de 15% na Bom Café.";
+    }
+  }
+
+  /* BOTÃO */
+
+  elementos.botao.disabled =
+    carregando ||
+    emitindoVoucher ||
+    !elegivel ||
+    voucherAtual !== null;
+
+  if (emitindoVoucher) {
+    elementos.botao.textContent =
+      "Gerando voucher...";
+  } else if (resgatado) {
+    elementos.botao.textContent =
+      "Recompensa resgatada";
+  } else if (emitido) {
+    elementos.botao.textContent =
+      "Voucher já emitido";
+  } else if (elegivel) {
+    elementos.botao.textContent =
+      "Desbloquear recompensa";
+  } else {
+    elementos.botao.textContent =
+      "Recompensa bloqueada";
+  }
+
+  /* VOUCHER */
+
+  if (elementos.voucher) {
+    elementos.voucher.hidden = !emitido;
+  }
+
+  if (emitido) {
+    if (elementos.voucherTexto) {
+      elementos.voucherTexto.textContent =
+        resgatado
+          ? "RESGATADO — seu desconto já foi utilizado."
+          : "Apresente este QR Code na Bom Café. Seu voucher também será enviado por e-mail.";
+    }
+
+    if (elementos.codigo) {
+      elementos.codigo.textContent =
+        "Código: " +
+        (voucherAtual.codigoExibicao || "—");
+    }
+
+    atualizarQRCode();
+  } else if (qrImagem) {
+    qrImagem.hidden = true;
+  }
+}
+
+/* =========================================================
+   COMUNICAÇÃO COM GOOGLE APPS SCRIPT
+========================================================= */
+
+function criarIframeEnvio() {
+  if (iframeEnvio) return iframeEnvio;
+
+  iframeEnvio = document.createElement("iframe");
+
+  iframeEnvio.name = "bventureAppsScriptEnvio";
+  iframeEnvio.style.display = "none";
+  iframeEnvio.setAttribute("aria-hidden", "true");
+
+  document.body.appendChild(iframeEnvio);
+
+  return iframeEnvio;
+}
+
+function enviarParaAppsScript(dados) {
+  return new Promise((resolve, reject) => {
+    if (!urlConfigurada()) {
+      reject(new Error(
+        "Configure a URL do Google Apps Script."
+      ));
+      return;
+    }
+
+    criarIframeEnvio();
+
+    const formulario = document.createElement("form");
+
+    formulario.method = "POST";
+    formulario.action = APPS_SCRIPT_URL;
+    formulario.target = iframeEnvio.name;
+    formulario.style.display = "none";
+
+    for (const [chave, valor] of Object.entries(dados)) {
+      const campo = document.createElement("input");
+
+      campo.type = "hidden";
+      campo.name = chave;
+      campo.value = String(valor);
+
+      formulario.appendChild(campo);
+    }
+
+    document.body.appendChild(formulario);
+
+    // O Firestore será a confirmação definitiva.
+    // O formulário apenas inicia a solicitação.
 
     try {
-
-        const dados =
-            JSON.parse(
-                localStorage.getItem(
-                    "bventureLocaisBoaVista"
-                )
-            );
-
-
-        return Array.isArray(dados)
-            ? dados
-            : [];
-
+      formulario.submit();
+      resolve();
+    } catch (erro) {
+      reject(erro);
+    } finally {
+      formulario.remove();
     }
-
-    catch (erro) {
-
-        console.warn(
-            "Erro ao carregar locais de Boa Vista:",
-            erro
-        );
-
-
-        return [];
-
-    }
-
+  });
 }
 
-
 /* =========================================================
-   TOTAL DE LOCAIS DESBLOQUEADOS
-
-   Por enquanto temos apenas Boa Vista.
-
-   Depois, quando adicionarmos outros municípios,
-   eles serão somados aqui.
+   EMISSÃO DO VOUCHER
 ========================================================= */
 
-function obterTotalLocaisDesbloqueados() {
+async function desbloquearRecompensa() {
+  if (
+    emitindoVoucher ||
+    !usuarioAtual ||
+    locaisDesbloqueados.length === 0 ||
+    voucherAtual !== null ||
+    carregandoProgresso ||
+    carregandoVoucher
+  ) {
+    return;
+  }
 
-    const boaVista =
-        obterLocaisBoaVista();
+  emitindoVoucher = true;
 
+  mostrarMensagem(
+    "Gerando seu voucher de 15%..."
+  );
 
-    /*
-       Set evita contar o mesmo ID
-       duas vezes.
-    */
+  atualizarRecompensa();
 
-    const locaisUnicos =
-        new Set(
-            boaVista
-        );
+  try {
+    const token = await usuarioAtual.getIdToken();
 
+    await enviarParaAppsScript({
+      acao: "emitirVoucher",
+      idToken: token,
+      recompensaId: RECOMPENSA_ID
+    });
 
-    return locaisUnicos.size;
-
-}
-
-
-/* =========================================================
-   ENCONTRAR PRÓXIMA RECOMPENSA
-========================================================= */
-
-function encontrarProximaRecompensa(
-    totalLocais
-) {
-
-    return recompensasBVenture.find(
-        (recompensa) =>
-
-            totalLocais <
-            recompensa.locais
+    mostrarMensagem(
+      "Solicitação enviada! Aguarde a emissão do voucher."
     );
-
-}
-
-
-/* =========================================================
-   ATUALIZAR PROGRESSO
-========================================================= */
-
-function atualizarProgressoRecompensas(
-    totalLocais
-) {
-
-    if (
-        totalLocaisRecompensas
-    ) {
-
-        totalLocaisRecompensas.textContent =
-            totalLocais;
-
-    }
-
-
-    const proxima =
-        encontrarProximaRecompensa(
-            totalLocais
-        );
-
-
-    /* =====================================================
-       TODAS AS RECOMPENSAS FORAM DESBLOQUEADAS
-    ===================================================== */
-
-    if (!proxima) {
-
-        if (
-            barraRecompensas
-        ) {
-
-            barraRecompensas.style.width =
-                "100%";
-
-        }
-
-
-        if (
-            textoProximaRecompensa
-        ) {
-
-            textoProximaRecompensa.textContent =
-                "Todas as recompensas foram desbloqueadas!";
-
-        }
-
-
-        if (
-            metaProximaRecompensa
-        ) {
-
-            metaProximaRecompensa.textContent =
-                `${totalLocais} locais`;
-
-        }
-
-
-        if (
-            proximaRecompensa
-        ) {
-
-            proximaRecompensa.style.display =
-                "none";
-
-        }
-
-
-        return;
-
-    }
-
-
-    /* =====================================================
-       PROGRESSO ENTRE UMA RECOMPENSA E OUTRA
-    ===================================================== */
-
-    const recompensasAnteriores =
-        recompensasBVenture.filter(
-            (recompensa) =>
-
-                recompensa.locais <=
-                totalLocais
-        );
-
-
-    const ultimaDesbloqueada =
-        recompensasAnteriores.length > 0
-
-            ? recompensasAnteriores[
-                recompensasAnteriores.length - 1
-            ].locais
-
-            : 0;
-
-
-    const intervalo =
-        proxima.locais -
-        ultimaDesbloqueada;
-
-
-    const progressoAtual =
-        totalLocais -
-        ultimaDesbloqueada;
-
-
-    const porcentagem =
-        intervalo > 0
-
-            ? Math.min(
-                100,
-                Math.max(
-                    0,
-                    (
-                        progressoAtual /
-                        intervalo
-                    ) * 100
-                )
-            )
-
-            : 100;
-
-
-    if (
-        barraRecompensas
-    ) {
-
-        barraRecompensas.style.width =
-            `${porcentagem}%`;
-
-    }
-
-
-    const faltam =
-        proxima.locais -
-        totalLocais;
-
-
-    if (
-        textoProximaRecompensa
-    ) {
-
-        textoProximaRecompensa.textContent =
-            faltam === 1
-                ? "Falta 1 local para a próxima recompensa"
-                : `Faltam ${faltam} locais para a próxima recompensa`;
-
-    }
-
-
-    if (
-        metaProximaRecompensa
-    ) {
-
-        metaProximaRecompensa.textContent =
-            `${totalLocais} / ${proxima.locais}`;
-
-    }
-
-}
-
-
-/* =========================================================
-   ATUALIZAR RECOMPENSA EM DESTAQUE
-========================================================= */
-
-function atualizarDestaque(
-    totalLocais
-) {
-
-    const proxima =
-        encontrarProximaRecompensa(
-            totalLocais
-        );
-
-
-    if (!proxima) {
-
-        if (
-            proximaRecompensa
-        ) {
-
-            proximaRecompensa.style.display =
-                "none";
-
-        }
-
-
-        return;
-
-    }
-
-
-    if (
-        proximaRecompensa
-    ) {
-
-        proximaRecompensa.style.display =
-            "";
-
-    }
-
-
-    const faltam =
-        proxima.locais -
-        totalLocais;
-
-
-    if (
-        destaqueMeta
-    ) {
-
-        destaqueMeta.textContent =
-            proxima.locais === 1
-
-                ? "1 local"
-
-                : `${proxima.locais} locais`;
-
-    }
-
-
-    if (
-        destaqueTitulo
-    ) {
-
-        destaqueTitulo.textContent =
-            proxima.titulo;
-
-    }
-
-
-    if (
-        destaqueEmpresa
-    ) {
-
-        destaqueEmpresa.textContent =
-            proxima.empresa;
-
-    }
-
-
-    if (
-        destaqueFalta
-    ) {
-
-        destaqueFalta.textContent =
-            faltam === 1
-
-                ? "Falta 1 local"
-
-                : `Faltam ${faltam} locais`;
-
-    }
-
-}
-
-
-/* =========================================================
-   CRIAR CARD
-========================================================= */
-
-function criarCardRecompensa(
-    recompensa,
-    totalLocais
-) {
-
-    const desbloqueada =
-        totalLocais >=
-        recompensa.locais;
-
-
-    const faltam =
-        Math.max(
-            0,
-            recompensa.locais -
-            totalLocais
-        );
-
-
-    const card =
-        document.createElement(
-            "article"
-        );
-
-
-    card.className =
-        `recompensa-card ${
-            desbloqueada
-                ? "desbloqueada"
-                : "bloqueada"
-        }`;
-
-
-    const textoMeta =
-        recompensa.locais === 1
-
-            ? "1 local"
-
-            : `${recompensa.locais} locais`;
-
-
-    let status;
-
-
-    if (desbloqueada) {
-
-        status = `
-            <div class="recompensa-status">
-                ${iconeCheck}
-                <span>
-                    Desbloqueada
-                </span>
-            </div>
-        `;
-
-    }
-
-    else {
-
-        const textoFalta =
-            faltam === 1
-
-                ? "Falta 1 local"
-
-                : `Faltam ${faltam} locais`;
-
-
-        status = `
-            <div class="recompensa-status">
-                ${iconeCadeado}
-                <span>
-                    ${textoFalta}
-                </span>
-            </div>
-        `;
-
-    }
-
-
-    card.innerHTML = `
-
-        <div class="recompensa-card-topo">
-
-            <div class="recompensa-card-icone">
-                ${iconePresente}
-            </div>
-
-
-            <div class="recompensa-card-meta">
-
-                ${iconeLocal}
-
-                <span>
-                    ${textoMeta}
-                </span>
-
-            </div>
-
-        </div>
-
-
-        <h3>
-            ${recompensa.titulo}
-        </h3>
-
-
-        <p class="recompensa-empresa">
-            ${recompensa.empresa}
-        </p>
-
-
-        ${status}
-
-    `;
-
-
-    return card;
-
-}
-
-
-/* =========================================================
-   RENDERIZAR RECOMPENSAS
-========================================================= */
-
-function renderizarRecompensas(
-    totalLocais
-) {
-
-    if (
-        !recompensasGrid
-    ) {
-        return;
-    }
-
-
-    recompensasGrid.innerHTML =
-        "";
-
-
-    recompensasBVenture.forEach(
-        (recompensa) => {
-
-            const card =
-                criarCardRecompensa(
-                    recompensa,
-                    totalLocais
-                );
-
-
-            recompensasGrid.appendChild(
-                card
-            );
-
-        }
+  } catch (erro) {
+    console.error("Erro ao emitir voucher:", erro);
+
+    mostrarMensagem(
+      erro.message ||
+      "Não foi possível solicitar o voucher."
     );
-
+  } finally {
+    emitindoVoucher = false;
+    atualizarRecompensa();
+  }
 }
 
-
 /* =========================================================
-   ATUALIZAR TELA COMPLETA
+   OBSERVADORES FIREBASE
 ========================================================= */
 
-function atualizarTelaRecompensas() {
+function limparObservadores() {
+  if (cancelarProgresso) {
+    cancelarProgresso();
+    cancelarProgresso = null;
+  }
 
-    const totalLocais =
-        obterTotalLocaisDesbloqueados();
-
-
-    atualizarProgressoRecompensas(
-        totalLocais
-    );
-
-
-    atualizarDestaque(
-        totalLocais
-    );
-
-
-    renderizarRecompensas(
-        totalLocais
-    );
-
+  if (cancelarVoucher) {
+    cancelarVoucher();
+    cancelarVoucher = null;
+  }
 }
 
+function observarJogador(usuario) {
+  limparObservadores();
+
+  usuarioAtual = usuario;
+  locaisDesbloqueados = [];
+  voucherAtual = null;
+
+  carregandoProgresso = !!usuario;
+  carregandoVoucher = !!usuario;
+
+  mostrarMensagem("");
+
+  if (!usuario) {
+    carregandoProgresso = false;
+    carregandoVoucher = false;
+
+    atualizarRecompensa();
+    return;
+  }
+
+  const referenciaUsuario = doc(
+    db,
+    "usuarios",
+    usuario.uid
+  );
+
+  cancelarProgresso = onSnapshot(
+    referenciaUsuario,
+
+    documento => {
+      const dados = documento.exists()
+        ? documento.data()
+        : {};
+
+      const locais = Array.isArray(
+        dados.locaisDesbloqueados
+      )
+        ? dados.locaisDesbloqueados
+        : [];
+
+      locaisDesbloqueados = [
+        ...new Set(
+          locais.filter(
+            id =>
+              typeof id === "string" &&
+              id.trim() !== ""
+          )
+        )
+      ];
+
+      carregandoProgresso = false;
+      atualizarRecompensa();
+    },
+
+    erro => {
+      console.error("Erro no progresso:", erro);
+
+      carregandoProgresso = true;
+
+      mostrarMensagem(
+        "Não foi possível consultar seus pontos turísticos."
+      );
+
+      atualizarRecompensa();
+    }
+  );
+
+  const referenciaVoucher = doc(
+    db,
+    "vouchers",
+    `${usuario.uid}_${RECOMPENSA_ID}`
+  );
+
+  cancelarVoucher = onSnapshot(
+    referenciaVoucher,
+
+    documento => {
+      voucherAtual = documento.exists()
+        ? documento.data()
+        : null;
+
+      carregandoVoucher = false;
+
+      if (voucherAtual?.status === "emitido") {
+        mostrarMensagem(
+          "Voucher emitido! Apresente o QR Code na Bom Café."
+        );
+      } else if (
+        voucherAtual?.status === "resgatado"
+      ) {
+        mostrarMensagem(
+          "Seu desconto de 15% já foi utilizado."
+        );
+      }
+
+      atualizarRecompensa();
+    },
+
+    erro => {
+      console.error("Erro no voucher:", erro);
+
+      carregandoVoucher = true;
+
+      mostrarMensagem(
+        "Não foi possível consultar seu voucher."
+      );
+
+      atualizarRecompensa();
+    }
+  );
+
+  atualizarRecompensa();
+}
 
 /* =========================================================
-   INICIAR
+   INICIALIZAÇÃO
 ========================================================= */
 
-document.addEventListener(
-    "DOMContentLoaded",
-    () => {
+if (elementos.botao) {
+  elementos.botao.addEventListener(
+    "click",
+    desbloquearRecompensa
+  );
 
-        atualizarTelaRecompensas();
-
-    }
-);
-
-
-/* =========================================================
-   ATUALIZAR QUANDO O JOGADOR VOLTAR PARA A PÁGINA
-========================================================= */
-
-window.addEventListener(
-    "pageshow",
-    () => {
-
-        atualizarTelaRecompensas();
-
-    }
-);
+  onAuthStateChanged(
+    auth,
+    observarJogador
+  );
+}

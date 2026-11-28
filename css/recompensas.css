@@ -1,650 +1,430 @@
-/* =========================================================
-   BVENTURE
-   RECOMPENSAS
-========================================================= */
-
 
 /* =========================================================
-   FUNDO DA TELA DE RECOMPENSAS
+   BVENTURE — RECOMPENSAS
 ========================================================= */
-
-body:has(.tela-recompensas.tela-ativa) {
-
-    background-color: var(--azul-quase-preto);
-
-    background-image:
-        linear-gradient(
-            rgba(3, 25, 35, 0.85),
-            rgba(3, 25, 35, 0.85)
-        ),
-        url("../imagens-webp/fundoprincipal1.webp");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-}
-
-
-.app:has(.tela-recompensas.tela-ativa),
-.app-conteudo:has(.tela-recompensas.tela-ativa) {
-    background: transparent;
-}
-
 
 .tela-recompensas {
-    position: relative;
-
-    width: 100%;
-    min-height: 100vh;
-
-    background: transparent;
-
-    color: #FFFFFF;
+    min-height: 100%;
+    background: #031923;
+    color: #ffffff;
+    font-family: "Nunito", sans-serif;
 }
 
 .recompensas-container {
     width: 100%;
-    max-width: 760px;
-
+    max-width: 1080px;
     margin: 0 auto;
+    padding: 32px 22px 100px;
+    box-sizing: border-box;
 }
 
-
-/* =========================================================
-   CABEÇALHO
-========================================================= */
+/* CABEÇALHO */
 
 .recompensas-cabecalho {
-    margin-bottom: 28px;
+    margin-bottom: 32px;
 }
-
 
 .recompensas-etiqueta {
     display: inline-block;
-
-    margin-bottom: 3px;
-
-    font-family: var(--fonte-texto);
-
-    font-size: 13px;
-    font-weight: 700;
-
-    letter-spacing: 1.5px;
-
-    color: #BAFF45;
+    color: #baff45;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
 }
-
 
 .recompensas-cabecalho h1 {
-    margin: 0;
-
-    font-family: "Baloo 2", sans-serif;
-
-    font-size: clamp(
-        38px,
-        8vw,
-        52px
-    );
-
+    margin: 0 0 10px;
+    color: #ffffff;
+    font-family: "Baloo 2", cursive;
+    font-size: clamp(32px, 5vw, 44px);
     font-weight: 800;
-
-    line-height: 1;
-
-    color: #FFFFFF;
+    line-height: 1.15;
 }
 
-
-.recompensas-cabecalho p {
-    margin:
-        7px
-        0
-        0;
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 16px;
-    font-weight: 500;
-
-    color: #C7DDDD;
+.recompensas-descricao {
+    max-width: 620px;
+    margin: 0;
+    color: #a9c1c8;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
+/* CARTÃO PRINCIPAL */
 
-/* =========================================================
-   EM BREVE
-========================================================= */
-
-.recompensas-em-breve {
+.recompensa-card {
     width: 100%;
+    max-width: 620px;
+    overflow: hidden;
+    border: 1px solid #20505b;
+    border-radius: 24px;
+    background: #07303c;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
+    transition: transform .25s ease, border-color .25s ease;
+}
 
+.recompensa-card:hover {
+    transform: translateY(-3px);
+    border-color: #417b83;
+}
+
+/* DESTAQUE DO DESCONTO */
+
+.recompensa-card-destaque {
+    position: relative;
     display: flex;
     flex-direction: column;
-
-    align-items: center;
-
-    padding-top: 45px;
-}
-
-
-/* =========================================================
-   ILUSTRAÇÃO
-========================================================= */
-
-.recompensas-em-breve-ilustracao {
-    position: relative;
-
-    width: 210px;
-    height: 210px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    margin-bottom: 38px;
-}
-
-
-.recompensas-em-breve-icone {
-    position: relative;
-
-    z-index: 2;
-
-    width: 150px;
-    height: 150px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border:
-        1px solid
-        rgba(0, 191, 216, 0.25);
-
-    border-radius: 42px;
-
-    color: #00BFD8;
-
+    justify-content: space-between;
+    min-height: 245px;
+    padding: 25px 28px;
+    box-sizing: border-box;
     background:
-        linear-gradient(
-            145deg,
-            rgba(7, 75, 91, 0.92),
-            rgba(6, 44, 61, 0.98)
-        );
-
-    box-shadow:
-        0 16px 35px
-        rgba(0, 0, 0, 0.18);
+        radial-gradient(
+            circle at 85% 25%,
+            rgba(186, 255, 69, .17),
+            transparent 45%
+        ),
+        linear-gradient(135deg, #073e4d, #031923);
 }
 
-
-/* BORDA INTERNA */
-
-.recompensas-em-breve-icone::before {
-    content: "";
-
-    position: absolute;
-
-    inset: 17px;
-
-    border:
-        1px dashed
-        rgba(0, 191, 216, 0.16);
-
+.recompensa-parceiro {
+    align-self: flex-start;
+    padding: 7px 12px;
+    border: 1px solid rgba(186, 255, 69, .35);
     border-radius: 30px;
+    color: #baff45;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
 }
 
-
-.recompensas-em-breve-icone svg {
-    position: relative;
-
-    z-index: 2;
-
-    width: 62px;
-    height: 62px;
+.recompensa-desconto {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
 }
 
-
-/* DETALHE SUPERIOR */
-
-.recompensas-em-breve-icone::after {
-    content: "";
-
-    position: absolute;
-
-    width: 47px;
-    height: 5px;
-
-    top: 14px;
-    left: 50%;
-
-    transform:
-        translateX(-50%);
-
-    border-radius: 999px;
-
-    background: #BAFF45;
-
-    box-shadow:
-        0 0 12px
-        rgba(186, 255, 69, 0.28);
+.recompensa-desconto strong {
+    color: #baff45;
+    font-family: "Baloo 2", cursive;
+    font-size: clamp(70px, 12vw, 100px);
+    font-weight: 800;
+    line-height: 1;
 }
 
+.recompensa-desconto span {
+    max-width: 100px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
 
-/* =========================================================
-   PONTOS DECORATIVOS
-========================================================= */
+.recompensa-estabelecimento span {
+    color: #a7c6c9;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
 
-.recompensas-ponto {
-    position: absolute;
+.recompensa-estabelecimento h2 {
+    margin: 3px 0 0;
+    color: #ffffff;
+    font-family: "Baloo 2", cursive;
+    font-size: 29px;
+    font-weight: 800;
+}
 
-    z-index: 3;
+/* CONTEÚDO */
 
+.recompensa-card-conteudo {
+    padding: 25px 28px 30px;
+}
+
+.recompensa-card-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.recompensa-status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 5px 12px;
+    border-radius: 30px;
+    background: #24414a;
+    color: #d3e0e2;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.recompensa-status[data-status="disponivel"] {
+    background: rgba(186, 255, 69, .13);
+    color: #baff45;
+}
+
+.recompensa-status[data-status="emitido"] {
+    background: rgba(79, 188, 255, .15);
+    color: #80d2ff;
+}
+
+.recompensa-status[data-status="resgatado"] {
+    background: rgba(186, 255, 69, .13);
+    color: #baff45;
+}
+
+.recompensa-categoria {
+    color: #9bb7be;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.recompensa-card-conteudo h3 {
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-family: "Baloo 2", cursive;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.recompensa-texto {
+    margin: 0 0 22px;
+    color: #b2c9cf;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* REQUISITO */
+
+.recompensa-requisito {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 22px;
+    padding: 16px;
+    border: 1px solid #285360;
+    border-radius: 15px;
+    background: #092833;
+}
+
+.recompensa-requisito-icone {
+    display: flex;
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: rgba(186, 255, 69, .12);
+    color: #baff45;
+    font-size: 18px;
+}
+
+.recompensa-requisito strong {
     display: block;
-
-    border-radius: 50%;
-
-    background: #BAFF45;
-
-    box-shadow:
-        0 0 12px
-        rgba(186, 255, 69, 0.45);
+    margin-bottom: 5px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 900;
 }
 
-
-.recompensas-ponto.ponto-1 {
-    width: 8px;
-    height: 8px;
-
-    top: 25px;
-    right: 7px;
+.recompensa-requisito p {
+    margin: 0;
+    color: #a9c1c8;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
+/* BOTÃO */
 
-.recompensas-ponto.ponto-2 {
-    width: 5px;
-    height: 5px;
-
-    top: 66px;
-    left: 4px;
-}
-
-
-.recompensas-ponto.ponto-3 {
-    width: 6px;
-    height: 6px;
-
-    bottom: 23px;
-    left: 10px;
-
-    background: #00BFD8;
-
-    box-shadow:
-        0 0 12px
-        rgba(0, 191, 216, 0.45);
-}
-
-
-/* =========================================================
-   CARD
-========================================================= */
-
-.recompensas-em-breve-card {
-    position: relative;
-
+.recompensa-botao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    max-width: 570px;
+    min-height: 52px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 14px;
+    background: #baff45;
+    color: #031923;
+    font-family: "Nunito", sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
 
-    overflow: hidden;
+.recompensa-botao:not(:disabled):hover {
+    background: #d0ff82;
+    transform: translateY(-2px);
+}
 
-    padding:
-        31px
-        28px
-        27px;
+.recompensa-botao:disabled {
+    background: #31505a;
+    color: #a5bdc3;
+    cursor: not-allowed;
+    transform: none;
+}
 
-    border:
-        1px solid
-        rgba(0, 191, 216, 0.28);
+.recompensa-botao:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
 
-    border-radius: 25px;
+/* MENSAGENS */
 
-    background:
-        linear-gradient(
-            145deg,
-            rgba(7, 75, 91, 0.76),
-            rgba(6, 44, 61, 0.96)
-        );
-
-    box-shadow:
-        0 14px 30px
-        rgba(0, 0, 0, 0.15);
-
+.recompensa-feedback {
+    margin: 12px 0 0;
+    color: #d1e3e6;
+    font-size: 12px;
+    line-height: 1.6;
     text-align: center;
 }
 
-
-/* DETALHE VERDE SUPERIOR */
-
-.recompensas-em-breve-card::before {
-    content: "";
-
-    position: absolute;
-
-    width: 58px;
-    height: 4px;
-
-    top: 0;
-    left: 50%;
-
-    transform:
-        translateX(-50%);
-
-    border-radius:
-        0
-        0
-        999px
-        999px;
-
-    background: #BAFF45;
+.recompensa-feedback:empty {
+    display: none;
 }
 
+/* VOUCHER */
 
-/* =========================================================
-   CONTEÚDO DO CARD
-========================================================= */
-
-.recompensas-em-breve-etiqueta {
-    display: block;
-
-    margin-bottom: 6px;
-
-    font-family: "Oxanium", sans-serif;
-
-    font-size: 11px;
-    font-weight: 700;
-
-    letter-spacing: 1.4px;
-
-    color: #BAFF45;
+.recompensa-voucher {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px dashed #baff45;
+    border-radius: 18px;
+    background: #092b36;
+    text-align: center;
 }
 
-
-.recompensas-em-breve-card h2 {
-    margin: 0;
-
-    font-family: "Baloo 2", sans-serif;
-
-    font-size: clamp(
-        25px,
-        5vw,
-        31px
-    );
-
-    font-weight: 800;
-
-    line-height: 1.08;
-
-    color: #FFFFFF;
+.recompensa-voucher[hidden] {
+    display: none !important;
 }
 
-
-.recompensas-em-breve-card > p {
-    max-width: 470px;
-
-    margin:
-        13px
-        auto
-        18px;
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 15px;
-    font-weight: 600;
-
-    line-height: 1.55;
-
-    color: #C7DDDD;
-}
-
-
-/* =========================================================
-   AVISO
-========================================================= */
-
-.recompensas-em-breve-aviso {
-    width: fit-content;
-    max-width: 100%;
-
-    margin:
-        0
-        auto;
-
+.recompensa-voucher-topo {
     display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #c4d8dc;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
 
-    align-items: center;
-    justify-content: center;
+.recompensa-voucher-topo strong {
+    color: #ffffff;
+}
 
-    gap: 9px;
+.recompensa-voucher-desconto {
+    margin: 18px 0 10px;
+    color: #baff45;
+    font-family: "Baloo 2", cursive;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.1;
+}
 
-    padding:
-        9px
-        13px;
-
-    border-radius: 11px;
-
-    background:
-        rgba(3, 25, 35, 0.55);
-
-    font-family: "Nunito", sans-serif;
-
+.recompensa-voucher p {
+    color: #c5dadd;
     font-size: 12px;
-    font-weight: 700;
-
-    line-height: 1.35;
-
-    color: #C7DDDD;
+    line-height: 1.7;
 }
 
-
-.recompensas-em-breve-aviso > span {
-    width: 7px;
-    height: 7px;
-
-    flex-shrink: 0;
-
-    border-radius: 50%;
-
-    background: #BAFF45;
-
-    box-shadow:
-        0 0 10px
-        rgba(186, 255, 69, 0.65);
+.recompensa-voucher-codigo {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #031923;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 900;
+    overflow-wrap: anywhere;
 }
 
+/* INFORMAÇÃO FINAL */
 
-/* =========================================================
-   HOVER
-========================================================= */
-
-@media (hover: hover) {
-
-    .recompensas-em-breve-icone {
-        transition:
-            transform 0.25s ease,
-            box-shadow 0.25s ease;
-    }
-
-
-    .recompensas-em-breve-icone:hover {
-        transform:
-            translateY(-3px);
-
-        box-shadow:
-            0 20px 40px
-            rgba(0, 0, 0, 0.22);
-    }
-
+.recompensas-informacao {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 620px;
+    margin-top: 25px;
+    padding: 16px;
+    border: 1px solid #19404a;
+    border-radius: 15px;
+    background: rgba(7, 62, 77, .35);
 }
 
-
-/* =========================================================
-   CELULAR
-========================================================= */
-
-@media (max-width: 430px) {
-
-    .tela-recompensas {
-        padding:
-            25px
-            16px
-            125px;
-    }
-
-
-    .recompensas-cabecalho {
-        margin-bottom: 20px;
-    }
-
-
-    .recompensas-cabecalho h1 {
-        font-size: 40px;
-    }
-
-
-    .recompensas-em-breve {
-        padding-top: 32px;
-    }
-
-
-    .recompensas-em-breve-ilustracao {
-        width: 180px;
-        height: 180px;
-
-        margin-bottom: 28px;
-    }
-
-
-    .recompensas-em-breve-icone {
-        width: 132px;
-        height: 132px;
-
-        border-radius: 36px;
-    }
-
-
-    .recompensas-em-breve-icone::before {
-        inset: 15px;
-
-        border-radius: 26px;
-    }
-
-
-    .recompensas-em-breve-icone svg {
-        width: 55px;
-        height: 55px;
-    }
-
-
-    .recompensas-em-breve-icone::after {
-        width: 42px;
-
-        top: 13px;
-    }
-
-
-    .recompensas-em-breve-card {
-        padding:
-            27px
-            19px
-            23px;
-
-        border-radius: 22px;
-    }
-
-
-    .recompensas-em-breve-card > p {
-        font-size: 14px;
-    }
-
-
-    .recompensas-em-breve-aviso {
-        font-size: 11px;
-
-        padding:
-            9px
-            11px;
-    }
-
+.recompensas-informacao-icone {
+    color: #baff45;
+    font-size: 21px;
 }
 
-
-/* =========================================================
-   CELULARES MUITO PEQUENOS
-========================================================= */
-
-@media (max-width: 350px) {
-
-    .recompensas-em-breve-card {
-        padding:
-            24px
-            15px
-            20px;
-    }
-
-
-    .recompensas-em-breve-aviso {
-        align-items: flex-start;
-
-        text-align: left;
-    }
-
+.recompensas-informacao p {
+    margin: 0;
+    color: #9fbac1;
+    font-size: 12px;
+    line-height: 1.7;
 }
 
+/* RESPONSIVIDADE */
 
-/* =========================================================
-   TABLET
-========================================================= */
-
-@media (min-width: 700px) {
-
-    .tela-recompensas {
-        padding:
-            38px
-            32px
-            140px;
-    }
-
+@media (max-width: 600px) {
 
     .recompensas-container {
-        max-width: 900px;
+        padding: 25px 16px 95px;
     }
 
-
-    .recompensas-em-breve {
-        padding-top: 55px;
+    .recompensas-cabecalho {
+        margin-bottom: 24px;
     }
 
-
-    .recompensas-em-breve-ilustracao {
-        width: 230px;
-        height: 230px;
+    .recompensa-card {
+        border-radius: 20px;
     }
 
+    .recompensa-card-destaque {
+        min-height: 220px;
+        padding: 22px;
+    }
 
-    .recompensas-em-breve-icone {
-        width: 165px;
-        height: 165px;
+    .recompensa-card-conteudo {
+        padding: 22px 19px 25px;
+    }
+
+    .recompensa-desconto {
+        gap: 8px;
+    }
+
+    .recompensa-desconto span {
+        font-size: 11px;
+    }
+
+    .recompensa-card-conteudo h3 {
+        font-size: 21px;
+    }
+
+    .recompensa-voucher {
+        padding: 16px;
+    }
+
+    .recompensa-voucher-topo {
+        flex-wrap: wrap;
     }
 
 }
-
-
-/* =========================================================
-   REDUZIR MOVIMENTO
-========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
-    .recompensas-em-breve-icone {
+    .recompensa-card,
+    .recompensa-botao {
         transition: none;
     }
 
@@ -652,85 +432,115 @@ body:has(.tela-recompensas.tela-ativa) {
 
 
 /* =========================================================
-   ANIMAÇÃO — PARTÍCULAS FLUTUANTES
+   BVENTURE — RECOMPENSAS COMPACTAS
 ========================================================= */
 
-.recompensas-ponto.ponto-1 {
-    animation:
-        flutuarPonto1
-        3.2s
-        ease-in-out
-        infinite;
+.recompensa-card {
+    max-width: 390px;
+    border-radius: 20px;
 }
 
-
-.recompensas-ponto.ponto-2 {
-    animation:
-        flutuarPonto2
-        4s
-        ease-in-out
-        infinite;
+.recompensa-card-destaque {
+    min-height: 155px;
+    padding: 18px 20px;
 }
 
-
-.recompensas-ponto.ponto-3 {
-    animation:
-        flutuarPonto3
-        3.6s
-        ease-in-out
-        infinite;
+.recompensa-parceiro {
+    padding: 5px 10px;
+    font-size: 9px;
 }
 
-
-/* VERDE — DIREITA */
-
-@keyframes flutuarPonto1 {
-
-    0%,
-    100% {
-        transform:
-            translate(0, 0);
-    }
-
-    50% {
-        transform:
-            translate(4px, -10px);
-    }
-
+.recompensa-desconto {
+    gap: 8px;
 }
 
-
-/* VERDE — ESQUERDA */
-
-@keyframes flutuarPonto2 {
-
-    0%,
-    100% {
-        transform:
-            translate(0, 0);
-    }
-
-    50% {
-        transform:
-            translate(-4px, 8px);
-    }
-
+.recompensa-desconto strong {
+    font-size: 58px;
 }
 
+.recompensa-desconto span {
+    font-size: 10px;
+}
 
-/* AZUL — INFERIOR */
+.recompensa-estabelecimento span {
+    font-size: 9px;
+}
 
-@keyframes flutuarPonto3 {
+.recompensa-estabelecimento h2 {
+    font-size: 23px;
+    margin-top: 0;
+}
 
-    0%,
-    100% {
-        transform:
-            translate(0, 0);
+.recompensa-card-conteudo {
+    padding: 17px 20px 20px;
+}
+
+.recompensa-card-topo {
+    margin-bottom: 12px;
+}
+
+.recompensa-card-conteudo h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.recompensa-texto {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.recompensa-requisito {
+    padding: 11px 12px;
+    gap: 10px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+}
+
+.recompensa-requisito-icone {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+}
+
+.recompensa-requisito strong {
+    font-size: 11px;
+    margin-bottom: 2px;
+}
+
+.recompensa-requisito p {
+    font-size: 11px;
+}
+
+.recompensa-botao {
+    min-height: 43px;
+    padding: 10px 14px;
+    font-size: 12px;
+    border-radius: 11px;
+}
+
+.recompensas-informacao {
+    max-width: 390px;
+}
+
+/* Preservar o voucher em tamanho confortável */
+
+.recompensa-voucher {
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    .recompensa-card {
+        max-width: 100%;
     }
 
-    50% {
-        transform:
-            translate(5px, -8px);
+    .recompensa-card-destaque {
+        min-height: 150px;
+        padding: 16px 18px;
     }
 
+    .recompensa-card-conteudo {
+        padding: 16px 18px 19px;
+    }
 }

@@ -336,10 +336,8 @@ let mapaEm3D = true;
 
 let localizacaoJogador = null;
 
-let localizacaoPermitida =
-    sessionStorage.getItem(
-        "bventureLocalizacaoPermitida"
-    ) === "true";
+let localizacaoPermitida = false;
+let observadorLocalizacao = null;
 
 /* =========================================================
    MARCADOR DO JOGADOR
@@ -810,114 +808,142 @@ function fecharPopupLocalizacao() {
 
 }
 
+
 /* =========================================================
    BOTÃO — AGORA NÃO
 ========================================================= */
 
-negarLocalizacao.addEventListener(
-    "click",
-    () => {
+if (negarLocalizacao) {
+
+    negarLocalizacao.addEventListener("click", () => {
 
         localizacaoPermitida = false;
 
         fecharPopupLocalizacao();
 
+    });
 
-    }
-);
+}
+
+
 
 
 /* =========================================================
-   BOTÃO — PERMITIR LOCALIZAÇÃO
+   BVENTURE — CONTROLE DE LOCALIZAÇÃO
 ========================================================= */
 
-if (
-    permitirLocalizacao
-) {
+function iniciarMonitoramentoLocalizacao() {
+    if (!navigator.geolocation) {
+        console.warn("GPS indisponível.");
+        return;
+    }
 
+    // Evita criar vários observadores simultâneos
+    if (observadorLocalizacao !== null) return;
+
+    observadorLocalizacao =
+        navigator.geolocation.watchPosition(
+            (posicao) => {
+                receberLocalizacaoJogador(posicao);
+            },
+            (erro) => {
+                console.warn("Erro de localização:", erro);
+
+                if (erro.code === 1) {
+                    localizacaoPermitida = false;
+
+                    sessionStorage.removeItem(
+                        "bventureLocalizacaoPermitida"
+                    );
+
+                    pararMonitoramentoLocalizacao();
+                }
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 10000
+            }
+        );
+}
+
+function pararMonitoramentoLocalizacao() {
+    if (observadorLocalizacao !== null) {
+        navigator.geolocation.clearWatch(
+            observadorLocalizacao
+        );
+
+        observadorLocalizacao = null;
+    }
+}
+
+// O navegador só solicitará permissão
+// quando o jogador clicar neste botão.
+if (permitirLocalizacao) {
     permitirLocalizacao.addEventListener(
         "click",
         () => {
-
-            /*
-               Fechar primeiro o popup do BVenture.
-            */
-
             fecharPopupLocalizacao();
+            iniciarMonitoramentoLocalizacao();
+        }
+    );
+}
 
 
-            if (
-    "geolocation" in navigator
-) {
+async function verificarPermissaoLocalizacao() {
+    if (!navigator.geolocation) {
+        console.warn(
+            "Este dispositivo não oferece geolocalização."
+        );
+        return;
+    }
 
-    /*
-       O Mapbox continua sendo ativado
-       para mostrar precisão e acompanhar
-       a localização.
-    */
+    if (!window.isSecureContext) {
+        console.warn(
+            "A localização exige HTTPS ou localhost."
+        );
+        return;
+    }
+
+    if (!navigator.permissions?.query) {
+        abrirPopupLocalizacao();
+        return;
+    }
 
     try {
+        const permissao = await navigator.permissions.query({
+            name: "geolocation"
+        });
 
-        geolocalizacao.trigger();
+        function atualizarEstado() {
+            if (permissao.state === "granted") {
+                localizacaoPermitida = true;
+                fecharPopupLocalizacao();
+                iniciarMonitoramentoLocalizacao();
+            } else {
+                localizacaoPermitida = false;
+                pararMonitoramentoLocalizacao();
 
-    }
+                if (permissao.state === "prompt") {
+                    abrirPopupLocalizacao();
+                } else {
+                    console.warn(
+                        "Localização bloqueada. Altere a permissão nas configurações do navegador."
+                    );
+                }
+            }
+        }
 
-    catch (erro) {
+        atualizarEstado();
+        permissao.onchange = atualizarEstado;
 
+    } catch (erro) {
         console.warn(
-            "Não foi possível ativar o controle do Mapbox.",
+            "Erro ao verificar permissão:",
             erro
         );
-
+        abrirPopupLocalizacao();
     }
-
-
-    /*
-       O navegador fornece as coordenadas
-       usadas pelo BVenture.
-    */
-
-    navigator.geolocation.watchPosition(
-
-        receberLocalizacaoJogador,
-
-        (erro) => {
-
-            console.warn(
-                "Erro ao acompanhar localização:",
-                erro
-            );
-
-        },
-
-        {
-
-            enableHighAccuracy:
-                true,
-
-            timeout:
-                10000,
-
-            maximumAge:
-                0
-
-        }
-
-    );
-
-}
-
-else {
-
-    console.warn(
-        "Geolocalização não disponível neste dispositivo."
-    );
-
-}
-
-        }
-    );
-
 }
 
 /* =========================================================
@@ -966,118 +992,44 @@ function obterAvatarJogador() {
    CRIAR / ATUALIZAR MARCADOR DO JOGADOR
 ========================================================= */
 
-function atualizarMarcadorJogador(
-    longitude,
-    latitude
-) {
 
-    const avatar =
-        obterAvatarJogador();
+function atualizarMarcadorJogador(longitude, latitude) {
+    const avatar = obterAvatarJogador();
 
+    if (!marcadorJogador) {
+        const elemento = document.createElement("div");
+        elemento.className = "marcador-jogador";
 
-    /*
-       Se nenhum avatar tiver sido escolhido,
-       mantém o ponto padrão do Mapbox.
-    */
-
-    if (
-        !avatar
-    ) {
-
-        return;
-
-    }
-
-
-    /*
-       Criar somente uma vez.
-    */
-
-    if (
-        !marcadorJogador
-    ) {
-
-        const elemento =
-            document.createElement(
-                "div"
+        if (avatar) {
+            const imagem = document.createElement("img");
+            imagem.src = avatar;
+            imagem.alt = "Sua localização";
+            imagem.draggable = false;
+            elemento.appendChild(imagem);
+        } else {
+            elemento.textContent = "📍";
+            elemento.setAttribute(
+                "aria-label",
+                "Sua localização"
             );
+        }
 
-
-        elemento.className =
-            "marcador-jogador";
-
-
-        const imagem =
-            document.createElement(
-                "img"
-            );
-
-
-        imagem.src =
-            avatar;
-
-
-        imagem.alt = 
-            t("Sua localização");
-
-
-        imagem.draggable =
-            false;
-
-
-        elemento.appendChild(
-            imagem
-        );
-
-
-        marcadorJogador =
-            new mapboxgl.Marker({
-
-                element:
-                    elemento,
-
-                anchor:
-                    "center"
-
-            })
-                .setLngLat([
-                    longitude,
-                    latitude
-                ])
-                .addTo(
-                    mapa
-                );
-
-
-        /*
-           Avisar ao CSS que agora existe
-           um avatar personalizado.
-
-           Assim escondemos somente o ponto
-           padrão, mantendo o círculo de precisão.
-        */
+        marcadorJogador = new mapboxgl.Marker({
+            element: elemento,
+            anchor: "center"
+        })
+            .setLngLat([longitude, latitude])
+            .addTo(mapa);
 
         document.body.classList.add(
             "avatar-jogador-ativo"
         );
-
-    }
-
-
-    /*
-       Nas próximas atualizações do GPS,
-       apenas mover o avatar.
-    */
-
-    else {
-
+    } else {
         marcadorJogador.setLngLat([
             longitude,
             latitude
         ]);
-
     }
-
 }
 
 /* =========================================================
@@ -1164,11 +1116,8 @@ mapa.on(
                 ========================================== */
 
                 if (!localizacaoPermitida) {
-
-                    abrirPopupLocalizacao();
-
+                    verificarPermissaoLocalizacao();
                     return;
-
                 }
 
 
@@ -1293,52 +1242,10 @@ mapa.on(
 
         atualizarProgresso();
 
+        await verificarPermissaoLocalizacao();
 
-        /*
-           Primeiro mostrar o popup temático
-           do BVenture.
 
-           A permissão real só será solicitada
-           depois que o jogador clicar em
-           "Permitir localização".
-        */
-
-        if (!localizacaoPermitida) {
-
-    setTimeout(
-        () => {
-
-            abrirPopupLocalizacao();
-
-        },
-        500
-    );
-
-}
-else {
-
-    navigator.geolocation.watchPosition(
-
-        receberLocalizacaoJogador,
-
-        (erro) => {
-
-            console.warn(
-                "Erro ao restaurar localização:",
-                erro
-            );
-
-        },
-
-        {
-            enableHighAccuracy: true,
-            timeout: 10000,
-            maximumAge: 0
-        }
-
-    );
-
-}
+       
 
     }
 );
@@ -1397,6 +1304,19 @@ function receberLocalizacaoJogador(
             precisao
 
     };
+
+
+    // Compartilhar a localização com as recomendações
+    window.dispatchEvent(
+        new CustomEvent("bventure:localizacao", {
+            detail: {
+                latitude,
+                longitude,
+                precisao
+            }
+        })
+    );
+
 
 
     /* =====================================================
