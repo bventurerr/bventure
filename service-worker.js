@@ -1,4 +1,4 @@
-const CACHE_NAME = "bventure-v8";
+const CACHE_NAME = "bventure-v9";
 
 const ARQUIVOS_CACHE = [
     "./",
