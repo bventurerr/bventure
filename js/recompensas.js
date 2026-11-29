@@ -1,534 +1,1260 @@
 
 /* =========================================================
-   BVENTURE — RECOMPENSAS
+   BVENTURE — SISTEMA DE RECOMPENSAS
+
    PARCEIRO: BOM CAFÉ
    DESCONTO: 15%
 
-   Firebase Auth + Firestore + Google Apps Script
-========================================================= */
+   FIREBASE AUTH + FIRESTORE
 
-import { auth, db } from "./firebase.js";
+   FUNCIONALIDADES:
+   - Verificar pontos turísticos desbloqueados
+   - Emitir voucher diretamente no Firebase
+   - Exibir voucher em pop-up
+   - Gerar QR Code de validação
+   - Reabrir voucher já emitido
+   - Identificar recompensa utilizada
+   - Impedir emissão duplicada
+   - Atualizar status em tempo real
+   - Animar entrada do voucher
+
+   SEM GOOGLE APPS SCRIPT
+   ========================================================= */
+
+
+// =========================================================
+// 1. IMPORTAÇÕES
+// =========================================================
 
 import {
-  onAuthStateChanged
+    auth,
+    db
+} from "./firebase.js";
+
+
+import {
+    onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 
+
 import {
-  doc,
-  onSnapshot
+    doc,
+    onSnapshot,
+    runTransaction,
+    serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
 
-/* =========================================================
-   CONFIGURAÇÃO
-========================================================= */
 
-// COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT.
-// Ela deve terminar em /exec.
-
-const APPS_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbzfkXYr6j12SqIMitzTVKvOuCjT0tvKBLLd3E1M8v3wWo_h5f9T_kFfsMJs5RXQBHV2/exec";
+// =========================================================
+// 2. CONFIGURAÇÕES
+// =========================================================
 
 const RECOMPENSA_ID = "bom-cafe-15";
 
-/* =========================================================
-   ELEMENTOS
-========================================================= */
+const RECOMPENSA_NOME = "Bom Café";
+
+const RECOMPENSA_DESCONTO = "15%";
+
+
+// =========================================================
+// 3. ELEMENTOS HTML
+// =========================================================
 
 const elementos = {
-  status: document.getElementById(
-    "recompensaBomCafeStatus"
-  ),
 
-  requisito: document.getElementById(
-    "recompensaBomCafeRequisito"
-  ),
+    status: document.getElementById(
+        "recompensaBomCafeStatus"
+    ),
 
-  botao: document.getElementById(
-    "recompensaBomCafeBotao"
-  ),
+    requisito: document.getElementById(
+        "recompensaBomCafeRequisito"
+    ),
 
-  feedback: document.getElementById(
-    "recompensaBomCafeFeedback"
-  ),
+    botao: document.getElementById(
+        "recompensaBomCafeBotao"
+    ),
 
-  voucher: document.getElementById(
-    "recompensaBomCafeVoucher"
-  ),
+    feedback: document.getElementById(
+        "recompensaBomCafeFeedback"
+    ),
 
-  voucherTexto: document.getElementById(
-    "recompensaBomCafeVoucherTexto"
-  ),
+    voucher: document.getElementById(
+        "recompensaBomCafeVoucher"
+    ),
 
-  codigo: document.getElementById(
-    "recompensaBomCafeCodigo"
-  )
+    voucherTexto: document.getElementById(
+        "recompensaBomCafeVoucherTexto"
+    ),
+
+    codigo: document.getElementById(
+        "recompensaBomCafeCodigo"
+    ),
+
+    modal: document.getElementById(
+        "recompensaBomCafeModal"
+    ),
+
+    modalFundo: document.getElementById(
+        "recompensaBomCafeModalFundo"
+    ),
+
+    modalFechar: document.getElementById(
+        "recompensaBomCafeModalFechar"
+    ),
+
+    modalJanela: document.querySelector(
+        "#recompensaBomCafeModal .recompensa-modal-janela"
+    )
+
 };
 
-/* =========================================================
-   ESTADO
-========================================================= */
+
+// =========================================================
+// 4. ESTADO DO SISTEMA
+// =========================================================
 
 let usuarioAtual = null;
+
 let locaisDesbloqueados = [];
+
 let voucherAtual = null;
 
 let carregandoProgresso = true;
+
 let carregandoVoucher = true;
+
 let emitindoVoucher = false;
 
 let cancelarProgresso = null;
+
 let cancelarVoucher = null;
 
-let iframeEnvio = null;
 let qrImagem = null;
 
-/* =========================================================
-   UTILITÁRIOS
-========================================================= */
+let ultimoFoco = null;
+
+let aguardandoEmissao = false;
+
+let versaoObservador = 0;
+
+
+// =========================================================
+// 5. MENSAGENS
+// =========================================================
 
 function mostrarMensagem(mensagem) {
-  if (elementos.feedback) {
+
+    if (!elementos.feedback) {
+        return;
+    }
+
     elementos.feedback.textContent = mensagem;
-  }
+
 }
 
-function urlConfigurada() {
-  return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/
-    .test(APPS_SCRIPT_URL);
+
+// =========================================================
+// 6. GERAR CÓDIGO ÚNICO
+// =========================================================
+
+function gerarCodigoVoucher() {
+
+    const bytes = new Uint8Array(12);
+
+    crypto.getRandomValues(bytes);
+
+    const codigo = Array.from(
+        bytes,
+        numero => numero.toString(16).padStart(2, "0")
+    ).join("").toUpperCase();
+
+    return "BV-" + codigo;
+
 }
+
+
+// =========================================================
+// 7. CRIAR URL DE VALIDAÇÃO
+// =========================================================
 
 function criarURLVoucher(codigo) {
-  const url = new URL(APPS_SCRIPT_URL);
-  url.searchParams.set("codigo", codigo);
-  return url.toString();
+
+    const url = new URL(
+        "./validar.html",
+        window.location.href
+    );
+
+    url.searchParams.set(
+        "codigo",
+        codigo
+    );
+
+    return url.toString();
+
 }
+
+
+// =========================================================
+// 8. CRIAR IMAGEM DO QR CODE
+// =========================================================
 
 function criarQRCode(url) {
-  return (
-    "https://api.qrserver.com/v1/create-qr-code/" +
-    "?size=240x240&margin=12&data=" +
-    encodeURIComponent(url)
-  );
+
+    return (
+        "https://api.qrserver.com/v1/create-qr-code/" +
+        "?size=240x240&margin=12&data=" +
+        encodeURIComponent(url)
+    );
+
 }
 
-/* =========================================================
-   QR CODE DO VOUCHER
-========================================================= */
+
+// =========================================================
+// 9. ATUALIZAR QR CODE
+// =========================================================
 
 function atualizarQRCode() {
-  if (!elementos.voucher) return;
 
-  if (!qrImagem) {
-    qrImagem = document.createElement("img");
+    if (!elementos.voucher) {
+        return;
+    }
 
-    qrImagem.id = "qrCodeBomCafe";
-    qrImagem.alt = "QR Code do voucher Bom Café";
+    if (!qrImagem) {
 
-    qrImagem.style.width = "180px";
-    qrImagem.style.height = "180px";
-    qrImagem.style.maxWidth = "100%";
-    qrImagem.style.display = "block";
-    qrImagem.style.margin = "16px auto";
-    qrImagem.style.borderRadius = "12px";
-    qrImagem.style.background = "#ffffff";
-    qrImagem.style.padding = "8px";
+        qrImagem = document.createElement("img");
 
-    elementos.voucher.appendChild(qrImagem);
-  }
+        qrImagem.id = "qrCodeBomCafe";
 
-  if (
-    !voucherAtual ||
-    !voucherAtual.codigoExibicao ||
-    !urlConfigurada()
-  ) {
-    qrImagem.hidden = true;
-    return;
-  }
+        qrImagem.alt =
+            "QR Code para validar o voucher Bom Café";
 
-  const url = criarURLVoucher(
-    voucherAtual.codigoExibicao
-  );
+        qrImagem.width = 180;
 
-  qrImagem.src = criarQRCode(url);
-  qrImagem.hidden = false;
+        qrImagem.height = 180;
+
+        qrImagem.loading = "lazy";
+
+        elementos.voucher.appendChild(qrImagem);
+
+    }
+
+    if (
+        !voucherAtual ||
+        !voucherAtual.codigoExibicao
+    ) {
+
+        qrImagem.hidden = true;
+
+        qrImagem.removeAttribute("src");
+
+        return;
+
+    }
+
+    const urlValidacao = criarURLVoucher(
+        voucherAtual.codigoExibicao
+    );
+
+    const urlImagem = criarQRCode(
+        urlValidacao
+    );
+
+    if (qrImagem.src !== urlImagem) {
+
+        qrImagem.src = urlImagem;
+
+    }
+
+    qrImagem.hidden = false;
+
 }
 
-/* =========================================================
-   INTERFACE
-========================================================= */
 
-function atualizarRecompensa() {
-  if (!elementos.botao) return;
+// =========================================================
+// 10. ANIMAÇÃO DO POP-UP
+// =========================================================
 
-  const carregando =
-    carregandoProgresso || carregandoVoucher;
+function animarEntradaVoucher() {
 
-  const possuiLocal =
-    locaisDesbloqueados.length >= 1;
+    const janela = elementos.modalJanela;
 
-  const elegivel =
-    !carregando &&
-    !!usuarioAtual &&
-    possuiLocal;
-
-  const statusVoucher = voucherAtual?.status;
-
-  const emitido =
-    statusVoucher === "emitido" ||
-    statusVoucher === "resgatado";
-
-  const resgatado =
-    statusVoucher === "resgatado";
-
-  let estado = "bloqueado";
-
-  if (carregando) {
-    estado = "carregando";
-  } else if (resgatado) {
-    estado = "resgatado";
-  } else if (emitido) {
-    estado = "emitido";
-  } else if (elegivel) {
-    estado = "disponivel";
-  }
-
-  /* STATUS */
-
-  if (elementos.status) {
-    const textos = {
-      carregando: "Verificando...",
-      bloqueado: "Bloqueada",
-      disponivel: "Disponível",
-      emitido: "Voucher emitido",
-      resgatado: "Resgatado"
-    };
-
-    elementos.status.dataset.status = estado;
-    elementos.status.textContent = textos[estado];
-  }
-
-  /* REQUISITO */
-
-  if (elementos.requisito) {
-    if (carregando) {
-      elementos.requisito.textContent =
-        "Consultando seu progresso...";
-    } else if (!usuarioAtual) {
-      elementos.requisito.textContent =
-        "Entre na sua conta para acessar recompensas.";
-    } else if (!possuiLocal && !emitido) {
-      elementos.requisito.textContent =
-        "Desbloqueie 1 ponto turístico para liberar o desconto.";
-    } else {
-      elementos.requisito.textContent =
-        "Requisito cumprido! Desconto de 15% na Bom Café.";
+    if (!janela) {
+        return;
     }
-  }
 
-  /* BOTÃO */
+    janela.classList.remove(
+        "voucher-entrando"
+    );
 
-  elementos.botao.disabled =
-    carregando ||
-    emitindoVoucher ||
-    !elegivel ||
-    voucherAtual !== null;
+    // Reinicia a animação ao reabrir o pop-up.
 
-  if (emitindoVoucher) {
-    elementos.botao.textContent =
-      "Gerando voucher...";
-  } else if (resgatado) {
-    elementos.botao.textContent =
-      "Recompensa resgatada";
-  } else if (emitido) {
-    elementos.botao.textContent =
-      "Voucher já emitido";
-  } else if (elegivel) {
-    elementos.botao.textContent =
-      "Desbloquear recompensa";
-  } else {
-    elementos.botao.textContent =
-      "Recompensa bloqueada";
-  }
+    void janela.offsetWidth;
 
-  /* VOUCHER */
+    janela.classList.add(
+        "voucher-entrando"
+    );
 
-  if (elementos.voucher) {
-    elementos.voucher.hidden = !emitido;
-  }
+}
 
-  if (emitido) {
+
+// =========================================================
+// 11. ABRIR POP-UP DO VOUCHER
+// =========================================================
+
+function abrirModalVoucher() {
+
+    if (!elementos.modal) {
+        return;
+    }
+
+    if (!voucherAtual) {
+        return;
+    }
+
+    const status = voucherAtual.status;
+
+    if (
+        status !== "emitido" &&
+        status !== "resgatado"
+    ) {
+        return;
+    }
+
+    atualizarDadosVoucher();
+
+    ultimoFoco = document.activeElement;
+
+    elementos.modal.hidden = false;
+
+    elementos.modal.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    document.body.classList.add(
+        "recompensa-modal-aberto"
+    );
+
+    animarEntradaVoucher();
+
+    if (elementos.modalFechar) {
+
+        elementos.modalFechar.focus();
+
+    }
+
+}
+
+
+// =========================================================
+// 12. FECHAR POP-UP DO VOUCHER
+// =========================================================
+
+function fecharModalVoucher() {
+
+    if (!elementos.modal) {
+        return;
+    }
+
+    if (elementos.modal.hidden) {
+        return;
+    }
+
+    elementos.modal.hidden = true;
+
+    elementos.modal.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    document.body.classList.remove(
+        "recompensa-modal-aberto"
+    );
+
+    if (elementos.modalJanela) {
+
+        elementos.modalJanela.classList.remove(
+            "voucher-entrando"
+        );
+
+    }
+
+    if (
+        ultimoFoco &&
+        ultimoFoco.isConnected &&
+        typeof ultimoFoco.focus === "function"
+    ) {
+
+        ultimoFoco.focus();
+
+    }
+
+    ultimoFoco = null;
+
+}
+
+
+// =========================================================
+// 13. ATUALIZAR INFORMAÇÕES DO VOUCHER
+// =========================================================
+
+function atualizarDadosVoucher() {
+
+    if (!voucherAtual) {
+        return;
+    }
+
+    const resgatado =
+        voucherAtual.status === "resgatado";
+
     if (elementos.voucherTexto) {
-      elementos.voucherTexto.textContent =
-        resgatado
-          ? "RESGATADO — seu desconto já foi utilizado."
-          : "Apresente este QR Code na Bom Café. Seu voucher também será enviado por e-mail.";
+
+        elementos.voucherTexto.textContent =
+            resgatado
+                ? "RESGATADO — Este voucher já foi utilizado e não pode ser usado novamente."
+                : "Apresente este QR Code na Bom Café para validar seu desconto de 15%.";
+
     }
 
     if (elementos.codigo) {
-      elementos.codigo.textContent =
-        "Código: " +
-        (voucherAtual.codigoExibicao || "—");
+
+        elementos.codigo.textContent =
+            "Código: " +
+            (
+                voucherAtual.codigoExibicao ||
+                "—"
+            );
+
     }
 
     atualizarQRCode();
-  } else if (qrImagem) {
-    qrImagem.hidden = true;
-  }
+
 }
 
-/* =========================================================
-   COMUNICAÇÃO COM GOOGLE APPS SCRIPT
-========================================================= */
 
-function criarIframeEnvio() {
-  if (iframeEnvio) return iframeEnvio;
+// =========================================================
+// 14. ATUALIZAR INTERFACE DA RECOMPENSA
+// =========================================================
 
-  iframeEnvio = document.createElement("iframe");
+function atualizarRecompensa() {
 
-  iframeEnvio.name = "bventureAppsScriptEnvio";
-  iframeEnvio.style.display = "none";
-  iframeEnvio.setAttribute("aria-hidden", "true");
+    if (!elementos.botao) {
+        return;
+    }
 
-  document.body.appendChild(iframeEnvio);
+    const carregando =
+        carregandoProgresso ||
+        carregandoVoucher;
 
-  return iframeEnvio;
+    const possuiLocal =
+        locaisDesbloqueados.length >= 1;
+
+    const elegivel =
+        !carregando &&
+        !!usuarioAtual &&
+        possuiLocal;
+
+    const statusVoucher =
+        voucherAtual?.status;
+
+    const emitido =
+        statusVoucher === "emitido" ||
+        statusVoucher === "resgatado";
+
+    const resgatado =
+        statusVoucher === "resgatado";
+
+    let estado = "bloqueado";
+
+
+    // -----------------------------------------------------
+    // DEFINIR ESTADO
+    // -----------------------------------------------------
+
+    if (carregando) {
+
+        estado = "carregando";
+
+    } else if (resgatado) {
+
+        estado = "resgatado";
+
+    } else if (emitido) {
+
+        estado = "emitido";
+
+    } else if (elegivel) {
+
+        estado = "disponivel";
+
+    }
+
+
+    // -----------------------------------------------------
+    // STATUS
+    // -----------------------------------------------------
+
+    if (elementos.status) {
+
+        const textos = {
+
+            carregando: "Verificando...",
+
+            bloqueado: "Bloqueada",
+
+            disponivel: "Disponível",
+
+            emitido: "Voucher emitido",
+
+            resgatado: "Resgatado"
+
+        };
+
+        elementos.status.dataset.status = estado;
+
+        elementos.status.textContent =
+            textos[estado];
+
+    }
+
+
+    // -----------------------------------------------------
+    // REQUISITO
+    // -----------------------------------------------------
+
+    if (elementos.requisito) {
+
+        if (carregando) {
+
+            elementos.requisito.textContent =
+                "Consultando seu progresso...";
+
+        } else if (!usuarioAtual) {
+
+            elementos.requisito.textContent =
+                "Entre na sua conta para acessar recompensas.";
+
+        } else if (!possuiLocal && !emitido) {
+
+            elementos.requisito.textContent =
+                "Desbloqueie 1 ponto turístico para liberar o desconto.";
+
+        } else {
+
+            elementos.requisito.textContent =
+                "Requisito cumprido! Desconto de 15% na Bom Café.";
+
+        }
+
+    }
+
+
+    // -----------------------------------------------------
+    // BOTÃO
+    // -----------------------------------------------------
+
+    if (emitindoVoucher) {
+
+        elementos.botao.disabled = true;
+
+        elementos.botao.textContent =
+            "Gerando voucher...";
+
+    } else if (carregando) {
+
+        elementos.botao.disabled = true;
+
+        elementos.botao.textContent =
+            "Verificando recompensa...";
+
+    } else if (resgatado) {
+
+        elementos.botao.disabled = false;
+
+        elementos.botao.textContent =
+            "Ver recompensa resgatada";
+
+    } else if (emitido) {
+
+        elementos.botao.disabled = false;
+
+        elementos.botao.textContent =
+            "Ver meu voucher";
+
+    } else if (elegivel) {
+
+        elementos.botao.disabled = false;
+
+        elementos.botao.textContent =
+            "Desbloquear recompensa";
+
+    } else {
+
+        elementos.botao.disabled = true;
+
+        elementos.botao.textContent =
+            "Recompensa bloqueada";
+
+    }
+
+
+    // -----------------------------------------------------
+    // DADOS DO VOUCHER
+    // -----------------------------------------------------
+
+    if (emitido) {
+
+        atualizarDadosVoucher();
+
+    } else {
+
+        if (qrImagem) {
+
+            qrImagem.hidden = true;
+
+        }
+
+        fecharModalVoucher();
+
+    }
+
 }
 
-function enviarParaAppsScript(dados) {
-  return new Promise((resolve, reject) => {
-    if (!urlConfigurada()) {
-      reject(new Error(
-        "Configure a URL do Google Apps Script."
-      ));
-      return;
-    }
 
-    criarIframeEnvio();
-
-    const formulario = document.createElement("form");
-
-    formulario.method = "POST";
-    formulario.action = APPS_SCRIPT_URL;
-    formulario.target = iframeEnvio.name;
-    formulario.style.display = "none";
-
-    for (const [chave, valor] of Object.entries(dados)) {
-      const campo = document.createElement("input");
-
-      campo.type = "hidden";
-      campo.name = chave;
-      campo.value = String(valor);
-
-      formulario.appendChild(campo);
-    }
-
-    document.body.appendChild(formulario);
-
-    // O Firestore será a confirmação definitiva.
-    // O formulário apenas inicia a solicitação.
-
-    try {
-      formulario.submit();
-      resolve();
-    } catch (erro) {
-      reject(erro);
-    } finally {
-      formulario.remove();
-    }
-  });
-}
-
-/* =========================================================
-   EMISSÃO DO VOUCHER
-========================================================= */
+// =========================================================
+// 15. EMITIR VOUCHER NO FIREBASE
+// =========================================================
 
 async function desbloquearRecompensa() {
-  if (
-    emitindoVoucher ||
-    !usuarioAtual ||
-    locaisDesbloqueados.length === 0 ||
-    voucherAtual !== null ||
-    carregandoProgresso ||
-    carregandoVoucher
-  ) {
-    return;
-  }
 
-  emitindoVoucher = true;
+    if (
+        emitindoVoucher ||
+        !usuarioAtual ||
+        locaisDesbloqueados.length === 0 ||
+        voucherAtual !== null ||
+        carregandoProgresso ||
+        carregandoVoucher
+    ) {
+        return;
+    }
 
-  mostrarMensagem(
-    "Gerando seu voucher de 15%..."
-  );
+    const usuarioEmissor = usuarioAtual;
 
-  atualizarRecompensa();
+    emitindoVoucher = true;
 
-  try {
-    const token = await usuarioAtual.getIdToken();
-
-    await enviarParaAppsScript({
-      acao: "emitirVoucher",
-      idToken: token,
-      recompensaId: RECOMPENSA_ID
-    });
+    aguardandoEmissao = true;
 
     mostrarMensagem(
-      "Solicitação enviada! Aguarde a emissão do voucher."
+        "Gerando seu voucher de 15%..."
     );
-  } catch (erro) {
-    console.error("Erro ao emitir voucher:", erro);
 
-    mostrarMensagem(
-      erro.message ||
-      "Não foi possível solicitar o voucher."
-    );
-  } finally {
-    emitindoVoucher = false;
     atualizarRecompensa();
-  }
+
+    try {
+
+        const referenciaUsuario = doc(
+            db,
+            "usuarios",
+            usuarioEmissor.uid
+        );
+
+        const referenciaVoucher = doc(
+            db,
+            "vouchers",
+            `${usuarioEmissor.uid}_${RECOMPENSA_ID}`
+        );
+
+        const codigoGerado =
+            gerarCodigoVoucher();
+
+
+        // A transação verifica novamente o progresso
+        // e impede criar outro voucher para a mesma
+        // recompensa e o mesmo jogador.
+
+        await runTransaction(
+            db,
+            async transacao => {
+
+                const documentoUsuario =
+                    await transacao.get(
+                        referenciaUsuario
+                    );
+
+                const documentoVoucher =
+                    await transacao.get(
+                        referenciaVoucher
+                    );
+
+
+                // Verificar se o jogador existe.
+
+                if (!documentoUsuario.exists()) {
+
+                    throw new Error(
+                        "Não foi possível encontrar os dados do jogador."
+                    );
+
+                }
+
+
+                // Verificar pontos desbloqueados.
+
+                const dadosUsuario =
+                    documentoUsuario.data();
+
+                const locais =
+                    Array.isArray(
+                        dadosUsuario.locaisDesbloqueados
+                    )
+                        ? dadosUsuario.locaisDesbloqueados
+                        : [];
+
+                const locaisValidos = locais.filter(
+                    id =>
+                        typeof id === "string" &&
+                        id.trim() !== ""
+                );
+
+                if (locaisValidos.length === 0) {
+
+                    throw new Error(
+                        "Desbloqueie pelo menos 1 ponto turístico para receber a recompensa."
+                    );
+
+                }
+
+
+                // Não permitir duplicação.
+
+                if (documentoVoucher.exists()) {
+
+                    const existente =
+                        documentoVoucher.data();
+
+                    if (
+                        existente.status === "emitido" ||
+                        existente.status === "resgatado"
+                    ) {
+
+                        return;
+
+                    }
+
+                    throw new Error(
+                        "Já existe um registro para esta recompensa."
+                    );
+
+                }
+
+
+                // Criar o voucher.
+
+                transacao.set(
+                    referenciaVoucher,
+                    {
+
+                        usuarioId:
+                            usuarioEmissor.uid,
+
+                        recompensaId:
+                            RECOMPENSA_ID,
+
+                        estabelecimento:
+                            RECOMPENSA_NOME,
+
+                        desconto:
+                            RECOMPENSA_DESCONTO,
+
+                        codigoExibicao:
+                            codigoGerado,
+
+                        status:
+                            "emitido",
+
+                        emitidoEm:
+                            serverTimestamp(),
+
+                        resgatadoEm:
+                            null
+
+                    }
+                );
+
+            }
+        );
+
+
+        if (usuarioAtual !== usuarioEmissor) {
+            return;
+        }
+
+        if (!voucherAtual) {
+
+            mostrarMensagem(
+                "Voucher gerado! Aguarde a atualização da recompensa."
+            );
+
+        }
+
+    } catch (erro) {
+
+        console.error(
+            "Erro ao emitir voucher:",
+            erro
+        );
+
+        aguardandoEmissao = false;
+
+        if (usuarioAtual === usuarioEmissor) {
+
+            mostrarMensagem(
+                erro.message ||
+                "Não foi possível gerar o voucher."
+            );
+
+        }
+
+    } finally {
+
+        emitindoVoucher = false;
+
+        atualizarRecompensa();
+
+    }
+
 }
 
-/* =========================================================
-   OBSERVADORES FIREBASE
-========================================================= */
+
+// =========================================================
+// 16. CLIQUE NO BOTÃO DA RECOMPENSA
+// =========================================================
+
+function clicarBotaoRecompensa() {
+
+    if (
+        emitindoVoucher ||
+        carregandoProgresso ||
+        carregandoVoucher
+    ) {
+        return;
+    }
+
+    const status =
+        voucherAtual?.status;
+
+    if (
+        status === "emitido" ||
+        status === "resgatado"
+    ) {
+
+        abrirModalVoucher();
+
+        return;
+
+    }
+
+    desbloquearRecompensa();
+
+}
+
+
+// =========================================================
+// 17. LIMPAR OBSERVADORES
+// =========================================================
 
 function limparObservadores() {
-  if (cancelarProgresso) {
-    cancelarProgresso();
-    cancelarProgresso = null;
-  }
 
-  if (cancelarVoucher) {
-    cancelarVoucher();
-    cancelarVoucher = null;
-  }
+    if (cancelarProgresso) {
+
+        cancelarProgresso();
+
+        cancelarProgresso = null;
+
+    }
+
+    if (cancelarVoucher) {
+
+        cancelarVoucher();
+
+        cancelarVoucher = null;
+
+    }
+
 }
+
+
+// =========================================================
+// 18. OBSERVAR JOGADOR
+// =========================================================
 
 function observarJogador(usuario) {
-  limparObservadores();
 
-  usuarioAtual = usuario;
-  locaisDesbloqueados = [];
-  voucherAtual = null;
+    limparObservadores();
 
-  carregandoProgresso = !!usuario;
-  carregandoVoucher = !!usuario;
+    versaoObservador++;
 
-  mostrarMensagem("");
+    const versaoAtual =
+        versaoObservador;
 
-  if (!usuario) {
-    carregandoProgresso = false;
-    carregandoVoucher = false;
+    fecharModalVoucher();
+
+    usuarioAtual = usuario;
+
+    locaisDesbloqueados = [];
+
+    voucherAtual = null;
+
+    aguardandoEmissao = false;
+
+    emitindoVoucher = false;
+
+    carregandoProgresso = !!usuario;
+
+    carregandoVoucher = !!usuario;
+
+    mostrarMensagem("");
+
+
+    // -----------------------------------------------------
+    // USUÁRIO DESCONECTADO
+    // -----------------------------------------------------
+
+    if (!usuario) {
+
+        carregandoProgresso = false;
+
+        carregandoVoucher = false;
+
+        atualizarRecompensa();
+
+        return;
+
+    }
+
+
+    // -----------------------------------------------------
+    // OBSERVAR PONTOS TURÍSTICOS
+    // -----------------------------------------------------
+
+    const referenciaUsuario = doc(
+        db,
+        "usuarios",
+        usuario.uid
+    );
+
+    cancelarProgresso = onSnapshot(
+
+        referenciaUsuario,
+
+        documento => {
+
+            if (
+                versaoAtual !== versaoObservador
+            ) {
+                return;
+            }
+
+            const dados = documento.exists()
+                ? documento.data()
+                : {};
+
+            const locais = Array.isArray(
+                dados.locaisDesbloqueados
+            )
+                ? dados.locaisDesbloqueados
+                : [];
+
+            locaisDesbloqueados = [
+                ...new Set(
+                    locais.filter(
+                        id =>
+                            typeof id === "string" &&
+                            id.trim() !== ""
+                    )
+                )
+            ];
+
+            carregandoProgresso = false;
+
+            atualizarRecompensa();
+
+        },
+
+        erro => {
+
+            if (
+                versaoAtual !== versaoObservador
+            ) {
+                return;
+            }
+
+            console.error(
+                "Erro ao consultar progresso:",
+                erro
+            );
+
+            carregandoProgresso = true;
+
+            mostrarMensagem(
+                "Não foi possível consultar seus pontos turísticos."
+            );
+
+            atualizarRecompensa();
+
+        }
+
+    );
+
+
+    // -----------------------------------------------------
+    // OBSERVAR VOUCHER DO JOGADOR
+    // -----------------------------------------------------
+
+    const referenciaVoucher = doc(
+        db,
+        "vouchers",
+        `${usuario.uid}_${RECOMPENSA_ID}`
+    );
+
+    cancelarVoucher = onSnapshot(
+
+        referenciaVoucher,
+
+        documento => {
+
+            if (
+                versaoAtual !== versaoObservador
+            ) {
+                return;
+            }
+
+            const voucherAnterior =
+                voucherAtual;
+
+            voucherAtual = documento.exists()
+                ? documento.data()
+                : null;
+
+            carregandoVoucher = false;
+
+            const status =
+                voucherAtual?.status;
+
+
+            // Voucher emitido.
+
+            if (status === "emitido") {
+
+                mostrarMensagem(
+                    "Voucher emitido! Apresente o QR Code na Bom Café."
+                );
+
+            }
+
+
+            // Voucher resgatado.
+
+            else if (status === "resgatado") {
+
+                mostrarMensagem(
+                    "Seu desconto de 15% já foi utilizado."
+                );
+
+            }
+
+
+            // Voucher removido.
+
+            else if (voucherAnterior) {
+
+                mostrarMensagem("");
+
+            }
+
+
+            atualizarRecompensa();
+
+
+            // Abrir o voucher automaticamente
+            // após a emissão.
+
+            if (
+                aguardandoEmissao &&
+                status === "emitido"
+            ) {
+
+                aguardandoEmissao = false;
+
+                abrirModalVoucher();
+
+            }
+
+        },
+
+        erro => {
+
+            if (
+                versaoAtual !== versaoObservador
+            ) {
+                return;
+            }
+
+            console.error(
+                "Erro ao consultar voucher:",
+                erro
+            );
+
+            carregandoVoucher = true;
+
+            mostrarMensagem(
+                "Não foi possível consultar seu voucher."
+            );
+
+            atualizarRecompensa();
+
+        }
+
+    );
 
     atualizarRecompensa();
-    return;
-  }
 
-  const referenciaUsuario = doc(
-    db,
-    "usuarios",
-    usuario.uid
-  );
-
-  cancelarProgresso = onSnapshot(
-    referenciaUsuario,
-
-    documento => {
-      const dados = documento.exists()
-        ? documento.data()
-        : {};
-
-      const locais = Array.isArray(
-        dados.locaisDesbloqueados
-      )
-        ? dados.locaisDesbloqueados
-        : [];
-
-      locaisDesbloqueados = [
-        ...new Set(
-          locais.filter(
-            id =>
-              typeof id === "string" &&
-              id.trim() !== ""
-          )
-        )
-      ];
-
-      carregandoProgresso = false;
-      atualizarRecompensa();
-    },
-
-    erro => {
-      console.error("Erro no progresso:", erro);
-
-      carregandoProgresso = true;
-
-      mostrarMensagem(
-        "Não foi possível consultar seus pontos turísticos."
-      );
-
-      atualizarRecompensa();
-    }
-  );
-
-  const referenciaVoucher = doc(
-    db,
-    "vouchers",
-    `${usuario.uid}_${RECOMPENSA_ID}`
-  );
-
-  cancelarVoucher = onSnapshot(
-    referenciaVoucher,
-
-    documento => {
-      voucherAtual = documento.exists()
-        ? documento.data()
-        : null;
-
-      carregandoVoucher = false;
-
-      if (voucherAtual?.status === "emitido") {
-        mostrarMensagem(
-          "Voucher emitido! Apresente o QR Code na Bom Café."
-        );
-      } else if (
-        voucherAtual?.status === "resgatado"
-      ) {
-        mostrarMensagem(
-          "Seu desconto de 15% já foi utilizado."
-        );
-      }
-
-      atualizarRecompensa();
-    },
-
-    erro => {
-      console.error("Erro no voucher:", erro);
-
-      carregandoVoucher = true;
-
-      mostrarMensagem(
-        "Não foi possível consultar seu voucher."
-      );
-
-      atualizarRecompensa();
-    }
-  );
-
-  atualizarRecompensa();
 }
 
-/* =========================================================
-   INICIALIZAÇÃO
-========================================================= */
+
+// =========================================================
+// 19. EVENTOS DO POP-UP
+// =========================================================
+
+
+// Fechar pelo botão X.
+
+if (elementos.modalFechar) {
+
+    elementos.modalFechar.addEventListener(
+        "click",
+        fecharModalVoucher
+    );
+
+}
+
+
+// Fechar clicando no fundo.
+
+if (elementos.modalFundo) {
+
+    elementos.modalFundo.addEventListener(
+        "click",
+        fecharModalVoucher
+    );
+
+}
+
+
+// Fechar pressionando ESC.
+
+document.addEventListener(
+    "keydown",
+    evento => {
+
+        if (
+            evento.key === "Escape" &&
+            elementos.modal &&
+            !elementos.modal.hidden
+        ) {
+
+            fecharModalVoucher();
+
+        }
+
+    }
+);
+
+
+// =========================================================
+// 20. ACESSIBILIDADE DO POP-UP
+// =========================================================
+
+document.addEventListener(
+    "keydown",
+    evento => {
+
+        if (
+            evento.key !== "Tab" ||
+            !elementos.modal ||
+            elementos.modal.hidden
+        ) {
+            return;
+        }
+
+        const controles = [
+            ...elementos.modal.querySelectorAll(
+                'button:not([disabled]), ' +
+                'a[href], ' +
+                'input:not([disabled]), ' +
+                'select:not([disabled]), ' +
+                'textarea:not([disabled]), ' +
+                '[tabindex]:not([tabindex="-1"])'
+            )
+        ].filter(
+            controle =>
+                controle.getClientRects().length > 0
+        );
+
+        if (controles.length === 0) {
+
+            evento.preventDefault();
+
+            elementos.modalJanela?.focus();
+
+            return;
+
+        }
+
+        const primeiro =
+            controles[0];
+
+        const ultimo =
+            controles[controles.length - 1];
+
+        if (
+            evento.shiftKey &&
+            document.activeElement === primeiro
+        ) {
+
+            evento.preventDefault();
+
+            ultimo.focus();
+
+        } else if (
+            !evento.shiftKey &&
+            document.activeElement === ultimo
+        ) {
+
+            evento.preventDefault();
+
+            primeiro.focus();
+
+        }
+
+    }
+);
+
+
+// =========================================================
+// 21. INICIALIZAÇÃO
+// =========================================================
 
 if (elementos.botao) {
-  elementos.botao.addEventListener(
-    "click",
-    desbloquearRecompensa
-  );
 
-  onAuthStateChanged(
-    auth,
-    observarJogador
-  );
+    elementos.botao.addEventListener(
+        "click",
+        clicarBotaoRecompensa
+    );
+
+    onAuthStateChanged(
+        auth,
+        observarJogador
+    );
+
 }

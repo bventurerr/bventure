@@ -26,7 +26,7 @@
 
     <link rel="stylesheet" href="css/missoes.css">
 
-    <link rel="stylesheet" href="css/recompensas.css">
+    <link rel="stylesheet" href="css/recompensas.css?v=7">
 
     <link rel="stylesheet" href="css/empresas.css">
 
@@ -1251,42 +1251,6 @@
                         ></p>
 
 
-                        <!-- VOUCHER EMITIDO -->
-
-                        <div
-                            class="recompensa-voucher"
-                            id="recompensaBomCafeVoucher"
-                            hidden
-                        >
-
-                            <div class="recompensa-voucher-topo">
-
-                                <span>
-                                    SEU VOUCHER BVENTURE
-                                </span>
-
-                                <strong>
-                                    BOM CAFÉ
-                                </strong>
-
-                            </div>
-
-                            <div class="recompensa-voucher-desconto">
-                                15% OFF
-                            </div>
-
-                            <p id="recompensaBomCafeVoucherTexto">
-                                Seu voucher foi emitido.
-                            </p>
-
-                            <div
-                                class="recompensa-voucher-codigo"
-                                id="recompensaBomCafeCodigo"
-                            >
-                                Voucher vinculado à sua conta
-                            </div>
-
-                        </div>
 
                     </div>
 
@@ -3122,13 +3086,71 @@
 
 </div>
 
+<!-- VOUCHER EMITIDO — POP-UP -->
+
+<div
+    class="recompensa-modal"
+    id="recompensaBomCafeModal"
+    hidden
+    aria-hidden="true"
+>
+    <div
+        class="recompensa-modal-fundo"
+        id="recompensaBomCafeModalFundo"
+    ></div>
+
+    <div
+        class="recompensa-modal-janela"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="recompensaBomCafeModalTitulo"
+        tabindex="-1"
+    >
+        <button
+            type="button"
+            class="recompensa-modal-fechar"
+            id="recompensaBomCafeModalFechar"
+            aria-label="Fechar voucher"
+        >
+            &times;
+        </button>
+
+        <div
+            class="recompensa-voucher"
+            id="recompensaBomCafeVoucher"
+        >
+            <div class="recompensa-voucher-topo">
+                <span>SEU VOUCHER BVENTURE</span>
+                <strong id="recompensaBomCafeModalTitulo">
+                    BOM CAFÉ
+                </strong>
+            </div>
+
+            <div class="recompensa-voucher-desconto">
+                15% OFF
+            </div>
+
+            <p id="recompensaBomCafeVoucherTexto">
+                Apresente este QR Code ao estabelecimento
+                para utilizar sua recompensa.
+            </p>
+
+            <div
+                class="recompensa-voucher-codigo"
+                id="recompensaBomCafeCodigo"
+            >
+                Voucher vinculado à sua conta
+            </div>
+        </div>
+    </div>
+</div>
 
     <!-- =========================================================
         JAVASCRIPT
     ========================================================= -->
 
         
-    <script src="js/app.js"></script>
+   
 
     <script src="js/navegacao.js"></script>
 
