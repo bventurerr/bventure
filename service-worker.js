@@ -4,7 +4,7 @@
    Cache e funcionamento offline
    ========================================== */
 
-const CACHE_NAME = "bventure-v11";
+const CACHE_NAME = "bventure-v12";
 
 const ARQUIVOS_CACHE = [
     "./",
