@@ -67,6 +67,226 @@ const CONFIG_MAPA = {
 const MODO_DESENVOLVIMENTO = false;
 
 
+/* =========================================================
+   BVENTURE — NOTIFICAÇÃO DE PROXIMIDADE
+   Aviso aos 250 metros
+   Não altera o desbloqueio do puzzle
+========================================================= */
+
+const RAIO_NOTIFICACAO_METROS = 250;
+const RAIO_REARME_NOTIFICACAO_METROS = 300;
+
+const locaisNotificados = new Set();
+
+let filaNotificacoes = [];
+let notificacaoEmExibicao = false;
+
+function criarNotificacaoProximidade() {
+    if (document.getElementById("bventureAvisoProximidade")) {
+        return;
+    }
+
+    const estilo = document.createElement("style");
+
+    estilo.textContent = `
+        #bventureAvisoProximidade {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translate(-50%, -20px);
+            width: calc(100% - 32px);
+            max-width: 390px;
+            z-index: 99999;
+            padding: 16px 42px 16px 18px;
+            border-radius: 16px;
+            background: #103d3a;
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+            font-family: Arial, sans-serif;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s, transform 0.35s,
+                        visibility 0.35s;
+            pointer-events: none;
+        }
+
+        #bventureAvisoProximidade.visivel {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, 0);
+            pointer-events: auto;
+        }
+
+        #bventureAvisoProximidade strong {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 16px;
+        }
+
+        #bventureAvisoProximidade p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        #bventureFecharAviso {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            border: none;
+            background: transparent;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+    `;
+
+    document.head.appendChild(estilo);
+
+    const aviso = document.createElement("div");
+
+    aviso.id = "bventureAvisoProximidade";
+    aviso.setAttribute("role", "status");
+    aviso.setAttribute("aria-live", "polite");
+
+    const titulo = document.createElement("strong");
+    titulo.id = "bventureAvisoTitulo";
+
+    const descricao = document.createElement("p");
+    descricao.id = "bventureAvisoDescricao";
+
+    const fechar = document.createElement("button");
+    fechar.id = "bventureFecharAviso";
+    fechar.type = "button";
+    fechar.textContent = "×";
+    fechar.setAttribute("aria-label", "Fechar aviso");
+
+    fechar.addEventListener("click", () => {
+        aviso.classList.remove("visivel");
+    });
+
+    aviso.append(titulo, descricao, fechar);
+    document.body.appendChild(aviso);
+}
+
+function exibirProximaNotificacao() {
+    if (notificacaoEmExibicao || filaNotificacoes.length === 0) {
+        return;
+    }
+
+    criarNotificacaoProximidade();
+
+    const local = filaNotificacoes.shift();
+
+    const aviso = document.getElementById(
+        "bventureAvisoProximidade"
+    );
+
+    const titulo = document.getElementById(
+        "bventureAvisoTitulo"
+    );
+
+    const descricao = document.getElementById(
+        "bventureAvisoDescricao"
+    );
+
+    if (!aviso || !titulo || !descricao) {
+        return;
+    }
+
+    notificacaoEmExibicao = true;
+
+    titulo.textContent = "📍 Uma aventura está por perto!";
+
+    descricao.textContent =
+        `Você está a menos de 250 metros de ${local.nome}! ` +
+        "Continue explorando para desbloquear uma nova experiência.";
+
+    aviso.classList.remove("visivel");
+
+    requestAnimationFrame(() => {
+        aviso.classList.add("visivel");
+    });
+
+    setTimeout(() => {
+        aviso.classList.remove("visivel");
+
+        setTimeout(() => {
+            notificacaoEmExibicao = false;
+            exibirProximaNotificacao();
+        }, 400);
+    }, 6500);
+}
+
+function verificarNotificacoesProximidade() {
+    if (
+        !localizacaoJogador ||
+        typeof pontosTuristicos === "undefined" ||
+        !Array.isArray(pontosTuristicos)
+    ) {
+        return;
+    }
+
+    // Evita alertas quando o GPS estiver muito impreciso.
+    if (
+        !Number.isFinite(localizacaoJogador.precisao) ||
+        localizacaoJogador.precisao > 100
+    ) {
+        return;
+    }
+
+    const proximos = [];
+
+    pontosTuristicos.forEach((local) => {
+        if (
+            !local ||
+            !Array.isArray(local.coordenadasMapa) ||
+            local.coordenadasMapa.length !== 2
+        ) {
+            return;
+        }
+
+        const longitude = Number(local.coordenadasMapa[0]);
+        const latitude = Number(local.coordenadasMapa[1]);
+
+        if (!Number.isFinite(latitude) ||
+            !Number.isFinite(longitude)) {
+            return;
+        }
+
+        const distancia = calcularDistanciaMetros(
+            localizacaoJogador.latitude,
+            localizacaoJogador.longitude,
+            latitude,
+            longitude
+        );
+
+        if (distancia > RAIO_REARME_NOTIFICACAO_METROS) {
+            locaisNotificados.delete(local.id);
+        }
+
+        if (
+            distancia <= RAIO_NOTIFICACAO_METROS &&
+            !locaisNotificados.has(local.id) &&
+            !localJaDesbloqueado(local.id)
+        ) {
+            proximos.push({ local, distancia });
+        }
+    });
+
+    // Se houver vários locais próximos, avisa primeiro o mais perto.
+    proximos.sort((a, b) => a.distancia - b.distancia);
+
+    proximos.forEach(({ local }) => {
+        locaisNotificados.add(local.id);
+        filaNotificacoes.push(local);
+    });
+
+    exibirProximaNotificacao();
+}
+
+
 /*
    Distância máxima para desbloquear
    quando MODO_DESENVOLVIMENTO = false.
@@ -1328,7 +1548,9 @@ function receberLocalizacaoJogador(
         latitude
     );
 
-
+    // Verificar pontos turísticos a até 250 metros.
+    verificarNotificacoesProximidade();
+    
     /* =====================================================
        PRIMEIRA LOCALIZAÇÃO
     ===================================================== */
