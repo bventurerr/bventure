@@ -1550,7 +1550,7 @@ function receberLocalizacaoJogador(
 
     // Verificar pontos turísticos a até 250 metros.
     verificarNotificacoesProximidade();
-    
+
     /* =====================================================
        PRIMEIRA LOCALIZAÇÃO
     ===================================================== */
@@ -2346,13 +2346,13 @@ return;
                     : `${distancia} m`;
 
 
-           abrirPopupProximidade({
+         abrirPopupProximidade({
 
     titulo:
-        "Você está longe deste local",
+        `Você está longe de ${local.nome}`,
 
     texto:
-        "Aproxime-se deste ponto de exploração para desbloqueá-lo.",
+        `Aproxime-se do local para desbloquear este ponto turístico.`,
 
     distancia:
         textoDistancia

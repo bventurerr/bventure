@@ -60,6 +60,284 @@ let confirmando = false;
 
 
 /* ==========================================
+   BVENTURE — POPUP DE CONFIRMAÇÃO
+   ========================================== */
+
+function criarPopupConfirmacao() {
+    if (document.getElementById("bvConfirmacaoOverlay")) {
+        return;
+    }
+
+    const estilo = document.createElement("style");
+
+    estilo.textContent = `
+        .bv-confirmacao-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(7px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .bv-confirmacao-overlay.aberto {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .bv-confirmacao-card {
+            position: relative;
+            width: 100%;
+            max-width: 390px;
+            padding: 32px 24px 26px;
+            background: #061d20;
+            border: 1px solid rgba(186, 255, 69, 0.55);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+            text-align: center;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            transform: translateY(35px) scale(0.96);
+            transition: transform 0.35s ease;
+        }
+
+        .bv-confirmacao-overlay.aberto .bv-confirmacao-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .bv-confirmacao-icone {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 20px;
+            border-radius: 22px;
+            background: rgba(186, 255, 69, 0.12);
+            color: #baff45;
+            font-size: 38px;
+        }
+
+        .bv-confirmacao-marca {
+            margin-bottom: 12px;
+            color: #baff45;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 4px;
+        }
+
+        .bv-confirmacao-card h2 {
+            margin: 0 0 14px;
+            color: #ffffff;
+            font-size: 25px;
+            line-height: 1.2;
+        }
+
+        .bv-confirmacao-card p {
+            margin: 0;
+            color: #b8c8c6;
+            font-size: 15px;
+            line-height: 1.65;
+        }
+
+        .bv-confirmacao-aviso {
+            margin-top: 18px;
+            padding: 13px;
+            border: 1px solid rgba(255, 216, 77, 0.25);
+            border-radius: 12px;
+            background: rgba(255, 216, 77, 0.07);
+            color: #ffd84d;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .bv-confirmacao-botoes {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 26px;
+        }
+
+        .bv-confirmacao-botoes button {
+            width: 100%;
+            min-height: 50px;
+            border-radius: 13px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .bv-confirmacao-aceitar {
+            border: none;
+            background: #baff45;
+            color: #09201c;
+        }
+
+        .bv-confirmacao-cancelar {
+            border: 1px solid rgba(255,255,255,0.22);
+            background: transparent;
+            color: #ffffff;
+        }
+
+        .bv-confirmacao-botoes button:active {
+            transform: scale(0.97);
+        }
+
+        .bv-confirmacao-botoes button:focus-visible {
+            outline: 3px solid #00bfd8;
+            outline-offset: 3px;
+        }
+    `;
+
+    document.head.appendChild(estilo);
+
+    const overlay = document.createElement("div");
+
+    overlay.id = "bvConfirmacaoOverlay";
+    overlay.className = "bv-confirmacao-overlay";
+    overlay.setAttribute("aria-hidden", "true");
+
+    overlay.innerHTML = `
+        <div class="bv-confirmacao-card"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="bvConfirmacaoTitulo"
+             aria-describedby="bvConfirmacaoDescricao">
+
+            <div class="bv-confirmacao-marca">BVENTURE</div>
+
+            <div class="bv-confirmacao-icone">✓</div>
+
+            <h2 id="bvConfirmacaoTitulo">
+                Confirmar resgate?
+            </h2>
+
+            <p id="bvConfirmacaoDescricao">
+                Deseja realmente utilizar esta recompensa?
+            </p>
+
+            <div class="bv-confirmacao-aviso">
+                ⚠️ Esta ação não poderá ser desfeita.
+                O voucher ficará indisponível após o resgate.
+            </div>
+
+            <div class="bv-confirmacao-botoes">
+                <button
+                    type="button"
+                    class="bv-confirmacao-aceitar"
+                    id="bvConfirmacaoAceitar">
+                    Confirmar resgate
+                </button>
+
+                <button
+                    type="button"
+                    class="bv-confirmacao-cancelar"
+                    id="bvConfirmacaoCancelar">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+}
+
+function solicitarConfirmacaoResgate() {
+    criarPopupConfirmacao();
+
+    return new Promise((resolve) => {
+        const overlay = document.getElementById(
+            "bvConfirmacaoOverlay"
+        );
+
+        const aceitar = document.getElementById(
+            "bvConfirmacaoAceitar"
+        );
+
+        const cancelar = document.getElementById(
+            "bvConfirmacaoCancelar"
+        );
+
+        let resolvido = false;
+
+        const focoAnterior = document.activeElement;
+
+        function finalizar(confirmou) {
+            if (resolvido) return;
+
+            resolvido = true;
+
+            overlay.classList.remove("aberto");
+            overlay.setAttribute("aria-hidden", "true");
+
+            aceitar.removeEventListener("click", confirmar);
+            cancelar.removeEventListener("click", cancelarAcao);
+            overlay.removeEventListener("click", clicarFora);
+            document.removeEventListener("keydown", teclaPressionada);
+
+            if (focoAnterior?.focus) {
+                focoAnterior.focus();
+            }
+
+            resolve(confirmou);
+        }
+
+        function confirmar() {
+            finalizar(true);
+        }
+
+        function cancelarAcao() {
+            finalizar(false);
+        }
+
+        function clicarFora(evento) {
+            if (evento.target === overlay) {
+                cancelarAcao();
+            }
+        }
+
+        function teclaPressionada(evento) {
+            if (evento.key === "Escape") {
+                cancelarAcao();
+            }
+
+            if (evento.key === "Tab") {
+                const botoes = [aceitar, cancelar];
+                const indice = botoes.indexOf(document.activeElement);
+
+                if (evento.shiftKey && indice <= 0) {
+                    evento.preventDefault();
+                    cancelar.focus();
+                } else if (!evento.shiftKey && indice >= 1) {
+                    evento.preventDefault();
+                    aceitar.focus();
+                }
+            }
+        }
+
+        aceitar.addEventListener("click", confirmar);
+        cancelar.addEventListener("click", cancelarAcao);
+        overlay.addEventListener("click", clicarFora);
+        document.addEventListener("keydown", teclaPressionada);
+
+        overlay.setAttribute("aria-hidden", "false");
+
+        requestAnimationFrame(() => {
+            overlay.classList.add("aberto");
+            aceitar.focus();
+        });
+    });
+}
+
+
+/* ==========================================
    INTERFACE
    ========================================== */
 
@@ -315,10 +593,7 @@ async function confirmarResgate() {
         return;
     }
 
-    const confirmou = window.confirm(
-        "Deseja realmente consumir este voucher? " +
-        "Esta ação não poderá ser desfeita."
-    );
+    const confirmou = await solicitarConfirmacaoResgate();
 
     if (!confirmou) {
         return;
