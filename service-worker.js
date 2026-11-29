@@ -1,4 +1,10 @@
-const CACHE_NAME = "bventure-v10";
+
+/* ==========================================
+   BVENTURE — SERVICE WORKER
+   Cache e funcionamento offline
+   ========================================== */
+
+const CACHE_NAME = "bventure-v11";
 
 const ARQUIVOS_CACHE = [
     "./",
@@ -14,171 +20,95 @@ const ARQUIVOS_CACHE = [
 ];
 
 
-// ======================================================
+// ==========================================
 // INSTALAÇÃO
-// ======================================================
+// ==========================================
 
 self.addEventListener("install", (event) => {
 
     event.waitUntil(
-
         caches.open(CACHE_NAME)
-            .then((cache) => {
-                return cache.addAll(ARQUIVOS_CACHE);
-            })
-
+            .then(cache => cache.addAll(ARQUIVOS_CACHE))
     );
 
-    // Nova versão assume imediatamente
     self.skipWaiting();
 
 });
 
 
-// ======================================================
+// ==========================================
 // ATIVAÇÃO
-// ======================================================
+// ==========================================
 
 self.addEventListener("activate", (event) => {
 
-    event.waitUntil(
+    event.waitUntil((async () => {
 
-        (async () => {
+        const nomesCaches = await caches.keys();
 
-            // Remove caches antigos
-            const nomesCaches = await caches.keys();
+        await Promise.all(
+            nomesCaches
+                .filter(nome =>
+                    nome.startsWith("bventure-") &&
+                    nome !== CACHE_NAME
+                )
+                .map(nome => caches.delete(nome))
+        );
 
-            await Promise.all(
+        await self.clients.claim();
 
-                nomesCaches.map((nomeCache) => {
+        const clientes = await self.clients.matchAll({
+            type: "window",
+            includeUncontrolled: true
+        });
 
-                    if (nomeCache !== CACHE_NAME) {
-                        return caches.delete(nomeCache);
-                    }
-
-                })
-
-            );
-
-
-            // Assume todas as páginas abertas
-            await self.clients.claim();
-
-
-            // Avisa páginas/PWA que existe uma nova versão
-            const clientes = await self.clients.matchAll({
-                type: "window",
-                includeUncontrolled: true
+        clientes.forEach(cliente => {
+            cliente.postMessage({
+                tipo: "BVENTURE_ATUALIZADO"
             });
+        });
 
-            clientes.forEach((cliente) => {
-
-                cliente.postMessage({
-                    tipo: "BVENTURE_ATUALIZADO"
-                });
-
-            });
-
-        })()
-
-    );
+    })());
 
 });
 
 
-// ======================================================
+// ==========================================
 // REQUISIÇÕES
-// ======================================================
+// ==========================================
 
 self.addEventListener("fetch", (event) => {
 
     const request = event.request;
 
-
-    // Somente GET
     if (request.method !== "GET") {
         return;
     }
 
-
     const url = new URL(request.url);
 
-
-    // Firebase, Mapbox, Google etc. continuam normais
     if (url.origin !== self.location.origin) {
         return;
     }
 
 
-    // ==================================================
-    // HTML / NAVEGAÇÃO
-    // NETWORK FIRST
-    // ==================================================
+    // ======================================
+    // PÁGINAS HTML
+    // ======================================
 
     if (request.mode === "navigate") {
 
-        event.respondWith(
-
-            (async () => {
-
-                try {
-
-                    const response = await fetch(request);
-
-                    if (response && response.ok) {
-
-                        const cache = await caches.open(CACHE_NAME);
-
-                        await cache.put(
-                            request,
-                            response.clone()
-                        );
-
-                    }
-
-                    return response;
-
-                }
-
-                catch (erro) {
-
-                    const cache = await caches.match(request);
-
-                    if (cache) {
-                        return cache;
-                    }
-
-                    return caches.match("./index.html");
-
-                }
-
-            })()
-
-        );
-
-        return;
-    }
-
-
-    // ==================================================
-    // CSS / JS / IMAGENS / ARQUIVOS LOCAIS
-    // NETWORK FIRST
-    // ==================================================
-
-    event.respondWith(
-
-        (async () => {
+        event.respondWith((async () => {
 
             try {
 
                 const response = await fetch(request);
 
-                if (
-                    response &&
-                    response.status === 200
-                ) {
+                if (response.ok) {
 
-                    const cache = await caches.open(CACHE_NAME);
+                    const cache = await caches.open(
+                        CACHE_NAME
+                    );
 
                     await cache.put(
                         request,
@@ -189,22 +119,86 @@ self.addEventListener("fetch", (event) => {
 
                 return response;
 
-            }
+            } catch (erro) {
 
-            catch (erro) {
-
-                const cache = await caches.match(request);
+                const cache = await caches.match(
+                    request
+                );
 
                 if (cache) {
                     return cache;
                 }
 
-                return Response.error();
+                // Não substituir validar.html
+                // ou outras páginas por index.html.
+
+                return new Response(
+                    `<!DOCTYPE html>
+                    <html lang="pt-BR">
+                    <head>
+                        <meta charset="UTF-8">
+                        <meta name="viewport"
+                              content="width=device-width, initial-scale=1">
+                        <title>Bventure — Offline</title>
+                    </head>
+                    <body>
+                        <h1>Sem conexão</h1>
+                        <p>Não foi possível carregar esta página.</p>
+                        <p>Verifique sua internet e tente novamente.</p>
+                    </body>
+                    </html>`,
+                    {
+                        status: 503,
+                        headers: {
+                            "Content-Type":
+                                "text/html; charset=utf-8"
+                        }
+                    }
+                );
 
             }
 
-        })()
+        })());
 
-    );
+        return;
+    }
+
+
+    // ======================================
+    // CSS, JS E ARQUIVOS LOCAIS
+    // ======================================
+
+    event.respondWith((async () => {
+
+        try {
+
+            const response = await fetch(request);
+
+            if (response.ok) {
+
+                const cache = await caches.open(
+                    CACHE_NAME
+                );
+
+                await cache.put(
+                    request,
+                    response.clone()
+                );
+
+            }
+
+            return response;
+
+        } catch (erro) {
+
+            const cache = await caches.match(
+                request
+            );
+
+            return cache || Response.error();
+
+        }
+
+    })());
 
 });
