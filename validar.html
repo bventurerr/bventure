@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Validar voucher | Bventure</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&family=Oxanium:wght@600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="./css/validar.css">
+</head>
+
+<body>
+
+    <main class="validacao-pagina">
+
+        <section class="validacao-card">
+
+            <div class="validacao-marca">
+                BVENTURE
+            </div>
+
+            <div class="validacao-icone" id="validacaoIcone">
+                ✓
+            </div>
+
+            <span class="validacao-etiqueta">
+                VALIDAÇÃO DE RECOMPENSA
+            </span>
+
+            <h1 id="validacaoTitulo">
+                Verificando voucher...
+            </h1>
+
+            <p class="validacao-descricao"
+               id="validacaoDescricao">
+                Aguarde enquanto consultamos
+                sua recompensa.
+            </p>
+
+            <div class="validacao-detalhes" id="validacaoDetalhes" hidden>
+
+                <div class="validacao-detalhe">
+                    <span>ESTABELECIMENTO</span>
+                    <strong id="validacaoEmpresa">—</strong>
+                </div>
+
+                <div class="validacao-detalhe">
+                    <span>BENEFÍCIO</span>
+                    <strong id="validacaoBeneficio">—</strong>
+                </div>
+
+                <div class="validacao-detalhe">
+                    <span>CÓDIGO DO VOUCHER</span>
+                    <strong id="validacaoCodigo">—</strong>
+                </div>
+
+                <div class="validacao-detalhe">
+                    <span>STATUS</span>
+                    <strong id="validacaoStatus">—</strong>
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="validacao-botao"
+                id="validacaoConfirmar"
+                hidden
+            >
+                Confirmar resgate
+            </button>
+
+            <p class="validacao-aviso"
+               id="validacaoAviso"
+               hidden>
+                Atenção: após a confirmação,
+                este voucher não poderá
+                ser utilizado novamente.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="./js/validar.js"></script>
+
+</body>
+</html>
