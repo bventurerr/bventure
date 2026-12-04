@@ -81,64 +81,196 @@ const locaisNotificados = new Set();
 let filaNotificacoes = [];
 let notificacaoEmExibicao = false;
 
+
 function criarNotificacaoProximidade() {
     if (document.getElementById("bventureAvisoProximidade")) {
         return;
     }
 
+    // Fontes utilizadas na identidade visual da Bventure
+    if (!document.getElementById("bvFontesNotificacao")) {
+        const fontes = document.createElement("link");
+        fontes.id = "bvFontesNotificacao";
+        fontes.rel = "stylesheet";
+        fontes.href =
+            "https://fonts.googleapis.com/css2?" +
+            "family=Baloo+2:wght@600;700;800&" +
+            "family=Nunito:wght@400;500;600;700&display=swap";
+
+        document.head.appendChild(fontes);
+    }
+
     const estilo = document.createElement("style");
+
+    estilo.id = "bvEstiloNotificacao";
 
     estilo.textContent = `
         #bventureAvisoProximidade {
             position: fixed;
-            top: 20px;
+            top: calc(18px + env(safe-area-inset-top, 0px));
             left: 50%;
-            transform: translate(-50%, -20px);
+            transform: translate(-50%, -24px);
+
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+
             width: calc(100% - 32px);
-            max-width: 390px;
+            max-width: 420px;
+            padding: 18px 42px 18px 16px;
+
             z-index: 99999;
-            padding: 16px 42px 16px 18px;
-            border-radius: 16px;
-            background: #103d3a;
-            color: #ffffff;
-            border: 1px solid rgba(255,255,255,0.2);
-            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
-            font-family: Arial, sans-serif;
+
+            background: linear-gradient(
+                135deg,
+                #073d4c 0%,
+                #042b3b 48%,
+                #031d2c 100%
+            );
+
+            border: 1.5px solid #aaff38;
+            border-radius: 20px;
+
+            box-shadow:
+                0 8px 0 rgba(111, 211, 37, 0.18),
+                0 18px 45px rgba(0, 0, 0, 0.45);
+
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.35s, transform 0.35s,
-                        visibility 0.35s;
             pointer-events: none;
+
+            transition:
+                opacity 0.35s ease,
+                transform 0.35s ease,
+                visibility 0.35s ease;
         }
 
         #bventureAvisoProximidade.visivel {
             opacity: 1;
             visibility: visible;
-            transform: translate(-50%, 0);
             pointer-events: auto;
+            transform: translate(-50%, 0);
         }
 
-        #bventureAvisoProximidade strong {
+        .bv-aviso-icone {
+            flex-shrink: 0;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            width: 42px;
+            height: 42px;
+
+            border-radius: 13px;
+            border: 1px solid rgba(170, 255, 56, 0.65);
+
+            background: rgba(170, 255, 56, 0.08);
+        }
+
+        .bv-aviso-icone svg {
+            width: 25px;
+            height: 25px;
+            color: #b4ff38;
+        }
+
+        .bv-aviso-conteudo {
+            flex: 1;
+            min-width: 0;
+        }
+
+        #bventureAvisoTitulo {
             display: block;
-            margin-bottom: 6px;
-            font-size: 16px;
+            margin: 0 0 5px;
+
+            font-family: "Baloo 2", cursive;
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+
+            background: linear-gradient(
+                90deg,
+                #c5ff39 0%,
+                #aaff38 45%,
+                #65e43e 100%
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        #bventureAvisoProximidade p {
+        #bventureAvisoDescricao {
             margin: 0;
-            font-size: 13px;
-            line-height: 1.5;
+
+            font-family: "Nunito", sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.55;
+
+            color: #ffffff;
         }
 
         #bventureFecharAviso {
             position: absolute;
-            top: 10px;
+            top: 12px;
             right: 12px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            width: 30px;
+            height: 30px;
+
+            padding: 4px;
             border: none;
+            border-radius: 8px;
+
             background: transparent;
-            color: white;
-            font-size: 22px;
+            color: #00d5f2;
+
             cursor: pointer;
+        }
+
+        #bventureFecharAviso svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        #bventureFecharAviso:hover {
+            background: rgba(0, 213, 242, 0.12);
+        }
+
+        #bventureFecharAviso:focus-visible {
+            outline: 2px solid #00d5f2;
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 380px) {
+            #bventureAvisoProximidade {
+                gap: 10px;
+                padding: 15px 40px 15px 13px;
+            }
+
+            #bventureAvisoTitulo {
+                font-size: 18px;
+            }
+
+            #bventureAvisoDescricao {
+                font-size: 13px;
+            }
+
+            .bv-aviso-icone {
+                width: 37px;
+                height: 37px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #bventureAvisoProximidade {
+                transition: none;
+            }
         }
     `;
 
@@ -150,23 +282,62 @@ function criarNotificacaoProximidade() {
     aviso.setAttribute("role", "status");
     aviso.setAttribute("aria-live", "polite");
 
+    // Ícone Map Pin do Heroicons — SVG original
+    const icone = document.createElement("div");
+    icone.className = "bv-aviso-icone";
+
+    icone.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg"
+             fill="none"
+             viewBox="0 0 24 24"
+             stroke-width="1.8"
+             stroke="currentColor"
+             aria-hidden="true">
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 21s7.5-4.35 7.5-11.25a7.5 7.5 0 1 0-15 0C4.5 16.65 12 21 12 21Z"/>
+            <circle cx="12"
+                    cy="9.75"
+                    r="2.5"/>
+        </svg>
+    `;
+
+    const conteudo = document.createElement("div");
+    conteudo.className = "bv-aviso-conteudo";
+
     const titulo = document.createElement("strong");
     titulo.id = "bventureAvisoTitulo";
 
     const descricao = document.createElement("p");
     descricao.id = "bventureAvisoDescricao";
 
+    conteudo.append(titulo, descricao);
+
     const fechar = document.createElement("button");
+
     fechar.id = "bventureFecharAviso";
     fechar.type = "button";
-    fechar.textContent = "×";
-    fechar.setAttribute("aria-label", "Fechar aviso");
+    fechar.setAttribute("aria-label", "Fechar notificação");
+
+    // Ícone X Mark do Heroicons
+    fechar.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg"
+             fill="none"
+             viewBox="0 0 24 24"
+             stroke-width="2.2"
+             stroke="currentColor"
+             aria-hidden="true">
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M6 18 18 6M6 6l12 12"/>
+        </svg>
+    `;
 
     fechar.addEventListener("click", () => {
         aviso.classList.remove("visivel");
     });
 
-    aviso.append(titulo, descricao, fechar);
+    aviso.append(icone, conteudo, fechar);
     document.body.appendChild(aviso);
 }
 
@@ -178,6 +349,11 @@ function exibirProximaNotificacao() {
     criarNotificacaoProximidade();
 
     const local = filaNotificacoes.shift();
+
+    if (localJaDesbloqueado(local.id)) {
+        exibirProximaNotificacao();
+        return;
+    }
 
     const aviso = document.getElementById(
         "bventureAvisoProximidade"
@@ -197,7 +373,7 @@ function exibirProximaNotificacao() {
 
     notificacaoEmExibicao = true;
 
-    titulo.textContent = "📍 Uma aventura está por perto!";
+    titulo.textContent = "Uma aventura está por perto!";
 
     descricao.textContent =
         `Você está a menos de 250 metros de ${local.nome}! ` +
@@ -2276,14 +2452,17 @@ function adicionarMarcadores() {
    ABRIR POPUP DO LOCAL
 ========================================================= */
 
-function abrirLocal(
-    local
-) {
+function abrirLocal(local) {
 
-    const proximidade =
-        verificarProximidade(
-            local
-        );
+    const desbloqueado = localJaDesbloqueado(local.id);
+
+    const proximidade = desbloqueado
+        ? {
+            permitido: true,
+            distancia: null,
+            motivo: "ja-desbloqueado"
+        }
+        : verificarProximidade(local);
 
 
     /* =====================================================
