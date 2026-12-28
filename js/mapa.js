@@ -1,17 +1,12 @@
-import {
-    auth,
-    db
-} from "./firebase.js";
+import { auth, db } from "./firebase.js";
 
 import {
-    doc,
-    getDoc,
-    updateDoc
+  doc,
+  getDoc,
+  updateDoc,
 } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
 
-import {
-    onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 
 /* =========================================================
    BVENTURE
@@ -28,20 +23,18 @@ import {
    funcionando no seu projeto.
 */
 
-mapboxgl.accessToken = "pk.eyJ1IjoiYXJhdWp2azk2NSIsImEiOiJjbXZkNW96NGMwdm92MnpwZ2t3eDBlZHVuIn0.vixOHfQIYDLYcHIZigdzWA";
+mapboxgl.accessToken =
+  "pk.eyJ1IjoiYXJhdWp2azk2NSIsImEiOiJjbXZkNW96NGMwdm92MnpwZ2t3eDBlZHVuIn0.vixOHfQIYDLYcHIZigdzWA";
 
 /* =========================================================
    CONFIGURAÇÕES DO MAPA
 ========================================================= */
 
 const CONFIG_MAPA = {
-    centro: [
-        -60.6753,
-        2.8235
-    ],
-    zoom: 13,
-    pitch3D: 55,
-    bearing3D: -12
+  centro: [-60.6753, 2.8235],
+  zoom: 13,
+  pitch3D: 55,
+  bearing3D: -12,
 };
 
 /* =========================================================
@@ -56,7 +49,7 @@ const CONFIG_MAPA = {
    → exige proximidade real.
 */
 
-const MODO_DESENVOLVIMENTO = false;
+const MODO_DESENVOLVIMENTO = true;
 
 /* =========================================================
    BVENTURE — NOTIFICAÇÃO DE PROXIMIDADE
@@ -73,25 +66,25 @@ let filaNotificacoes = [];
 let notificacaoEmExibicao = false;
 
 function criarNotificacaoProximidade() {
-    if (document.getElementById("bventureAvisoProximidade")) {
-        return;
-    }
+  if (document.getElementById("bventureAvisoProximidade")) {
+    return;
+  }
 
-    if (!document.getElementById("bvFontesNotificacao")) {
-        const fontes = document.createElement("link");
-        fontes.id = "bvFontesNotificacao";
-        fontes.rel = "stylesheet";
-        fontes.href =
-            "https://fonts.googleapis.com/css2?" +
-            "family=Baloo+2:wght@600;700;800&" +
-            "family=Nunito:wght@400;500;600;700&display=swap";
+  if (!document.getElementById("bvFontesNotificacao")) {
+    const fontes = document.createElement("link");
+    fontes.id = "bvFontesNotificacao";
+    fontes.rel = "stylesheet";
+    fontes.href =
+      "https://fonts.googleapis.com/css2?" +
+      "family=Baloo+2:wght@600;700;800&" +
+      "family=Nunito:wght@400;500;600;700&display=swap";
 
-        document.head.appendChild(fontes);
-    }
+    document.head.appendChild(fontes);
+  }
 
-    const estilo = document.createElement("style");
-    estilo.id = "bvEstiloNotificacao";
-    estilo.textContent = `
+  const estilo = document.createElement("style");
+  estilo.id = "bvEstiloNotificacao";
+  estilo.textContent = `
         #bventureAvisoProximidade {
             position: fixed;
             top: calc(18px + env(safe-area-inset-top, 0px));
@@ -261,16 +254,16 @@ function criarNotificacaoProximidade() {
         }
     `;
 
-    document.head.appendChild(estilo);
+  document.head.appendChild(estilo);
 
-    const aviso = document.createElement("div");
-    aviso.id = "bventureAvisoProximidade";
-    aviso.setAttribute("role", "status");
-    aviso.setAttribute("aria-live", "polite");
+  const aviso = document.createElement("div");
+  aviso.id = "bventureAvisoProximidade";
+  aviso.setAttribute("role", "status");
+  aviso.setAttribute("aria-live", "polite");
 
-    const icone = document.createElement("div");
-    icone.className = "bv-aviso-icone";
-    icone.innerHTML = `
+  const icone = document.createElement("div");
+  icone.className = "bv-aviso-icone";
+  icone.innerHTML = `
         <svg xmlns="http://www.w3.org/2000/svg"
              fill="none"
              viewBox="0 0 24 24"
@@ -286,22 +279,22 @@ function criarNotificacaoProximidade() {
         </svg>
     `;
 
-    const conteudo = document.createElement("div");
-    conteudo.className = "bv-aviso-conteudo";
+  const conteudo = document.createElement("div");
+  conteudo.className = "bv-aviso-conteudo";
 
-    const titulo = document.createElement("strong");
-    titulo.id = "bventureAvisoTitulo";
+  const titulo = document.createElement("strong");
+  titulo.id = "bventureAvisoTitulo";
 
-    const descricao = document.createElement("p");
-    descricao.id = "bventureAvisoDescricao";
+  const descricao = document.createElement("p");
+  descricao.id = "bventureAvisoDescricao";
 
-    conteudo.append(titulo, descricao);
+  conteudo.append(titulo, descricao);
 
-    const fechar = document.createElement("button");
-    fechar.id = "bventureFecharAviso";
-    fechar.type = "button";
-    fechar.setAttribute("aria-label", "Fechar notificação");
-    fechar.innerHTML = `
+  const fechar = document.createElement("button");
+  fechar.id = "bventureFecharAviso";
+  fechar.type = "button";
+  fechar.setAttribute("aria-label", "Fechar notificação");
+  fechar.innerHTML = `
         <svg xmlns="http://www.w3.org/2000/svg"
              fill="none"
              viewBox="0 0 24 24"
@@ -314,121 +307,121 @@ function criarNotificacaoProximidade() {
         </svg>
     `;
 
-    fechar.addEventListener("click", () => {
-        aviso.classList.remove("visivel");
-    });
+  fechar.addEventListener("click", () => {
+    aviso.classList.remove("visivel");
+  });
 
-    aviso.append(icone, conteudo, fechar);
-    document.body.appendChild(aviso);
+  aviso.append(icone, conteudo, fechar);
+  document.body.appendChild(aviso);
 }
 
 function exibirProximaNotificacao() {
-    if (notificacaoEmExibicao || filaNotificacoes.length === 0) {
-        return;
-    }
+  if (notificacaoEmExibicao || filaNotificacoes.length === 0) {
+    return;
+  }
 
-    criarNotificacaoProximidade();
+  criarNotificacaoProximidade();
 
-    const local = filaNotificacoes.shift();
+  const local = filaNotificacoes.shift();
 
-    if (localJaDesbloqueado(local.id)) {
-        exibirProximaNotificacao();
-        return;
-    }
+  if (localJaDesbloqueado(local.id)) {
+    exibirProximaNotificacao();
+    return;
+  }
 
-    const aviso = document.getElementById("bventureAvisoProximidade");
-    const titulo = document.getElementById("bventureAvisoTitulo");
-    const descricao = document.getElementById("bventureAvisoDescricao");
+  const aviso = document.getElementById("bventureAvisoProximidade");
+  const titulo = document.getElementById("bventureAvisoTitulo");
+  const descricao = document.getElementById("bventureAvisoDescricao");
 
-    if (!aviso || !titulo || !descricao) {
-        return;
-    }
+  if (!aviso || !titulo || !descricao) {
+    return;
+  }
 
-    notificacaoEmExibicao = true;
+  notificacaoEmExibicao = true;
 
-    titulo.textContent = "Uma aventura está por perto!";
-    descricao.textContent =
-        `Você está a menos de 250 metros de ${local.nome}! ` +
-        "Continue explorando para desbloquear uma nova experiência.";
+  titulo.textContent = "Uma aventura está por perto!";
+  descricao.textContent =
+    `Você está a menos de 250 metros de ${local.nome}! ` +
+    "Continue explorando para desbloquear uma nova experiência.";
 
+  aviso.classList.remove("visivel");
+
+  requestAnimationFrame(() => {
+    aviso.classList.add("visivel");
+  });
+
+  setTimeout(() => {
     aviso.classList.remove("visivel");
 
-    requestAnimationFrame(() => {
-        aviso.classList.add("visivel");
-    });
-
     setTimeout(() => {
-        aviso.classList.remove("visivel");
-
-        setTimeout(() => {
-            notificacaoEmExibicao = false;
-            exibirProximaNotificacao();
-        }, 400);
-    }, 6500);
+      notificacaoEmExibicao = false;
+      exibirProximaNotificacao();
+    }, 400);
+  }, 6500);
 }
 
 function verificarNotificacoesProximidade() {
+  if (
+    !localizacaoJogador ||
+    typeof pontosTuristicos === "undefined" ||
+    !Array.isArray(pontosTuristicos)
+  ) {
+    return;
+  }
+
+  if (
+    !Number.isFinite(localizacaoJogador.precisao) ||
+    localizacaoJogador.precisao > 100
+  ) {
+    return;
+  }
+
+  const proximos = [];
+
+  pontosTuristicos.forEach((local) => {
     if (
-        !localizacaoJogador ||
-        typeof pontosTuristicos === "undefined" ||
-        !Array.isArray(pontosTuristicos)
+      !local ||
+      !Array.isArray(local.coordenadasMapa) ||
+      local.coordenadasMapa.length !== 2
     ) {
-        return;
+      return;
+    }
+
+    const longitude = Number(local.coordenadasMapa[0]);
+    const latitude = Number(local.coordenadasMapa[1]);
+
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+      return;
+    }
+
+    const distancia = calcularDistanciaMetros(
+      localizacaoJogador.latitude,
+      localizacaoJogador.longitude,
+      latitude,
+      longitude,
+    );
+
+    if (distancia > RAIO_REARME_NOTIFICACAO_METROS) {
+      locaisNotificados.delete(local.id);
     }
 
     if (
-        !Number.isFinite(localizacaoJogador.precisao) ||
-        localizacaoJogador.precisao > 100
+      distancia <= RAIO_NOTIFICACAO_METROS &&
+      !locaisNotificados.has(local.id) &&
+      !localJaDesbloqueado(local.id)
     ) {
-        return;
+      proximos.push({ local, distancia });
     }
+  });
 
-    const proximos = [];
+  proximos.sort((a, b) => a.distancia - b.distancia);
 
-    pontosTuristicos.forEach((local) => {
-        if (
-            !local ||
-            !Array.isArray(local.coordenadasMapa) ||
-            local.coordenadasMapa.length !== 2
-        ) {
-            return;
-        }
+  proximos.forEach(({ local }) => {
+    locaisNotificados.add(local.id);
+    filaNotificacoes.push(local);
+  });
 
-        const longitude = Number(local.coordenadasMapa[0]);
-        const latitude = Number(local.coordenadasMapa[1]);
-
-        if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
-            return;
-        }
-
-        const distancia = calcularDistanciaMetros(
-            localizacaoJogador.latitude,
-            localizacaoJogador.longitude,
-            latitude,
-            longitude
-        );
-
-        if (distancia > RAIO_REARME_NOTIFICACAO_METROS) {
-            locaisNotificados.delete(local.id);
-        }
-
-        if (
-            distancia <= RAIO_NOTIFICACAO_METROS &&
-            !locaisNotificados.has(local.id) &&
-            !localJaDesbloqueado(local.id)
-        ) {
-            proximos.push({ local, distancia });
-        }
-    });
-
-    proximos.sort((a, b) => a.distancia - b.distancia);
-
-    proximos.forEach(({ local }) => {
-        locaisNotificados.add(local.id);
-        filaNotificacoes.push(local);
-    });
-
-    exibirProximaNotificacao();
+  exibirProximaNotificacao();
 }
 
 /*
@@ -485,13 +478,17 @@ const infoLocalModal = document.getElementById("infoLocalModal");
 const fecharInfoLocal = document.getElementById("fecharInfoLocal");
 const fecharInfoLocalFundo = document.getElementById("fecharInfoLocalFundo");
 const infoGaleria = document.getElementById("infoGaleria");
-const infoGaleriaIndicadores = document.getElementById("infoGaleriaIndicadores");
+const infoGaleriaIndicadores = document.getElementById(
+  "infoGaleriaIndicadores",
+);
 const infoLocalNome = document.getElementById("infoLocalNome");
 const infoLocalCategoria = document.getElementById("infoLocalCategoria");
 const infoLocalHistoria = document.getElementById("infoLocalHistoria");
 const infoLocalCuriosidade = document.getElementById("infoLocalCuriosidade");
 const infoLocalVisita = document.getElementById("infoLocalVisita");
-const infoLocalAcessibilidade = document.getElementById("infoLocalAcessibilidade");
+const infoLocalAcessibilidade = document.getElementById(
+  "infoLocalAcessibilidade",
+);
 const infoLocalDica = document.getElementById("infoLocalDica");
 
 /* =========================================================
@@ -502,7 +499,9 @@ const proximidadeModal = document.getElementById("proximidadeModal");
 const proximidadeModalFundo = document.getElementById("proximidadeModalFundo");
 const proximidadeTitulo = document.getElementById("proximidadeTitulo");
 const proximidadeTexto = document.getElementById("proximidadeTexto");
-const proximidadeDistanciaBox = document.getElementById("proximidadeDistanciaBox");
+const proximidadeDistanciaBox = document.getElementById(
+  "proximidadeDistanciaBox",
+);
 const proximidadeDistancia = document.getElementById("proximidadeDistancia");
 const fecharProximidade = document.getElementById("fecharProximidade");
 const acessarMissaoExtra = document.getElementById("acessarMissaoExtra");
@@ -538,10 +537,10 @@ const TEMPO_TROCA_GALERIA = 10000;
 ========================================================= */
 
 if (typeof pontosTuristicos === "undefined") {
-    console.error(
-        "BVenture: pontosTuristicos não foi encontrado. " +
-        "Verifique se js/locais.js está antes de js/mapa.js."
-    );
+  console.error(
+    "BVenture: pontosTuristicos não foi encontrado. " +
+      "Verifique se js/locais.js está antes de js/mapa.js.",
+  );
 }
 
 /* =========================================================
@@ -549,25 +548,25 @@ if (typeof pontosTuristicos === "undefined") {
 ========================================================= */
 
 const mapa = new mapboxgl.Map({
-    container: "mapa",
-    style: "mapbox://styles/mapbox/standard",
-    config: {
-        basemap: {
-            lightPreset: "night",
-            show3dObjects: true,
-            showPlaceLabels: false,
-            showRoadLabels: false,
-            showPointOfInterestLabels: false,
-            showTransitLabels: false,
-            showLandmarkIcons: false,
-            showLandmarkIconLabels: false
-        }
+  container: "mapa",
+  style: "mapbox://styles/mapbox/standard",
+  config: {
+    basemap: {
+      lightPreset: "night",
+      show3dObjects: true,
+      showPlaceLabels: false,
+      showRoadLabels: false,
+      showPointOfInterestLabels: false,
+      showTransitLabels: false,
+      showLandmarkIcons: false,
+      showLandmarkIconLabels: false,
     },
-    center: CONFIG_MAPA.centro,
-    zoom: CONFIG_MAPA.zoom,
-    pitch: CONFIG_MAPA.pitch3D,
-    bearing: CONFIG_MAPA.bearing3D,
-    antialias: true
+  },
+  center: CONFIG_MAPA.centro,
+  zoom: CONFIG_MAPA.zoom,
+  pitch: CONFIG_MAPA.pitch3D,
+  bearing: CONFIG_MAPA.bearing3D,
+  antialias: true,
 });
 
 /* =========================================================
@@ -575,7 +574,7 @@ const mapa = new mapboxgl.Map({
 ========================================================= */
 
 mapa.on("error", (evento) => {
-    console.error("Erro do Mapbox:", evento.error);
+  console.error("Erro do Mapbox:", evento.error);
 });
 
 /* =========================================================
@@ -583,19 +582,25 @@ mapa.on("error", (evento) => {
 ========================================================= */
 
 function atualizarBotaoModoMapa() {
-    if (!botaoModoMapa || !textoModoMapa) {
-        return;
-    }
+  if (!botaoModoMapa || !textoModoMapa) {
+    return;
+  }
 
-    if (mapaEm3D) {
-        textoModoMapa.textContent = "3D";
-        botaoModoMapa.classList.add("modo-3d");
-        botaoModoMapa.setAttribute("aria-label", t("Mapa em modo 3D. Mudar para 2D"));
-    } else {
-        textoModoMapa.textContent = "2D";
-        botaoModoMapa.classList.remove("modo-3d");
-        botaoModoMapa.setAttribute("aria-label", t("Mapa em modo 2D. Mudar para 3D"));
-    }
+  if (mapaEm3D) {
+    textoModoMapa.textContent = "3D";
+    botaoModoMapa.classList.add("modo-3d");
+    botaoModoMapa.setAttribute(
+      "aria-label",
+      t("Mapa em modo 3D. Mudar para 2D"),
+    );
+  } else {
+    textoModoMapa.textContent = "2D";
+    botaoModoMapa.classList.remove("modo-3d");
+    botaoModoMapa.setAttribute(
+      "aria-label",
+      t("Mapa em modo 2D. Mudar para 3D"),
+    );
+  }
 }
 
 /* =========================================================
@@ -605,32 +610,32 @@ function atualizarBotaoModoMapa() {
 let mudandoModoMapa = false;
 
 function mudarModoMapa() {
-    if (mudandoModoMapa) {
-        return;
-    }
+  if (mudandoModoMapa) {
+    return;
+  }
 
-    mudandoModoMapa = true;
-    mapaEm3D = !mapaEm3D;
+  mudandoModoMapa = true;
+  mapaEm3D = !mapaEm3D;
 
-    atualizarBotaoModoMapa();
+  atualizarBotaoModoMapa();
+
+  setTimeout(() => {
+    mapa.easeTo({
+      pitch: mapaEm3D ? CONFIG_MAPA.pitch3D : 0,
+      bearing: mapaEm3D ? CONFIG_MAPA.bearing3D : 0,
+      duration: 1200,
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+      essential: true,
+    });
 
     setTimeout(() => {
-        mapa.easeTo({
-            pitch: mapaEm3D ? CONFIG_MAPA.pitch3D : 0,
-            bearing: mapaEm3D ? CONFIG_MAPA.bearing3D : 0,
-            duration: 1200,
-            easing: (t) => 1 - Math.pow(1 - t, 3),
-            essential: true
-        });
-
-        setTimeout(() => {
-            mudandoModoMapa = false;
-        }, 1250);
-    }, 50);
+      mudandoModoMapa = false;
+    }, 1250);
+  }, 50);
 }
 
 if (botaoModoMapa) {
-    botaoModoMapa.addEventListener("click", mudarModoMapa);
+  botaoModoMapa.addEventListener("click", mudarModoMapa);
 }
 
 atualizarBotaoModoMapa();
@@ -640,51 +645,51 @@ atualizarBotaoModoMapa();
 ========================================================= */
 
 mapa.addControl(
-    new mapboxgl.NavigationControl({
-        showCompass: true,
-        showZoom: true
-    }),
-    "bottom-right"
+  new mapboxgl.NavigationControl({
+    showCompass: true,
+    showZoom: true,
+  }),
+  "bottom-right",
 );
 
 function configurarZoomSuave() {
-    const botaoAumentar = document.querySelector(".mapboxgl-ctrl-zoom-in");
-    const botaoDiminuir = document.querySelector(".mapboxgl-ctrl-zoom-out");
+  const botaoAumentar = document.querySelector(".mapboxgl-ctrl-zoom-in");
+  const botaoDiminuir = document.querySelector(".mapboxgl-ctrl-zoom-out");
 
-    function animarZoom(direcao) {
-        const novoZoom = mapa.getZoom() + direcao;
+  function animarZoom(direcao) {
+    const novoZoom = mapa.getZoom() + direcao;
 
-        mapa.easeTo({
-            zoom: novoZoom,
-            duration: 450,
-            easing: (t) => 1 - Math.pow(1 - t, 3),
-            essential: true
-        });
-    }
+    mapa.easeTo({
+      zoom: novoZoom,
+      duration: 450,
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+      essential: true,
+    });
+  }
 
-    if (botaoAumentar) {
-        botaoAumentar.addEventListener(
-            "click",
-            (evento) => {
-                evento.preventDefault();
-                evento.stopImmediatePropagation();
-                animarZoom(1);
-            },
-            true
-        );
-    }
+  if (botaoAumentar) {
+    botaoAumentar.addEventListener(
+      "click",
+      (evento) => {
+        evento.preventDefault();
+        evento.stopImmediatePropagation();
+        animarZoom(1);
+      },
+      true,
+    );
+  }
 
-    if (botaoDiminuir) {
-        botaoDiminuir.addEventListener(
-            "click",
-            (evento) => {
-                evento.preventDefault();
-                evento.stopImmediatePropagation();
-                animarZoom(-1);
-            },
-            true
-        );
-    }
+  if (botaoDiminuir) {
+    botaoDiminuir.addEventListener(
+      "click",
+      (evento) => {
+        evento.preventDefault();
+        evento.stopImmediatePropagation();
+        animarZoom(-1);
+      },
+      true,
+    );
+  }
 }
 
 mapa.on("load", configurarZoomSuave);
@@ -694,27 +699,27 @@ mapa.on("load", configurarZoomSuave);
 ========================================================= */
 
 function abrirPopupLocalizacao() {
-    if (!localizacaoModal) {
-        return;
+  if (!localizacaoModal) {
+    return;
+  }
+
+  localizacaoModal.classList.remove("preparando-popup", "popup-entrando");
+  localizacaoModal.classList.add("aberto", "preparando-popup");
+  localizacaoModal.setAttribute("aria-hidden", "false");
+
+  setTimeout(() => {
+    if (!localizacaoModal.classList.contains("aberto")) {
+      return;
     }
+    localizacaoModal.classList.add("popup-entrando");
+  }, 100);
 
+  setTimeout(() => {
+    if (!localizacaoModal) {
+      return;
+    }
     localizacaoModal.classList.remove("preparando-popup", "popup-entrando");
-    localizacaoModal.classList.add("aberto", "preparando-popup");
-    localizacaoModal.setAttribute("aria-hidden", "false");
-
-    setTimeout(() => {
-        if (!localizacaoModal.classList.contains("aberto")) {
-            return;
-        }
-        localizacaoModal.classList.add("popup-entrando");
-    }, 100);
-
-    setTimeout(() => {
-        if (!localizacaoModal) {
-            return;
-        }
-        localizacaoModal.classList.remove("preparando-popup", "popup-entrando");
-    }, 800);
+  }, 800);
 }
 
 /* =========================================================
@@ -722,12 +727,16 @@ function abrirPopupLocalizacao() {
 ========================================================= */
 
 function fecharPopupLocalizacao() {
-    if (!localizacaoModal) {
-        return;
-    }
+  if (!localizacaoModal) {
+    return;
+  }
 
-    localizacaoModal.classList.remove("aberto", "preparando-popup", "popup-entrando");
-    localizacaoModal.setAttribute("aria-hidden", "true");
+  localizacaoModal.classList.remove(
+    "aberto",
+    "preparando-popup",
+    "popup-entrando",
+  );
+  localizacaoModal.setAttribute("aria-hidden", "true");
 }
 
 /* =========================================================
@@ -735,10 +744,10 @@ function fecharPopupLocalizacao() {
 ========================================================= */
 
 if (negarLocalizacao) {
-    negarLocalizacao.addEventListener("click", () => {
-        localizacaoPermitida = false;
-        fecharPopupLocalizacao();
-    });
+  negarLocalizacao.addEventListener("click", () => {
+    localizacaoPermitida = false;
+    fecharPopupLocalizacao();
+  });
 }
 
 /* =========================================================
@@ -746,92 +755,94 @@ if (negarLocalizacao) {
 ========================================================= */
 
 function iniciarMonitoramentoLocalizacao() {
-    if (!navigator.geolocation) {
-        console.warn("GPS indisponível.");
-        return;
-    }
+  if (!navigator.geolocation) {
+    console.warn("GPS indisponível.");
+    return;
+  }
 
-    if (observadorLocalizacao !== null) return;
+  if (observadorLocalizacao !== null) return;
 
-    observadorLocalizacao = navigator.geolocation.watchPosition(
-        (posicao) => {
-            receberLocalizacaoJogador(posicao);
-        },
-        (erro) => {
-            console.warn("Erro de localização:", erro);
+  observadorLocalizacao = navigator.geolocation.watchPosition(
+    (posicao) => {
+      receberLocalizacaoJogador(posicao);
+    },
+    (erro) => {
+      console.warn("Erro de localização:", erro);
 
-            if (erro.code === 1) {
-                localizacaoPermitida = false;
-                sessionStorage.removeItem("bventureLocalizacaoPermitida");
-                pararMonitoramentoLocalizacao();
-            }
-        },
-        {
-            enableHighAccuracy: true,
-            timeout: 15000,
-            maximumAge: 10000
-        }
-    );
+      if (erro.code === 1) {
+        localizacaoPermitida = false;
+        sessionStorage.removeItem("bventureLocalizacaoPermitida");
+        pararMonitoramentoLocalizacao();
+      }
+    },
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 10000,
+    },
+  );
 }
 
 function pararMonitoramentoLocalizacao() {
-    if (observadorLocalizacao !== null) {
-        navigator.geolocation.clearWatch(observadorLocalizacao);
-        observadorLocalizacao = null;
-    }
+  if (observadorLocalizacao !== null) {
+    navigator.geolocation.clearWatch(observadorLocalizacao);
+    observadorLocalizacao = null;
+  }
 }
 
 if (permitirLocalizacao) {
-    permitirLocalizacao.addEventListener("click", () => {
-        fecharPopupLocalizacao();
-        iniciarMonitoramentoLocalizacao();
-    });
+  permitirLocalizacao.addEventListener("click", () => {
+    fecharPopupLocalizacao();
+    iniciarMonitoramentoLocalizacao();
+  });
 }
 
 async function verificarPermissaoLocalizacao() {
-    if (!navigator.geolocation) {
-        console.warn("Este dispositivo não oferece geolocalização.");
-        return;
-    }
+  if (!navigator.geolocation) {
+    console.warn("Este dispositivo não oferece geolocalização.");
+    return;
+  }
 
-    if (!window.isSecureContext) {
-        console.warn("A localização exige HTTPS ou localhost.");
-        return;
-    }
+  if (!window.isSecureContext) {
+    console.warn("A localização exige HTTPS ou localhost.");
+    return;
+  }
 
-    if (!navigator.permissions?.query) {
-        abrirPopupLocalizacao();
-        return;
-    }
+  if (!navigator.permissions?.query) {
+    abrirPopupLocalizacao();
+    return;
+  }
 
-    try {
-        const permissao = await navigator.permissions.query({
-            name: "geolocation"
-        });
+  try {
+    const permissao = await navigator.permissions.query({
+      name: "geolocation",
+    });
 
-        function atualizarEstado() {
-            if (permissao.state === "granted") {
-                localizacaoPermitida = true;
-                fecharPopupLocalizacao();
-                iniciarMonitoramentoLocalizacao();
-            } else {
-                localizacaoPermitida = false;
-                pararMonitoramentoLocalizacao();
+    function atualizarEstado() {
+      if (permissao.state === "granted") {
+        localizacaoPermitida = true;
+        fecharPopupLocalizacao();
+        iniciarMonitoramentoLocalizacao();
+      } else {
+        localizacaoPermitida = false;
+        pararMonitoramentoLocalizacao();
 
-                if (permissao.state === "prompt") {
-                    abrirPopupLocalizacao();
-                } else {
-                    console.warn("Localização bloqueada. Altere a permissão nas configurações do navegador.");
-                }
-            }
+        if (permissao.state === "prompt") {
+          abrirPopupLocalizacao();
+        } else {
+          console.warn(
+            "Localização bloqueada. Altere a permissão nas configurações do navegador.",
+          );
         }
-
-        atualizarEstado();
-        permissao.onchange = atualizarEstado;
-    } catch (erro) {
-        console.warn("Erro ao verificar permissão:", erro);
-        abrirPopupLocalizacao();
+      }
     }
+
+    atualizarEstado();
+    permissao.onchange = atualizarEstado;
+  } catch (erro) {
+    console.warn("Erro ao verificar permissão:", erro);
+    abrirPopupLocalizacao();
+  }
 }
 
 /* =========================================================
@@ -839,17 +850,21 @@ async function verificarPermissaoLocalizacao() {
 ========================================================= */
 
 function obterAvatarJogador() {
-    try {
-        const jogador = JSON.parse(localStorage.getItem("bventureJogador"));
+  try {
+    const jogador = JSON.parse(localStorage.getItem("bventureJogador"));
 
-        if (jogador && typeof jogador.avatar === "string" && jogador.avatar.trim()) {
-            return jogador.avatar.trim();
-        }
-    } catch (erro) {
-        console.warn("Não foi possível carregar o avatar do jogador.", erro);
+    if (
+      jogador &&
+      typeof jogador.avatar === "string" &&
+      jogador.avatar.trim()
+    ) {
+      return jogador.avatar.trim();
     }
+  } catch (erro) {
+    console.warn("Não foi possível carregar o avatar do jogador.", erro);
+  }
 
-    return null;
+  return null;
 }
 
 /* =========================================================
@@ -857,34 +872,34 @@ function obterAvatarJogador() {
 ========================================================= */
 
 function atualizarMarcadorJogador(longitude, latitude) {
-    const avatar = obterAvatarJogador();
+  const avatar = obterAvatarJogador();
 
-    if (!marcadorJogador) {
-        const elemento = document.createElement("div");
-        elemento.className = "marcador-jogador";
+  if (!marcadorJogador) {
+    const elemento = document.createElement("div");
+    elemento.className = "marcador-jogador";
 
-        if (avatar) {
-            const imagem = document.createElement("img");
-            imagem.src = avatar;
-            imagem.alt = "Sua localização";
-            imagem.draggable = false;
-            elemento.appendChild(imagem);
-        } else {
-            elemento.textContent = "📍";
-            elemento.setAttribute("aria-label", "Sua localização");
-        }
-
-        marcadorJogador = new mapboxgl.Marker({
-            element: elemento,
-            anchor: "center"
-        })
-            .setLngLat([longitude, latitude])
-            .addTo(mapa);
-
-        document.body.classList.add("avatar-jogador-ativo");
+    if (avatar) {
+      const imagem = document.createElement("img");
+      imagem.src = avatar;
+      imagem.alt = "Sua localização";
+      imagem.draggable = false;
+      elemento.appendChild(imagem);
     } else {
-        marcadorJogador.setLngLat([longitude, latitude]);
+      elemento.textContent = "📍";
+      elemento.setAttribute("aria-label", "Sua localização");
     }
+
+    marcadorJogador = new mapboxgl.Marker({
+      element: elemento,
+      anchor: "center",
+    })
+      .setLngLat([longitude, latitude])
+      .addTo(mapa);
+
+    document.body.classList.add("avatar-jogador-ativo");
+  } else {
+    marcadorJogador.setLngLat([longitude, latitude]);
+  }
 }
 
 /* =========================================================
@@ -892,17 +907,17 @@ function atualizarMarcadorJogador(longitude, latitude) {
 ========================================================= */
 
 const geolocalizacao = new mapboxgl.GeolocateControl({
-    positionOptions: {
-        enableHighAccuracy: true,
-        timeout: 10000,
-        maximumAge: 0
-    },
-    trackUserLocation: true,
-    showUserHeading: true,
-    showAccuracyCircle: true,
-    fitBoundsOptions: {
-        maxZoom: 17
-    }
+  positionOptions: {
+    enableHighAccuracy: true,
+    timeout: 10000,
+    maximumAge: 0,
+  },
+  trackUserLocation: true,
+  showUserHeading: true,
+  showAccuracyCircle: true,
+  fitBoundsOptions: {
+    maxZoom: 17,
+  },
 });
 
 mapa.addControl(geolocalizacao, "bottom-right");
@@ -912,43 +927,42 @@ mapa.addControl(geolocalizacao, "bottom-right");
 ========================================================= */
 
 mapa.on("load", () => {
-    const botaoGeolocalizacao = document.querySelector(".mapboxgl-ctrl-geolocate");
+  const botaoGeolocalizacao = document.querySelector(
+    ".mapboxgl-ctrl-geolocate",
+  );
 
-    if (!botaoGeolocalizacao) {
+  if (!botaoGeolocalizacao) {
+    return;
+  }
+
+  botaoGeolocalizacao.addEventListener(
+    "click",
+    (evento) => {
+      evento.preventDefault();
+      evento.stopPropagation();
+      evento.stopImmediatePropagation();
+
+      if (!localizacaoPermitida) {
+        verificarPermissaoLocalizacao();
         return;
-    }
+      }
 
-    botaoGeolocalizacao.addEventListener(
-        "click",
-        (evento) => {
-            evento.preventDefault();
-            evento.stopPropagation();
-            evento.stopImmediatePropagation();
+      if (!localizacaoJogador) {
+        return;
+      }
 
-            if (!localizacaoPermitida) {
-                verificarPermissaoLocalizacao();
-                return;
-            }
-
-            if (!localizacaoJogador) {
-                return;
-            }
-
-            mapa.easeTo({
-                center: [
-                    localizacaoJogador.longitude,
-                    localizacaoJogador.latitude
-                ],
-                zoom: 16,
-                pitch: mapaEm3D ? CONFIG_MAPA.pitch3D : 0,
-                bearing: mapaEm3D ? CONFIG_MAPA.bearing3D : 0,
-                duration: 900,
-                easing: (t) => 1 - Math.pow(1 - t, 3),
-                essential: true
-            });
-        },
-        true
-    );
+      mapa.easeTo({
+        center: [localizacaoJogador.longitude, localizacaoJogador.latitude],
+        zoom: 16,
+        pitch: mapaEm3D ? CONFIG_MAPA.pitch3D : 0,
+        bearing: mapaEm3D ? CONFIG_MAPA.bearing3D : 0,
+        duration: 900,
+        easing: (t) => 1 - Math.pow(1 - t, 3),
+        essential: true,
+      });
+    },
+    true,
+  );
 });
 
 /* =========================================================
@@ -956,15 +970,15 @@ mapa.on("load", () => {
 ========================================================= */
 
 geolocalizacao.on("trackuserlocationstart", () => {
-    setTimeout(() => {
-        mapa.easeTo({
-            pitch: mapaEm3D ? CONFIG_MAPA.pitch3D : 0,
-            bearing: mapaEm3D ? CONFIG_MAPA.bearing3D : 0,
-            duration: 650,
-            easing: (t) => 1 - Math.pow(1 - t, 3),
-            essential: true
-        });
-    }, 100);
+  setTimeout(() => {
+    mapa.easeTo({
+      pitch: mapaEm3D ? CONFIG_MAPA.pitch3D : 0,
+      bearing: mapaEm3D ? CONFIG_MAPA.bearing3D : 0,
+      duration: 650,
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+      essential: true,
+    });
+  }, 100);
 });
 
 /* =========================================================
@@ -972,10 +986,10 @@ geolocalizacao.on("trackuserlocationstart", () => {
 ========================================================= */
 
 mapa.on("load", async () => {
-    await carregarLocaisDesbloqueadosFirebase();
-    adicionarMarcadores();
-    atualizarProgresso();
-    await verificarPermissaoLocalizacao();
+  await carregarLocaisDesbloqueadosFirebase();
+  adicionarMarcadores();
+  atualizarProgresso();
+  await verificarPermissaoLocalizacao();
 });
 
 /* =========================================================
@@ -983,48 +997,48 @@ mapa.on("load", async () => {
 ========================================================= */
 
 function receberLocalizacaoJogador(posicao) {
-    if (!posicao || !posicao.coords) {
-        return;
-    }
+  if (!posicao || !posicao.coords) {
+    return;
+  }
 
-    localizacaoPermitida = true;
-    sessionStorage.setItem("bventureLocalizacaoPermitida", "true");
+  localizacaoPermitida = true;
+  sessionStorage.setItem("bventureLocalizacaoPermitida", "true");
 
-    const latitude = posicao.coords.latitude;
-    const longitude = posicao.coords.longitude;
-    const precisao = posicao.coords.accuracy;
+  const latitude = posicao.coords.latitude;
+  const longitude = posicao.coords.longitude;
+  const precisao = posicao.coords.accuracy;
 
-    localizacaoJogador = {
+  localizacaoJogador = {
+    latitude,
+    longitude,
+    precisao,
+  };
+
+  window.dispatchEvent(
+    new CustomEvent("bventure:localizacao", {
+      detail: {
         latitude,
         longitude,
-        precisao
-    };
+        precisao,
+      },
+    }),
+  );
 
-    window.dispatchEvent(
-        new CustomEvent("bventure:localizacao", {
-            detail: {
-                latitude,
-                longitude,
-                precisao
-            }
-        })
-    );
+  atualizarMarcadorJogador(longitude, latitude);
+  verificarNotificacoesProximidade();
 
-    atualizarMarcadorJogador(longitude, latitude);
-    verificarNotificacoesProximidade();
+  if (primeiraLocalizacao) {
+    primeiraLocalizacao = false;
 
-    if (primeiraLocalizacao) {
-        primeiraLocalizacao = false;
-
-        mapa.easeTo({
-            center: [longitude, latitude],
-            zoom: 16,
-            pitch: mapaEm3D ? CONFIG_MAPA.pitch3D : 0,
-            bearing: mapaEm3D ? CONFIG_MAPA.bearing3D : 0,
-            duration: 900,
-            essential: true
-        });
-    }
+    mapa.easeTo({
+      center: [longitude, latitude],
+      zoom: 16,
+      pitch: mapaEm3D ? CONFIG_MAPA.pitch3D : 0,
+      bearing: mapaEm3D ? CONFIG_MAPA.bearing3D : 0,
+      duration: 900,
+      essential: true,
+    });
+  }
 }
 
 /* =========================================================
@@ -1032,7 +1046,7 @@ function receberLocalizacaoJogador(posicao) {
 ========================================================= */
 
 geolocalizacao.on("error", (erro) => {
-    console.warn("Erro de geolocalização:", erro);
+  console.warn("Erro de geolocalização:", erro);
 });
 
 /* =========================================================
@@ -1040,7 +1054,7 @@ geolocalizacao.on("error", (erro) => {
 ========================================================= */
 
 function grausParaRadianos(graus) {
-    return graus * (Math.PI / 180);
+  return graus * (Math.PI / 180);
 }
 
 /* =========================================================
@@ -1049,65 +1063,55 @@ function grausParaRadianos(graus) {
 ========================================================= */
 
 function calcularDistanciaMetros(latitude1, longitude1, latitude2, longitude2) {
-    const RAIO_TERRA = 6371000;
+  const RAIO_TERRA = 6371000;
 
-    const lat1 = grausParaRadianos(latitude1);
-    const lat2 = grausParaRadianos(latitude2);
-    const diferencaLatitude = grausParaRadianos(latitude2 - latitude1);
-    const diferencaLongitude = grausParaRadianos(longitude2 - longitude1);
+  const lat1 = grausParaRadianos(latitude1);
+  const lat2 = grausParaRadianos(latitude2);
+  const diferencaLatitude = grausParaRadianos(latitude2 - latitude1);
+  const diferencaLongitude = grausParaRadianos(longitude2 - longitude1);
 
-    const a =
-        Math.sin(diferencaLatitude / 2) ** 2 +
-        Math.cos(lat1) *
-        Math.cos(lat2) *
-        Math.sin(diferencaLongitude / 2) ** 2;
+  const a =
+    Math.sin(diferencaLatitude / 2) ** 2 +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(diferencaLongitude / 2) ** 2;
 
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 
-    return RAIO_TERRA * c;
+  return RAIO_TERRA * c;
 }
 
 /* =========================================================
    ABRIR POPUP DE PROXIMIDADE
 ========================================================= */
 
-function abrirPopupProximidade({
-    titulo,
-    texto,
-    distancia = null
-}) {
+function abrirPopupProximidade({ titulo, texto, distancia = null }) {
+  if (!proximidadeModal) {
+    return;
+  }
+
+  if (proximidadeTitulo) {
+    proximidadeTitulo.textContent = t(titulo);
+  }
+
+  if (proximidadeTexto) {
+    proximidadeTexto.textContent = t(texto);
+  }
+
+  if (distancia !== null && proximidadeDistancia && proximidadeDistanciaBox) {
+    proximidadeDistancia.textContent = distancia;
+    proximidadeDistanciaBox.style.display = "";
+  } else if (proximidadeDistanciaBox) {
+    proximidadeDistanciaBox.style.display = "none";
+  }
+
+  proximidadeModal.classList.remove("aberto");
+  proximidadeModal.setAttribute("aria-hidden", "false");
+
+  setTimeout(() => {
     if (!proximidadeModal) {
-        return;
+      return;
     }
-
-    if (proximidadeTitulo) {
-        proximidadeTitulo.textContent = t(titulo);
-    }
-
-    if (proximidadeTexto) {
-        proximidadeTexto.textContent = t(texto);
-    }
-
-    if (
-        distancia !== null &&
-        proximidadeDistancia &&
-        proximidadeDistanciaBox
-    ) {
-        proximidadeDistancia.textContent = distancia;
-        proximidadeDistanciaBox.style.display = "";
-    } else if (proximidadeDistanciaBox) {
-        proximidadeDistanciaBox.style.display = "none";
-    }
-
-    proximidadeModal.classList.remove("aberto");
-    proximidadeModal.setAttribute("aria-hidden", "false");
-
-    setTimeout(() => {
-        if (!proximidadeModal) {
-            return;
-        }
-        proximidadeModal.classList.add("aberto");
-    }, 100);
+    proximidadeModal.classList.add("aberto");
+  }, 100);
 }
 
 /* =========================================================
@@ -1115,12 +1119,12 @@ function abrirPopupProximidade({
 ========================================================= */
 
 function fecharPopupProximidade() {
-    if (!proximidadeModal) {
-        return;
-    }
+  if (!proximidadeModal) {
+    return;
+  }
 
-    proximidadeModal.classList.remove("aberto");
-    proximidadeModal.setAttribute("aria-hidden", "true");
+  proximidadeModal.classList.remove("aberto");
+  proximidadeModal.setAttribute("aria-hidden", "true");
 }
 
 /* =========================================================
@@ -1128,11 +1132,11 @@ function fecharPopupProximidade() {
 ========================================================= */
 
 if (fecharProximidade) {
-    fecharProximidade.addEventListener("click", fecharPopupProximidade);
+  fecharProximidade.addEventListener("click", fecharPopupProximidade);
 }
 
 if (proximidadeModalFundo) {
-    proximidadeModalFundo.addEventListener("click", fecharPopupProximidade);
+  proximidadeModalFundo.addEventListener("click", fecharPopupProximidade);
 }
 
 /* =========================================================
@@ -1140,50 +1144,50 @@ if (proximidadeModalFundo) {
 ========================================================= */
 
 function verificarProximidade(local) {
-    if (MODO_DESENVOLVIMENTO) {
-        return {
-            permitido: true,
-            distancia: 0,
-            motivo: "desenvolvimento"
-        };
-    }
-
-    if (!localizacaoJogador) {
-        return {
-            permitido: false,
-            distancia: null,
-            motivo: "sem-localizacao"
-        };
-    }
-
-    if (
-        !Array.isArray(local.coordenadasMapa) ||
-        local.coordenadasMapa.length !== 2
-    ) {
-        return {
-            permitido: false,
-            distancia: null,
-            motivo: "coordenada-invalida"
-        };
-    }
-
-    const longitudeLocal = Number(local.coordenadasMapa[0]);
-    const latitudeLocal = Number(local.coordenadasMapa[1]);
-
-    const distancia = calcularDistanciaMetros(
-        localizacaoJogador.latitude,
-        localizacaoJogador.longitude,
-        latitudeLocal,
-        longitudeLocal
-    );
-
-    const permitido = distancia <= RAIO_DESBLOQUEIO_METROS;
-
+  if (MODO_DESENVOLVIMENTO) {
     return {
-        permitido,
-        distancia,
-        motivo: permitido ? "proximo" : "distante"
+      permitido: true,
+      distancia: 0,
+      motivo: "desenvolvimento",
     };
+  }
+
+  if (!localizacaoJogador) {
+    return {
+      permitido: false,
+      distancia: null,
+      motivo: "sem-localizacao",
+    };
+  }
+
+  if (
+    !Array.isArray(local.coordenadasMapa) ||
+    local.coordenadasMapa.length !== 2
+  ) {
+    return {
+      permitido: false,
+      distancia: null,
+      motivo: "coordenada-invalida",
+    };
+  }
+
+  const longitudeLocal = Number(local.coordenadasMapa[0]);
+  const latitudeLocal = Number(local.coordenadasMapa[1]);
+
+  const distancia = calcularDistanciaMetros(
+    localizacaoJogador.latitude,
+    localizacaoJogador.longitude,
+    latitudeLocal,
+    longitudeLocal,
+  );
+
+  const permitido = distancia <= RAIO_DESBLOQUEIO_METROS;
+
+  return {
+    permitido,
+    distancia,
+    motivo: permitido ? "proximo" : "distante",
+  };
 }
 
 /* =========================================================
@@ -1194,53 +1198,61 @@ let locaisDesbloqueadosFirebase = [];
 let missoesExtrasConcluidasFirebase = [];
 
 function obterLocaisDesbloqueados() {
-    return locaisDesbloqueadosFirebase;
+  return locaisDesbloqueadosFirebase;
 }
 
 async function carregarLocaisDesbloqueadosFirebase() {
-    return new Promise((resolve) => {
-        const pararObservacao = onAuthStateChanged(auth, async (usuario) => {
-            pararObservacao();
+  return new Promise((resolve) => {
+    const pararObservacao = onAuthStateChanged(auth, async (usuario) => {
+      pararObservacao();
 
-            if (!usuario) {
-                locaisDesbloqueadosFirebase = [];
-                missoesExtrasConcluidasFirebase = [];
-                resolve();
-                return;
-            }
+      if (!usuario) {
+        locaisDesbloqueadosFirebase = [];
+        missoesExtrasConcluidasFirebase = [];
+        resolve();
+        return;
+      }
 
-            try {
-                const referenciaUsuario = doc(db, "usuarios", usuario.uid);
-                const documentoUsuario = await getDoc(referenciaUsuario);
+      try {
+        const referenciaUsuario = doc(db, "usuarios", usuario.uid);
+        const documentoUsuario = await getDoc(referenciaUsuario);
 
-                if (!documentoUsuario.exists()) {
-                    locaisDesbloqueadosFirebase = [];
-                    missoesExtrasConcluidasFirebase = [];
-                    resolve();
-                    return;
-                }
+        if (!documentoUsuario.exists()) {
+          locaisDesbloqueadosFirebase = [];
+          missoesExtrasConcluidasFirebase = [];
+          resolve();
+          return;
+        }
 
-                const dados = documentoUsuario.data();
+        const dados = documentoUsuario.data();
 
-                locaisDesbloqueadosFirebase = Array.isArray(dados.locaisDesbloqueados)
-                    ? dados.locaisDesbloqueados
-                    : [];
+        locaisDesbloqueadosFirebase = Array.isArray(dados.locaisDesbloqueados)
+          ? dados.locaisDesbloqueados
+          : [];
 
-                missoesExtrasConcluidasFirebase = Array.isArray(dados.missoesExtrasConcluidas)
-                    ? dados.missoesExtrasConcluidas
-                    : [];
+        missoesExtrasConcluidasFirebase = Array.isArray(
+          dados.missoesExtrasConcluidas,
+        )
+          ? dados.missoesExtrasConcluidas
+          : [];
 
-                console.log("Locais desbloqueados carregados:", locaisDesbloqueadosFirebase);
-                console.log("Missões extras concluídas carregadas:", missoesExtrasConcluidasFirebase);
-            } catch (erro) {
-                console.error("Erro ao carregar progresso do usuário:", erro);
-                locaisDesbloqueadosFirebase = [];
-                missoesExtrasConcluidasFirebase = [];
-            }
+        console.log(
+          "Locais desbloqueados carregados:",
+          locaisDesbloqueadosFirebase,
+        );
+        console.log(
+          "Missões extras concluídas carregadas:",
+          missoesExtrasConcluidasFirebase,
+        );
+      } catch (erro) {
+        console.error("Erro ao carregar progresso do usuário:", erro);
+        locaisDesbloqueadosFirebase = [];
+        missoesExtrasConcluidasFirebase = [];
+      }
 
-            resolve();
-        });
+      resolve();
     });
+  });
 }
 
 /* =========================================================
@@ -1248,7 +1260,7 @@ async function carregarLocaisDesbloqueadosFirebase() {
 ========================================================= */
 
 function localJaDesbloqueado(id) {
-    return obterLocaisDesbloqueados().includes(id);
+  return obterLocaisDesbloqueados().includes(id);
 }
 
 /* =========================================================
@@ -1256,45 +1268,45 @@ function localJaDesbloqueado(id) {
 ========================================================= */
 
 function adicionarMarcadores() {
+  if (
+    typeof pontosTuristicos === "undefined" ||
+    !Array.isArray(pontosTuristicos)
+  ) {
+    return;
+  }
+
+  const desbloqueados = obterLocaisDesbloqueados();
+
+  pontosTuristicos.forEach((local) => {
     if (
-        typeof pontosTuristicos === "undefined" ||
-        !Array.isArray(pontosTuristicos)
+      !Array.isArray(local.coordenadasMapa) ||
+      local.coordenadasMapa.length !== 2
     ) {
-        return;
+      return;
     }
 
-    const desbloqueados = obterLocaisDesbloqueados();
+    const elemento = document.createElement("button");
+    elemento.type = "button";
+    elemento.className = "marcador-local";
+    elemento.dataset.localId = local.id;
+    elemento.setAttribute("aria-label", `${t("Abrir")} ${local.nome}`);
+    elemento.setAttribute("title", local.nome);
 
-    pontosTuristicos.forEach((local) => {
-        if (
-            !Array.isArray(local.coordenadasMapa) ||
-            local.coordenadasMapa.length !== 2
-        ) {
-            return;
-        }
+    if (desbloqueados.includes(local.id)) {
+      elemento.classList.add("desbloqueado");
+    }
 
-        const elemento = document.createElement("button");
-        elemento.type = "button";
-        elemento.className = "marcador-local";
-        elemento.dataset.localId = local.id;
-        elemento.setAttribute("aria-label", `${t("Abrir")} ${local.nome}`);
-        elemento.setAttribute("title", local.nome);
-
-        if (desbloqueados.includes(local.id)) {
-            elemento.classList.add("desbloqueado");
-        }
-
-        elemento.addEventListener("click", () => {
-            abrirLocal(local);
-        });
-
-        new mapboxgl.Marker({
-            element: elemento,
-            anchor: "bottom"
-        })
-            .setLngLat(local.coordenadasMapa)
-            .addTo(mapa);
+    elemento.addEventListener("click", () => {
+      abrirLocal(local);
     });
+
+    new mapboxgl.Marker({
+      element: elemento,
+      anchor: "bottom",
+    })
+      .setLngLat(local.coordenadasMapa)
+      .addTo(mapa);
+  });
 }
 
 /* =========================================================
@@ -1302,126 +1314,138 @@ function adicionarMarcadores() {
 ========================================================= */
 
 function abrirLocal(local) {
-    const desbloqueado = localJaDesbloqueado(local.id);
+  const desbloqueado = localJaDesbloqueado(local.id);
 
-    const proximidade = desbloqueado
-        ? {
-            permitido: true,
-            distancia: null,
-            motivo: "ja-desbloqueado"
-        }
-        : verificarProximidade(local);
+  const proximidade = desbloqueado
+    ? {
+        permitido: true,
+        distancia: null,
+        motivo: "ja-desbloqueado",
+      }
+    : verificarProximidade(local);
 
-    if (!proximidade.permitido) {
-        if (proximidade.motivo === "sem-localizacao") {
-            abrirPopupProximidade({
-                titulo: "Localização indisponível",
-                texto: "Ative a localização do dispositivo para que o BVenture possa verificar sua proximidade deste ponto.",
-                distancia: null
-            });
-            return;
-        }
-
-        if (proximidade.motivo === "distante") {
-            const distancia = Math.round(proximidade.distancia);
-            const textoDistancia = distancia >= 1000
-                ? `${(distancia / 1000).toFixed(1)} km`
-                : `${distancia} m`;
-
-            abrirPopupProximidade({
-                titulo: `Você está longe de ${local.nome}`,
-                texto: "Aproxime-se do local para desbloquear este ponto turístico.",
-                distancia: textoDistancia
-            });
-            return;
-        }
-
-        return;
+  if (!proximidade.permitido) {
+    if (proximidade.motivo === "sem-localizacao") {
+      abrirPopupProximidade({
+        titulo: "Localização indisponível",
+        texto:
+          "Ative a localização do dispositivo para que o BVenture possa verificar sua proximidade deste ponto.",
+        distancia: null,
+      });
+      return;
     }
 
-    localSelecionado = local;
+    if (proximidade.motivo === "distante") {
+      const distancia = Math.round(proximidade.distancia);
+      const textoDistancia =
+        distancia >= 1000
+          ? `${(distancia / 1000).toFixed(1)} km`
+          : `${distancia} m`;
 
-    if (acessarMissaoExtra) {
-        const missaoExtraConcluida = missoesExtrasConcluidasFirebase.includes(local.id);
-        acessarMissaoExtra.disabled = missaoExtraConcluida;
+      abrirPopupProximidade({
+        titulo: `Você está longe de ${local.nome}`,
+        texto: "Aproxime-se do local para desbloquear este ponto turístico.",
+        distancia: textoDistancia,
+      });
+      return;
+    }
 
-        const tituloMissaoExtra = acessarMissaoExtra.querySelector(".info-missao-extra-texto strong");
-        const descricaoMissaoExtra = acessarMissaoExtra.querySelector(".info-missao-extra-texto small");
-        const setaMissaoExtra = acessarMissaoExtra.querySelector(".info-missao-extra-seta");
+    return;
+  }
 
-        if (missaoExtraConcluida) {
-            if (tituloMissaoExtra) {
-                tituloMissaoExtra.textContent = t("Missão concluída");
-            }
-            if (descricaoMissaoExtra) {
-                descricaoMissaoExtra.textContent = t("Você já completou este desafio");
-            }
-            if (setaMissaoExtra) {
-                setaMissaoExtra.style.display = "none";
-            }
-        } else {
-            if (tituloMissaoExtra) {
-                tituloMissaoExtra.textContent = t("Acessar missão extra");
-            }
-            if (descricaoMissaoExtra) {
-                descricaoMissaoExtra.textContent = t("Complete um novo desafio neste local");
-            }
-            if (setaMissaoExtra) {
-                setaMissaoExtra.style.display = "";
-            }
+  localSelecionado = local;
+
+  if (acessarMissaoExtra) {
+    const missaoExtraConcluida = missoesExtrasConcluidasFirebase.includes(
+      local.id,
+    );
+    acessarMissaoExtra.disabled = missaoExtraConcluida;
+
+    const tituloMissaoExtra = acessarMissaoExtra.querySelector(
+      ".info-missao-extra-texto strong",
+    );
+    const descricaoMissaoExtra = acessarMissaoExtra.querySelector(
+      ".info-missao-extra-texto small",
+    );
+    const setaMissaoExtra = acessarMissaoExtra.querySelector(
+      ".info-missao-extra-seta",
+    );
+
+    if (missaoExtraConcluida) {
+      if (tituloMissaoExtra) {
+        tituloMissaoExtra.textContent = t("Missão concluída");
+      }
+      if (descricaoMissaoExtra) {
+        descricaoMissaoExtra.textContent = t("Você já completou este desafio");
+      }
+      if (setaMissaoExtra) {
+        setaMissaoExtra.style.display = "none";
+      }
+    } else {
+      if (tituloMissaoExtra) {
+        tituloMissaoExtra.textContent = t("Acessar missão extra");
+      }
+      if (descricaoMissaoExtra) {
+        descricaoMissaoExtra.textContent = t(
+          "Complete um novo desafio neste local",
+        );
+      }
+      if (setaMissaoExtra) {
+        setaMissaoExtra.style.display = "";
+      }
+    }
+  }
+
+  if (localNome) {
+    localNome.textContent = local.nome;
+  }
+
+  if (localImagem) {
+    localImagem.style.opacity = "0";
+    localImagem.removeAttribute("src");
+    localImagem.alt = "";
+
+    if (local.imagens && local.imagens.principal) {
+      const caminhoImagem = local.imagens.principal;
+      const imagemPreCarregada = new Image();
+
+      imagemPreCarregada.onload = () => {
+        if (localSelecionado !== local) {
+          return;
         }
-    }
 
-    if (localNome) {
-        localNome.textContent = local.nome;
-    }
+        localImagem.src = caminhoImagem;
+        localImagem.alt = `${t("Imagem de")} ${local.nome}`;
 
-    if (localImagem) {
-        localImagem.style.opacity = "0";
+        requestAnimationFrame(() => {
+          localImagem.style.opacity = "1";
+        });
+      };
+
+      imagemPreCarregada.onerror = () => {
+        if (localSelecionado !== local) {
+          return;
+        }
+
         localImagem.removeAttribute("src");
         localImagem.alt = "";
+        localImagem.style.opacity = "0";
+      };
 
-        if (local.imagens && local.imagens.principal) {
-            const caminhoImagem = local.imagens.principal;
-            const imagemPreCarregada = new Image();
-
-            imagemPreCarregada.onload = () => {
-                if (localSelecionado !== local) {
-                    return;
-                }
-
-                localImagem.src = caminhoImagem;
-                localImagem.alt = `${t("Imagem de")} ${local.nome}`;
-
-                requestAnimationFrame(() => {
-                    localImagem.style.opacity = "1";
-                });
-            };
-
-            imagemPreCarregada.onerror = () => {
-                if (localSelecionado !== local) {
-                    return;
-                }
-
-                localImagem.removeAttribute("src");
-                localImagem.alt = "";
-                localImagem.style.opacity = "0";
-            };
-
-            imagemPreCarregada.src = caminhoImagem;
-        }
+      imagemPreCarregada.src = caminhoImagem;
     }
+  }
 
-    atualizarBotaoDesbloquear();
+  atualizarBotaoDesbloquear();
 
-    if (modal) {
-        modal.classList.remove("aberto");
-        modal.setAttribute("aria-hidden", "false");
+  if (modal) {
+    modal.classList.remove("aberto");
+    modal.setAttribute("aria-hidden", "false");
 
-        setTimeout(() => {
-            modal.classList.add("aberto");
-        }, 100);
-    }
+    setTimeout(() => {
+      modal.classList.add("aberto");
+    }, 100);
+  }
 }
 
 /* =========================================================
@@ -1429,32 +1453,32 @@ function abrirLocal(local) {
 ========================================================= */
 
 function atualizarBotaoDesbloquear() {
-    if (!desbloquearLocal || !localSelecionado) {
-        return;
-    }
+  if (!desbloquearLocal || !localSelecionado) {
+    return;
+  }
 
-    const texto = desbloquearLocal.querySelector("span");
-    if (!texto) {
-        return;
-    }
+  const texto = desbloquearLocal.querySelector("span");
+  if (!texto) {
+    return;
+  }
 
-    const desbloqueado = localJaDesbloqueado(localSelecionado.id);
+  const desbloqueado = localJaDesbloqueado(localSelecionado.id);
 
-    if (desbloqueado) {
-        texto.textContent = t("Acessar informações");
-        desbloquearLocal.classList.add("acessar-informacoes");
-        desbloquearLocal.setAttribute(
-            "aria-label",
-            `${t("Acessar informações de")} ${localSelecionado.nome}`
-        );
-    } else {
-        texto.textContent = t("Desbloquear");
-        desbloquearLocal.classList.remove("acessar-informacoes");
-        desbloquearLocal.setAttribute(
-            "aria-label",
-            `${t("Desbloquear")} ${localSelecionado.nome}`
-        );
-    }
+  if (desbloqueado) {
+    texto.textContent = t("Acessar informações");
+    desbloquearLocal.classList.add("acessar-informacoes");
+    desbloquearLocal.setAttribute(
+      "aria-label",
+      `${t("Acessar informações de")} ${localSelecionado.nome}`,
+    );
+  } else {
+    texto.textContent = t("Desbloquear");
+    desbloquearLocal.classList.remove("acessar-informacoes");
+    desbloquearLocal.setAttribute(
+      "aria-label",
+      `${t("Desbloquear")} ${localSelecionado.nome}`,
+    );
+  }
 }
 
 /* =========================================================
@@ -1462,20 +1486,20 @@ function atualizarBotaoDesbloquear() {
 ========================================================= */
 
 function fecharModal() {
-    if (!modal) {
-        return;
-    }
+  if (!modal) {
+    return;
+  }
 
-    modal.classList.remove("aberto");
-    modal.setAttribute("aria-hidden", "true");
+  modal.classList.remove("aberto");
+  modal.setAttribute("aria-hidden", "true");
 }
 
 if (fecharLocal) {
-    fecharLocal.addEventListener("click", fecharModal);
+  fecharLocal.addEventListener("click", fecharModal);
 }
 
 if (fecharModalFundo) {
-    fecharModalFundo.addEventListener("click", fecharModal);
+  fecharModalFundo.addEventListener("click", fecharModal);
 }
 
 /* =========================================================
@@ -1483,22 +1507,22 @@ if (fecharModalFundo) {
 ========================================================= */
 
 if (desbloquearLocal) {
-    desbloquearLocal.addEventListener("click", () => {
-        if (!localSelecionado) {
-            return;
-        }
+  desbloquearLocal.addEventListener("click", () => {
+    if (!localSelecionado) {
+      return;
+    }
 
-        const desbloqueado = localJaDesbloqueado(localSelecionado.id);
+    const desbloqueado = localJaDesbloqueado(localSelecionado.id);
 
-        fecharModal();
+    fecharModal();
 
-        if (desbloqueado) {
-            abrirInformacoesLocal(localSelecionado);
-            return;
-        }
+    if (desbloqueado) {
+      abrirInformacoesLocal(localSelecionado);
+      return;
+    }
 
-        abrirPuzzle(localSelecionado);
-    });
+    abrirPuzzle(localSelecionado);
+  });
 }
 
 /* =========================================================
@@ -1506,46 +1530,51 @@ if (desbloquearLocal) {
 ========================================================= */
 
 function abrirPuzzle(local) {
-    if (!puzzleModal || !puzzleTabuleiro) {
-        return;
-    }
+  if (!puzzleModal || !puzzleTabuleiro) {
+    return;
+  }
 
-    if (localJaDesbloqueado(local.id)) {
-        abrirInformacoesLocal(local);
-        return;
-    }
+  if (localJaDesbloqueado(local.id)) {
+    abrirInformacoesLocal(local);
+    return;
+  }
 
-    if (!local.imagens || !local.imagens.principal) {
-        console.error(`BVenture: ${local.nome} não possui imagem principal.`);
-        return;
-    }
+  if (!local.imagens || !local.imagens.principal) {
+    console.error(`BVenture: ${local.nome} não possui imagem principal.`);
+    return;
+  }
 
-    if (!window.BVenturePuzzles || typeof window.BVenturePuzzles.iniciar !== "function") {
-        console.error("BVenture: window.BVenturePuzzles não foi carregado. Verifique js/puzzles.js.");
-        atualizarStatusPuzzle("Módulo de puzzle indisponível.", false);
-        return;
-    }
+  if (
+    !window.BVenturePuzzles ||
+    typeof window.BVenturePuzzles.iniciar !== "function"
+  ) {
+    console.error(
+      "BVenture: window.BVenturePuzzles não foi carregado. Verifique js/puzzles.js.",
+    );
+    atualizarStatusPuzzle("Módulo de puzzle indisponível.", false);
+    return;
+  }
 
-    localSelecionado = local;
-    puzzleAbertoAtivo = true;
+  localSelecionado = local;
+  puzzleAbertoAtivo = true;
 
-    if (puzzleTitulo) {
-        puzzleTitulo.textContent = local.nome;
-    }
+  if (puzzleTitulo) {
+    puzzleTitulo.textContent = local.nome;
+  }
 
-    puzzleModal.classList.add("aberto");
-    puzzleModal.setAttribute("aria-hidden", "false");
+  puzzleModal.classList.add("aberto");
+  puzzleModal.setAttribute("aria-hidden", "false");
 
-    window.BVenturePuzzles.iniciar({
-        local,
-        canvas: puzzleTabuleiro,
-        onStatus: (mensagem, sucesso = false) => {
-            atualizarStatusPuzzle(mensagem, sucesso);
-        },
-        onConcluir: () => {
-            concluirPuzzle();
-        }
-    });
+  window.BVenturePuzzles.iniciar({
+    local,
+    canvas: puzzleTabuleiro,
+    onStatus: (mensagem, sucesso = false) => {
+      atualizarStatusPuzzle(mensagem, sucesso);
+    },
+    onConcluir: () => {
+      concluirPuzzle();
+    },
+  });
 }
 
 /* =========================================================
@@ -1553,34 +1582,36 @@ function abrirPuzzle(local) {
 ========================================================= */
 
 async function concluirPuzzle() {
-    if (!puzzleAbertoAtivo || !localSelecionado) {
-        return;
-    }
+  if (!puzzleAbertoAtivo || !localSelecionado) {
+    return;
+  }
 
-    puzzleAbertoAtivo = false;
+  puzzleAbertoAtivo = false;
 
-    const localConcluido = localSelecionado;
+  const localConcluido = localSelecionado;
 
-    atualizarStatusPuzzle("Quebra-cabeça concluído! Local desbloqueado.", true);
+  atualizarStatusPuzzle("Quebra-cabeça concluído! Local desbloqueado.", true);
 
-    const localSalvo = await registrarLocalDesbloqueado(localConcluido);
+  const localSalvo = await registrarLocalDesbloqueado(localConcluido);
 
-    if (!localSalvo) {
-        puzzleAbertoAtivo = true;
-        atualizarStatusPuzzle(
-            t("Não foi possível salvar o desbloqueio. Verifique sua conexão e tente novamente."),
-            false
-        );
-        return;
-    }
+  if (!localSalvo) {
+    puzzleAbertoAtivo = true;
+    atualizarStatusPuzzle(
+      t(
+        "Não foi possível salvar o desbloqueio. Verifique sua conexão e tente novamente.",
+      ),
+      false,
+    );
+    return;
+  }
 
-    atualizarPinDesbloqueado(localConcluido.id);
-    atualizarProgresso();
+  atualizarPinDesbloqueado(localConcluido.id);
+  atualizarProgresso();
 
-    setTimeout(() => {
-        fecharPuzzleModal();
-        abrirInformacoesLocal(localConcluido);
-    }, 650);
+  setTimeout(() => {
+    fecharPuzzleModal();
+    abrirInformacoesLocal(localConcluido);
+  }, 650);
 }
 
 /* =========================================================
@@ -1588,38 +1619,37 @@ async function concluirPuzzle() {
 ========================================================= */
 
 async function registrarLocalDesbloqueado(local) {
-    const usuario = auth.currentUser;
+  const usuario = auth.currentUser;
 
-    if (!usuario) {
-        console.error("Não foi possível registrar o local: usuário não autenticado.");
-        return false;
-    }
+  if (!usuario) {
+    console.error(
+      "Não foi possível registrar o local: usuário não autenticado.",
+    );
+    return false;
+  }
 
-    if (locaisDesbloqueadosFirebase.includes(local.id)) {
-        return true;
-    }
+  if (locaisDesbloqueadosFirebase.includes(local.id)) {
+    return true;
+  }
 
-    locaisDesbloqueadosFirebase.push(local.id);
+  locaisDesbloqueadosFirebase.push(local.id);
 
-    try {
-        await updateDoc(
-            doc(db, "usuarios", usuario.uid),
-            {
-                locaisDesbloqueados: locaisDesbloqueadosFirebase
-            }
-        );
+  try {
+    await updateDoc(doc(db, "usuarios", usuario.uid), {
+      locaisDesbloqueados: locaisDesbloqueadosFirebase,
+    });
 
-        console.log("Local desbloqueado salvo no Firestore:", local.id);
-        return true;
-    } catch (erro) {
-        console.error("Erro ao salvar local desbloqueado:", erro);
+    console.log("Local desbloqueado salvo no Firestore:", local.id);
+    return true;
+  } catch (erro) {
+    console.error("Erro ao salvar local desbloqueado:", erro);
 
-        locaisDesbloqueadosFirebase = locaisDesbloqueadosFirebase.filter(
-            (id) => id !== local.id
-        );
+    locaisDesbloqueadosFirebase = locaisDesbloqueadosFirebase.filter(
+      (id) => id !== local.id,
+    );
 
-        return false;
-    }
+    return false;
+  }
 }
 
 /* =========================================================
@@ -1627,8 +1657,10 @@ async function registrarLocalDesbloqueado(local) {
 ========================================================= */
 
 function atualizarPinDesbloqueado(id) {
-    const marcador = document.querySelector(`.marcador-local[data-local-id="${id}"]`);
-    marcador?.classList.add("desbloqueado");
+  const marcador = document.querySelector(
+    `.marcador-local[data-local-id="${id}"]`,
+  );
+  marcador?.classList.add("desbloqueado");
 }
 
 /* =========================================================
@@ -1636,12 +1668,12 @@ function atualizarPinDesbloqueado(id) {
 ========================================================= */
 
 function atualizarStatusPuzzle(texto, sucesso = false) {
-    if (!puzzleStatus) {
-        return;
-    }
+  if (!puzzleStatus) {
+    return;
+  }
 
-    puzzleStatus.textContent = t(texto);
-    puzzleStatus.classList.toggle("sucesso", sucesso);
+  puzzleStatus.textContent = t(texto);
+  puzzleStatus.classList.toggle("sucesso", sucesso);
 }
 
 /* =========================================================
@@ -1649,22 +1681,25 @@ function atualizarStatusPuzzle(texto, sucesso = false) {
 ========================================================= */
 
 if (puzzleEmbaralhar) {
-    puzzleEmbaralhar.addEventListener("click", () => {
-        if (!localSelecionado || !puzzleAbertoAtivo) {
-            return;
-        }
+  puzzleEmbaralhar.addEventListener("click", () => {
+    if (!localSelecionado || !puzzleAbertoAtivo) {
+      return;
+    }
 
-        if (localJaDesbloqueado(localSelecionado.id)) {
-            const localAtual = localSelecionado;
-            fecharPuzzleModal();
-            abrirInformacoesLocal(localAtual);
-            return;
-        }
+    if (localJaDesbloqueado(localSelecionado.id)) {
+      const localAtual = localSelecionado;
+      fecharPuzzleModal();
+      abrirInformacoesLocal(localAtual);
+      return;
+    }
 
-        if (window.BVenturePuzzles && typeof window.BVenturePuzzles.embaralhar === "function") {
-            window.BVenturePuzzles.embaralhar();
-        }
-    });
+    if (
+      window.BVenturePuzzles &&
+      typeof window.BVenturePuzzles.embaralhar === "function"
+    ) {
+      window.BVenturePuzzles.embaralhar();
+    }
+  });
 }
 
 /* =========================================================
@@ -1672,22 +1707,25 @@ if (puzzleEmbaralhar) {
 ========================================================= */
 
 function fecharPuzzleModal() {
-    if (!puzzleModal) {
-        return;
-    }
+  if (!puzzleModal) {
+    return;
+  }
 
-    puzzleAbertoAtivo = false;
+  puzzleAbertoAtivo = false;
 
-    if (window.BVenturePuzzles && typeof window.BVenturePuzzles.limpar === "function") {
-        window.BVenturePuzzles.limpar();
-    }
+  if (
+    window.BVenturePuzzles &&
+    typeof window.BVenturePuzzles.limpar === "function"
+  ) {
+    window.BVenturePuzzles.limpar();
+  }
 
-    puzzleModal.classList.remove("aberto");
-    puzzleModal.setAttribute("aria-hidden", "true");
+  puzzleModal.classList.remove("aberto");
+  puzzleModal.setAttribute("aria-hidden", "true");
 }
 
 if (fecharPuzzle) {
-    fecharPuzzle.addEventListener("click", fecharPuzzleModal);
+  fecharPuzzle.addEventListener("click", fecharPuzzleModal);
 }
 
 /* =========================================================
@@ -1695,51 +1733,53 @@ if (fecharPuzzle) {
 ========================================================= */
 
 function abrirInformacoesLocal(local) {
-    if (!local || !infoLocalModal) {
-        return;
-    }
+  if (!local || !infoLocalModal) {
+    return;
+  }
 
-    if (!localJaDesbloqueado(local.id)) {
-        console.warn("BVenture: tentativa de acessar informações de um local bloqueado.");
-        return;
-    }
+  if (!localJaDesbloqueado(local.id)) {
+    console.warn(
+      "BVenture: tentativa de acessar informações de um local bloqueado.",
+    );
+    return;
+  }
 
-    pararGaleriaAutomatica();
-    localSelecionado = local;
+  pararGaleriaAutomatica();
+  localSelecionado = local;
 
-    if (infoLocalNome) {
-        infoLocalNome.textContent = local.nome || "";
-    }
+  if (infoLocalNome) {
+    infoLocalNome.textContent = local.nome || "";
+  }
 
-    if (infoLocalCategoria) {
-        infoLocalCategoria.textContent = t(local.categoria || "");
-    }
+  if (infoLocalCategoria) {
+    infoLocalCategoria.textContent = t(local.categoria || "");
+  }
 
-    if (infoLocalHistoria) {
-        infoLocalHistoria.textContent = t(local.historia || "");
-    }
+  if (infoLocalHistoria) {
+    infoLocalHistoria.textContent = t(local.historia || "");
+  }
 
-    if (infoLocalCuriosidade) {
-        infoLocalCuriosidade.textContent = t(local.voceSabia || "");
-    }
+  if (infoLocalCuriosidade) {
+    infoLocalCuriosidade.textContent = t(local.voceSabia || "");
+  }
 
-    if (infoLocalVisita) {
-        infoLocalVisita.textContent = t(local.visita || "");
-    }
+  if (infoLocalVisita) {
+    infoLocalVisita.textContent = t(local.visita || "");
+  }
 
-    if (infoLocalAcessibilidade) {
-        infoLocalAcessibilidade.textContent = t(local.acessibilidade || "");
-    }
+  if (infoLocalAcessibilidade) {
+    infoLocalAcessibilidade.textContent = t(local.acessibilidade || "");
+  }
 
-    if (infoLocalDica) {
-        infoLocalDica.textContent = t(local.dicaBventure || "");
-    }
+  if (infoLocalDica) {
+    infoLocalDica.textContent = t(local.dicaBventure || "");
+  }
 
-    criarGaleriaInformacoes(local);
+  criarGaleriaInformacoes(local);
 
-    infoLocalModal.classList.add("aberto");
-    infoLocalModal.setAttribute("aria-hidden", "false");
-    document.body.classList.add("info-local-aberto");
+  infoLocalModal.classList.add("aberto");
+  infoLocalModal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("info-local-aberto");
 }
 
 /* =========================================================
@@ -1747,15 +1787,15 @@ function abrirInformacoesLocal(local) {
 ========================================================= */
 
 function pararGaleriaAutomatica() {
-    if (intervaloGaleria) {
-        clearInterval(intervaloGaleria);
-        intervaloGaleria = null;
-    }
+  if (intervaloGaleria) {
+    clearInterval(intervaloGaleria);
+    intervaloGaleria = null;
+  }
 
-    if (timeoutGaleria) {
-        clearTimeout(timeoutGaleria);
-        timeoutGaleria = null;
-    }
+  if (timeoutGaleria) {
+    clearTimeout(timeoutGaleria);
+    timeoutGaleria = null;
+  }
 }
 
 /* =========================================================
@@ -1763,16 +1803,16 @@ function pararGaleriaAutomatica() {
 ========================================================= */
 
 function obterIndiceGaleriaAtual() {
-    if (!infoGaleria) {
-        return 0;
-    }
+  if (!infoGaleria) {
+    return 0;
+  }
 
-    const largura = infoGaleria.clientWidth;
-    if (largura <= 0) {
-        return 0;
-    }
+  const largura = infoGaleria.clientWidth;
+  if (largura <= 0) {
+    return 0;
+  }
 
-    return Math.round(infoGaleria.scrollLeft / largura);
+  return Math.round(infoGaleria.scrollLeft / largura);
 }
 
 /* =========================================================
@@ -1780,25 +1820,25 @@ function obterIndiceGaleriaAtual() {
 ========================================================= */
 
 function irParaImagemGaleria(indice) {
-    if (!infoGaleria) {
-        return;
-    }
+  if (!infoGaleria) {
+    return;
+  }
 
-    const slides = infoGaleria.querySelectorAll(".info-galeria-slide");
-    if (slides.length === 0) {
-        return;
-    }
+  const slides = infoGaleria.querySelectorAll(".info-galeria-slide");
+  if (slides.length === 0) {
+    return;
+  }
 
-    const indiceSeguro = Math.max(0, Math.min(slides.length - 1, indice));
-    const slideDestino = slides[indiceSeguro];
+  const indiceSeguro = Math.max(0, Math.min(slides.length - 1, indice));
+  const slideDestino = slides[indiceSeguro];
 
-    slideDestino.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "start"
-    });
+  slideDestino.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest",
+    inline: "start",
+  });
 
-    atualizarIndicadorGaleria(indiceSeguro);
+  atualizarIndicadorGaleria(indiceSeguro);
 }
 
 /* =========================================================
@@ -1806,27 +1846,27 @@ function irParaImagemGaleria(indice) {
 ========================================================= */
 
 function iniciarGaleriaAutomatica() {
-    pararGaleriaAutomatica();
+  pararGaleriaAutomatica();
 
-    if (!infoGaleria) {
-        return;
+  if (!infoGaleria) {
+    return;
+  }
+
+  const slides = infoGaleria.querySelectorAll(".info-galeria-slide");
+  if (slides.length <= 1) {
+    return;
+  }
+
+  intervaloGaleria = setInterval(() => {
+    if (!infoLocalModal?.classList.contains("aberto")) {
+      return;
     }
 
-    const slides = infoGaleria.querySelectorAll(".info-galeria-slide");
-    if (slides.length <= 1) {
-        return;
-    }
+    const atual = obterIndiceGaleriaAtual();
+    const proximo = atual >= slides.length - 1 ? 0 : atual + 1;
 
-    intervaloGaleria = setInterval(() => {
-        if (!infoLocalModal?.classList.contains("aberto")) {
-            return;
-        }
-
-        const atual = obterIndiceGaleriaAtual();
-        const proximo = atual >= slides.length - 1 ? 0 : atual + 1;
-
-        irParaImagemGaleria(proximo);
-    }, TEMPO_TROCA_GALERIA);
+    irParaImagemGaleria(proximo);
+  }, TEMPO_TROCA_GALERIA);
 }
 
 /* =========================================================
@@ -1834,11 +1874,11 @@ function iniciarGaleriaAutomatica() {
 ========================================================= */
 
 function reiniciarGaleriaAutomatica() {
-    pararGaleriaAutomatica();
+  pararGaleriaAutomatica();
 
-    timeoutGaleria = setTimeout(() => {
-        iniciarGaleriaAutomatica();
-    }, TEMPO_TROCA_GALERIA);
+  timeoutGaleria = setTimeout(() => {
+    iniciarGaleriaAutomatica();
+  }, TEMPO_TROCA_GALERIA);
 }
 
 /* =========================================================
@@ -1846,35 +1886,35 @@ function reiniciarGaleriaAutomatica() {
 ========================================================= */
 
 function criarGaleriaInformacoes(local) {
-    if (!infoGaleria) {
-        return;
-    }
+  if (!infoGaleria) {
+    return;
+  }
 
-    infoGaleria.innerHTML = "";
+  infoGaleria.innerHTML = "";
 
-    const imagens = Array.isArray(local.imagens?.galeria)
-        ? local.imagens.galeria
-        : [];
+  const imagens = Array.isArray(local.imagens?.galeria)
+    ? local.imagens.galeria
+    : [];
 
-    imagens.forEach((caminhoImagem, indice) => {
-        const slide = document.createElement("div");
-        slide.className = "info-galeria-slide";
+  imagens.forEach((caminhoImagem, indice) => {
+    const slide = document.createElement("div");
+    slide.className = "info-galeria-slide";
 
-        const imagem = document.createElement("img");
-        imagem.src = caminhoImagem;
-        imagem.alt = `${local.nome} — ${t("imagem")} ${indice + 2}`;
-        imagem.loading = "lazy";
-        imagem.draggable = false;
+    const imagem = document.createElement("img");
+    imagem.src = caminhoImagem;
+    imagem.alt = `${local.nome} — ${t("imagem")} ${indice + 2}`;
+    imagem.loading = "lazy";
+    imagem.draggable = false;
 
-        slide.appendChild(imagem);
-        infoGaleria.appendChild(slide);
-    });
+    slide.appendChild(imagem);
+    infoGaleria.appendChild(slide);
+  });
 
-    requestAnimationFrame(() => {
-        infoGaleria.scrollLeft = 0;
-        atualizarIndicadorGaleria(0);
-        iniciarGaleriaAutomatica();
-    });
+  requestAnimationFrame(() => {
+    infoGaleria.scrollLeft = 0;
+    atualizarIndicadorGaleria(0);
+    iniciarGaleriaAutomatica();
+  });
 }
 
 /* =========================================================
@@ -1882,15 +1922,15 @@ function criarGaleriaInformacoes(local) {
 ========================================================= */
 
 function atualizarIndicadorGaleria(indiceAtivo) {
-    if (!infoGaleriaIndicadores) {
-        return;
-    }
+  if (!infoGaleriaIndicadores) {
+    return;
+  }
 
-    const indicadores = infoGaleriaIndicadores.querySelectorAll("span");
+  const indicadores = infoGaleriaIndicadores.querySelectorAll("span");
 
-    indicadores.forEach((indicador, indice) => {
-        indicador.classList.toggle("ativo", indice === indiceAtivo);
-    });
+  indicadores.forEach((indicador, indice) => {
+    indicador.classList.toggle("ativo", indice === indiceAtivo);
+  });
 }
 
 /* =========================================================
@@ -1898,21 +1938,21 @@ function atualizarIndicadorGaleria(indiceAtivo) {
 ========================================================= */
 
 if (infoGaleria) {
-    infoGaleria.addEventListener(
-        "scroll",
-        () => {
-            const largura = infoGaleria.clientWidth;
-            if (largura <= 0) {
-                return;
-            }
+  infoGaleria.addEventListener(
+    "scroll",
+    () => {
+      const largura = infoGaleria.clientWidth;
+      if (largura <= 0) {
+        return;
+      }
 
-            const indice = Math.round(infoGaleria.scrollLeft / largura);
-            atualizarIndicadorGaleria(indice);
-        },
-        {
-            passive: true
-        }
-    );
+      const indice = Math.round(infoGaleria.scrollLeft / largura);
+      atualizarIndicadorGaleria(indice);
+    },
+    {
+      passive: true,
+    },
+  );
 }
 
 /* =========================================================
@@ -1920,35 +1960,35 @@ if (infoGaleria) {
 ========================================================= */
 
 if (infoGaleria) {
-    infoGaleria.addEventListener(
-        "pointerdown",
-        () => {
-            pararGaleriaAutomatica();
-        },
-        {
-            passive: true
-        }
-    );
+  infoGaleria.addEventListener(
+    "pointerdown",
+    () => {
+      pararGaleriaAutomatica();
+    },
+    {
+      passive: true,
+    },
+  );
 
-    infoGaleria.addEventListener(
-        "pointerup",
-        () => {
-            reiniciarGaleriaAutomatica();
-        },
-        {
-            passive: true
-        }
-    );
+  infoGaleria.addEventListener(
+    "pointerup",
+    () => {
+      reiniciarGaleriaAutomatica();
+    },
+    {
+      passive: true,
+    },
+  );
 
-    infoGaleria.addEventListener(
-        "pointercancel",
-        () => {
-            reiniciarGaleriaAutomatica();
-        },
-        {
-            passive: true
-        }
-    );
+  infoGaleria.addEventListener(
+    "pointercancel",
+    () => {
+      reiniciarGaleriaAutomatica();
+    },
+    {
+      passive: true,
+    },
+  );
 }
 
 /* =========================================================
@@ -1956,22 +1996,22 @@ if (infoGaleria) {
 ========================================================= */
 
 function fecharInformacoesLocal() {
-    if (!infoLocalModal) {
-        return;
-    }
+  if (!infoLocalModal) {
+    return;
+  }
 
-    pararGaleriaAutomatica();
-    infoLocalModal.classList.remove("aberto");
-    infoLocalModal.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("info-local-aberto");
+  pararGaleriaAutomatica();
+  infoLocalModal.classList.remove("aberto");
+  infoLocalModal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("info-local-aberto");
 }
 
 if (fecharInfoLocal) {
-    fecharInfoLocal.addEventListener("click", fecharInformacoesLocal);
+  fecharInfoLocal.addEventListener("click", fecharInformacoesLocal);
 }
 
 if (fecharInfoLocalFundo) {
-    fecharInfoLocalFundo.addEventListener("click", fecharInformacoesLocal);
+  fecharInfoLocalFundo.addEventListener("click", fecharInformacoesLocal);
 }
 
 /* =========================================================
@@ -1979,31 +2019,31 @@ if (fecharInfoLocalFundo) {
 ========================================================= */
 
 function acessarMissaoExtraDoLocal() {
-    if (!localSelecionado) {
-        console.error("BVenture: nenhum local selecionado para a missão extra.");
-        return;
-    }
+  if (!localSelecionado) {
+    console.error("BVenture: nenhum local selecionado para a missão extra.");
+    return;
+  }
 
-    const idLocal = localSelecionado.id;
+  const idLocal = localSelecionado.id;
 
-    if (missoesExtrasConcluidasFirebase.includes(idLocal)) {
-        console.log("BVenture: missão extra já concluída:", idLocal);
-        return;
-    }
+  if (missoesExtrasConcluidasFirebase.includes(idLocal)) {
+    console.log("BVenture: missão extra já concluída:", idLocal);
+    return;
+  }
 
-    const destino = `missao-extra.html?local=${encodeURIComponent(idLocal)}`;
+  const destino = `missao-extra.html?local=${encodeURIComponent(idLocal)}`;
 
-    if (typeof mostrarLoading === "function") {
-        mostrarLoading();
-    }
+  if (typeof mostrarLoading === "function") {
+    mostrarLoading();
+  }
 
-    setTimeout(() => {
-        window.location.href = destino;
-    }, 700);
+  setTimeout(() => {
+    window.location.href = destino;
+  }, 700);
 }
 
 if (acessarMissaoExtra) {
-    acessarMissaoExtra.addEventListener("click", acessarMissaoExtraDoLocal);
+  acessarMissaoExtra.addEventListener("click", acessarMissaoExtraDoLocal);
 }
 
 /* =========================================================
@@ -2011,27 +2051,25 @@ if (acessarMissaoExtra) {
 ========================================================= */
 
 function atualizarProgresso() {
-    if (
-        typeof pontosTuristicos === "undefined" ||
-        !Array.isArray(pontosTuristicos)
-    ) {
-        return;
-    }
+  if (
+    typeof pontosTuristicos === "undefined" ||
+    !Array.isArray(pontosTuristicos)
+  ) {
+    return;
+  }
 
-    const desbloqueados = obterLocaisDesbloqueados();
-    const total = pontosTuristicos.length;
+  const desbloqueados = obterLocaisDesbloqueados();
+  const total = pontosTuristicos.length;
 
-    const quantidade = desbloqueados.filter((id) =>
-        pontosTuristicos.some((local) => local.id === id)
-    ).length;
+  const quantidade = desbloqueados.filter((id) =>
+    pontosTuristicos.some((local) => local.id === id),
+  ).length;
 
-    const porcentagem = total > 0
-        ? Math.round((quantidade / total) * 100)
-        : 0;
+  const porcentagem = total > 0 ? Math.round((quantidade / total) * 100) : 0;
 
-    if (mapaPorcentagem) {
-        mapaPorcentagem.textContent = `${porcentagem}%`;
-    }
+  if (mapaPorcentagem) {
+    mapaPorcentagem.textContent = `${porcentagem}%`;
+  }
 }
 
 /* =========================================================
@@ -2039,18 +2077,18 @@ function atualizarProgresso() {
 ========================================================= */
 
 if (botaoVoltar) {
-    botaoVoltar.addEventListener("click", () => {
-        sessionStorage.setItem("bventureTela", "missoes");
-        botaoVoltar.disabled = true;
+  botaoVoltar.addEventListener("click", () => {
+    sessionStorage.setItem("bventureTela", "missoes");
+    botaoVoltar.disabled = true;
 
-        if (typeof mostrarLoading === "function") {
-            mostrarLoading();
-        }
+    if (typeof mostrarLoading === "function") {
+      mostrarLoading();
+    }
 
-        setTimeout(() => {
-            window.location.href = "app.html";
-        }, 700);
-    });
+    setTimeout(() => {
+      window.location.href = "app.html";
+    }, 700);
+  });
 }
 
 /* =========================================================
@@ -2058,23 +2096,23 @@ if (botaoVoltar) {
 ========================================================= */
 
 document.addEventListener("keydown", (evento) => {
-    if (evento.key !== "Escape") {
-        return;
-    }
+  if (evento.key !== "Escape") {
+    return;
+  }
 
-    if (infoLocalModal?.classList.contains("aberto")) {
-        fecharInformacoesLocal();
-        return;
-    }
+  if (infoLocalModal?.classList.contains("aberto")) {
+    fecharInformacoesLocal();
+    return;
+  }
 
-    if (puzzleModal?.classList.contains("aberto")) {
-        fecharPuzzleModal();
-        return;
-    }
+  if (puzzleModal?.classList.contains("aberto")) {
+    fecharPuzzleModal();
+    return;
+  }
 
-    if (modal?.classList.contains("aberto")) {
-        fecharModal();
-    }
+  if (modal?.classList.contains("aberto")) {
+    fecharModal();
+  }
 });
 
 /* =========================================================
@@ -2082,7 +2120,7 @@ document.addEventListener("keydown", (evento) => {
 ========================================================= */
 
 window.addEventListener("beforeunload", () => {
-    pararGaleriaAutomatica();
+  pararGaleriaAutomatica();
 });
 
 /* =========================================================
@@ -2090,14 +2128,14 @@ window.addEventListener("beforeunload", () => {
 ========================================================= */
 
 document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-        pararGaleriaAutomatica();
-        return;
-    }
+  if (document.hidden) {
+    pararGaleriaAutomatica();
+    return;
+  }
 
-    if (infoLocalModal?.classList.contains("aberto")) {
-        iniciarGaleriaAutomatica();
-    }
+  if (infoLocalModal?.classList.contains("aberto")) {
+    iniciarGaleriaAutomatica();
+  }
 });
 
 /* =========================================================
