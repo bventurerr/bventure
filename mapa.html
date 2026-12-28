@@ -474,25 +474,16 @@
         </header>
 
 
-        <!-- =========================================
-             INSTRUÇÃO
-        ========================================== -->
+       <!-- =========================================
+     TABULEIRO DO QUEBRA-CABEÇA
+========================================== -->
 
-        <p class="puzzle-instrucao">
-            Organize as 9 peças para completar a imagem.
-            Toque em duas peças para trocar suas posições.
-        </p>
+<canvas
+    class="puzzle-tabuleiro"
+    id="puzzleTabuleiro"
+    aria-label="Quebra-cabeça de 16 peças"
+></canvas>
 
-
-        <!-- =========================================
-             TABULEIRO
-        ========================================== -->
-
-        <div
-            class="puzzle-tabuleiro"
-            id="puzzleTabuleiro"
-            aria-label="Quebra-cabeça 3 por 3"
-        ></div>
 
 
         <!-- =========================================
@@ -504,7 +495,7 @@
             id="puzzleStatus"
             aria-live="polite"
         >
-            Selecione uma peça para começar.
+            Arraste uma peça para começar.
         </div>
 
 
@@ -1230,8 +1221,10 @@
     <script src="js/idiomas.js"></script>
     <script src="js/loading.js"></script>
     <script src="js/conexao.js"></script>
+    <script src="js/puzzles.js"></script>
     <script type="module" src="js/mapa.js"></script>
     <script src="./js/pwa.js"></script>
+    <script type="module" src="js/tema.js"></script>
 
 </body>
 

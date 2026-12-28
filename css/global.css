@@ -80,10 +80,47 @@
 
 
 /* =========================================================
+   MODO CLARO (VARIÁVEIS GLOBAIS)
+========================================================= */
+
+html[data-tema="claro"] {
+
+    /* Sobrescreve os tokens para superfícies claras e alto contraste */
+    --azul-quase-preto: #EEF5F7;
+    --azul-marinho: #FFFFFF;
+    --azul-petroleo-escuro: #DCEAEF;
+
+    /* Mantém identidade verde/ciano adaptada para fundo claro */
+    --verde-petroleo: #157570;
+    --azul-ciano: #008FA3;
+    --verde-limao: #4B9E00;
+    --verde: #3C991E;
+
+    /* Textos principais e secundários no modo claro */
+    --branco: #072633;
+    --branco-azulado: #3B5B68;
+
+    --borda-padrao:
+        1px solid rgba(7, 38, 51, 0.14);
+
+    --sombra-card:
+        0 8px 24px rgba(7, 38, 51, 0.08);
+
+    --brilho-verde:
+        0 0 16px rgba(75, 158, 0, 0.22);
+
+    --brilho-ciano:
+        0 0 16px rgba(0, 143, 163, 0.18);
+}
+
+
+/* =========================================================
    RESET
 ========================================================= */
 
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -110,6 +147,10 @@ body {
     overflow-x: hidden;
 
     -webkit-font-smoothing: antialiased;
+
+    transition:
+        background-color var(--transicao-padrao),
+        color var(--transicao-padrao);
 }
 
 
@@ -267,7 +308,7 @@ img {
 
     background: var(--gradiente-verde);
 
-    color: var(--azul-quase-preto);
+    color: #031923;
 
     font-family: var(--fonte-texto);
     font-size: 0.95rem;
@@ -305,6 +346,11 @@ img {
     border-radius: var(--raio-medio);
 
     box-shadow: var(--sombra-card);
+
+    transition:
+        background-color var(--transicao-padrao),
+        border-color var(--transicao-padrao),
+        box-shadow var(--transicao-padrao);
 }
 
 
@@ -415,4 +461,3 @@ textarea:focus-visible {
 
     outline-offset: 3px;
 }
-

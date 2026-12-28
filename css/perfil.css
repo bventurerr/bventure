@@ -1,5043 +1,115 @@
 /* =========================================================
    BVENTURE — PERFIL
-   CSS RECONSTRUÍDO
-========================================================= */
-
-
-/* =========================================================
-   TELA
+   CSS LIMPO E UNIFICADO
 ========================================================= */
 
 /* =========================================================
-   FUNDO DA TELA DE PERFIL
+   1. TELA E FUNDO
 ========================================================= */
-
 body:has(.tela-perfil.tela-ativa) {
-
     background-color: var(--azul-quase-preto);
-
     background-image:
         linear-gradient(
             rgba(3, 25, 35, 0.85),
             rgba(3, 25, 35, 0.85)
         ),
-        url("../imagens-webp/fundoprincipal1.webp");
-
+        url("../imagens-webp/fundodetudo.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
 }
 
-
 .app:has(.tela-perfil.tela-ativa),
 .app-conteudo:has(.tela-perfil.tela-ativa) {
     background: transparent;
 }
 
-
 .tela-perfil {
     position: relative;
-
     width: 100%;
     min-height: 100%;
-
-    padding:
-        26px
-        22px
-        135px;
-
+    padding: 26px 22px 135px;
     box-sizing: border-box;
-
     background: transparent;
 }
-
-
-/* =========================================================
-   CONTEÚDO
-========================================================= */
-
-.perfil-conteudo {
-    width: 100%;
-    max-width: 900px;
-
-    margin: 0 auto;
-}
-
-
-/* =========================================================
-   CABEÇALHO
-========================================================= */
-
-.perfil-cabecalho {
-    margin-bottom: 22px;
-}
-
-
-.perfil-cabecalho span {
-    display: block;
-
-    margin-bottom: 2px;
-
-    color: #BAFF45;
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 0.72rem;
-    font-weight: 900;
-
-    letter-spacing: 0.12em;
-
-    text-transform: uppercase;
-}
-
-
-.perfil-cabecalho h1 {
-    margin: 0;
-
-    color: #FFFFFF;
-
-    font-family: "Baloo 2", sans-serif;
-
-    font-size: 2rem;
-    font-weight: 800;
-
-    line-height: 1.05;
-}
-
-
-/* =========================================================
-   CARD DO JOGADOR
-========================================================= */
-
-.perfil-jogador {
-    position: relative;
-
-    width: 100%;
-
-    margin-bottom: 24px;
-
-    padding: 20px 18px;
-
-    box-sizing: border-box;
-
-    border: 2px solid #6FDC43;
-
-    border-radius: 22px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(6, 44, 61, 0.97),
-            rgba(7, 75, 91, 0.82)
-        );
-
-    box-shadow:
-        0 6px 0 rgba(111, 220, 67, 0.34),
-        0 10px 0 rgba(3, 25, 35, 0.68),
-        0 16px 24px rgba(0, 0, 0, 0.28);
-
-    overflow: hidden;
-}
-
-
-/* =========================================================
-   EFEITO DO CARD
-========================================================= */
-
-.perfil-jogador::before {
-    content: "";
-
-    position: absolute;
-
-    top: -70px;
-    right: -60px;
-
-    width: 190px;
-    height: 190px;
-
-    border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(0, 191, 216, 0.12),
-            transparent 70%
-        );
-
-    pointer-events: none;
-}
-
-
-/* =========================================================
-   TOPO DO CARD
-========================================================= */
-
-.perfil-jogador-topo {
-    position: relative;
-
-    z-index: 1;
-
-    display: flex;
-
-    flex-direction: row;
-
-    align-items: center;
-    justify-content: flex-start;
-
-    gap: 16px;
-
-    text-align: left;
-}
-
-
-/* =========================================================
-   ÁREA DO AVATAR
-========================================================= */
-
-.perfil-avatar-area {
-    position: relative;
-
-    flex: 0 0 auto;
-
-    width: 82px;
-    height: 82px;
-}
-
-
-/* =========================================================
-   AVATAR
-========================================================= */
-
-.perfil-avatar {
-    position: relative;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    width: 82px;
-    height: 82px;
-
-    box-sizing: border-box;
-
-    border: 3px solid #BAFF45;
-
-    border-radius: 50%;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(30, 139, 134, 0.35),
-            rgba(3, 25, 35, 0.75)
-        );
-
-    overflow: hidden;
-
-    box-shadow:
-        0 5px 0 rgba(3, 25, 35, 0.52),
-        0 8px 16px rgba(0, 0, 0, 0.24);
-}
-
-
-.perfil-avatar img {
-    position: absolute;
-
-    inset: 0;
-
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-
-    opacity: 0;
-
-    transition: opacity 0.2s ease;
-}
-
-
-.perfil-avatar img.carregado {
-    opacity: 1;
-}
-
-
-/* =========================================================
-   PLACEHOLDER DO AVATAR
-========================================================= */
-
-.perfil-avatar-placeholder {
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    height: 100%;
-
-    color: #BAFF45;
-
-    font-family: "Baloo 2", sans-serif;
-
-    font-size: 2rem;
-    font-weight: 800;
-}
-
-
-.perfil-avatar-placeholder.oculto {
-    display: none;
-}
-
-
-/* =========================================================
-   NÍVEL
-========================================================= */
-
-.perfil-nivel {
-    position: absolute;
-
-    right: -3px;
-    bottom: -3px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    min-width: 29px;
-    height: 29px;
-
-    padding: 0 7px;
-
-    box-sizing: border-box;
-
-    border: 2px solid #031923;
-
-    border-radius: 999px;
-
-    background: #BAFF45;
-
-    color: #031923;
-
-    font-family: "Oxanium", sans-serif;
-
-    font-size: 0.72rem;
-    font-weight: 800;
-
-    box-shadow:
-        0 3px 0 rgba(0, 0, 0, 0.25);
-}
-
-
-/* =========================================================
-   INFORMAÇÕES DO JOGADOR
-========================================================= */
-
-.perfil-jogador-info {
-    width: auto;
-    min-width: 0;
-
-    flex: 1;
-
-    text-align: left;
-}
-
-.perfil-jogador-info h2 {
-    margin: 0 0 2px;
-
-    color: #FFFFFF;
-
-    font-family: "Baloo 2", sans-serif;
-
-    font-size: 1.42rem;
-    font-weight: 800;
-
-    line-height: 1.08;
-
-    overflow-wrap: anywhere;
-}
-
-
-.perfil-jogador-info > span {
-    display: block;
-
-    color: #00BFD8;
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 0.78rem;
-    font-weight: 800;
-
-    overflow-wrap: anywhere;
-}
-
-
-/* =========================================================
-   ÁREA DE XP
-========================================================= */
-
-.perfil-xp {
-    position: relative;
-
-    z-index: 1;
-
-    width: 100%;
-
-    margin-top: 20px;
-}
-
-
-.perfil-xp-topo {
-    display: flex;
-
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 12px;
-
-    margin-bottom: 7px;
-}
-
-
-.perfil-xp-topo span {
-    color: #C7DDDD;
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 0.72rem;
-    font-weight: 800;
-}
-
-
-.perfil-xp-topo strong {
-    color: #BAFF45;
-
-    font-family: "Oxanium", sans-serif;
-
-    font-size: 0.72rem;
-    font-weight: 800;
-}
-
-
-/* =========================================================
-   BARRA DE XP
-========================================================= */
-
-.perfil-xp-trilho {
-    width: 100%;
-    height: 9px;
-
-    border-radius: 999px;
-
-    background:
-        rgba(3, 25, 35, 0.72);
-
-    overflow: hidden;
-
-    box-shadow:
-        inset 0 2px 3px rgba(0, 0, 0, 0.30);
-}
-
-
-.perfil-xp-barra {
-    width: 0%;
-    height: 100%;
-
-    border-radius: inherit;
-
-    background:
-        linear-gradient(
-            90deg,
-            #BAFF45,
-            #6FDC43
-        );
-
-    box-shadow:
-        0 0 10px rgba(186, 255, 69, 0.28);
-
-    transition:
-        width 0.45s ease;
-}
-
-
-/* =========================================================
-   TÍTULOS DAS SEÇÕES
-========================================================= */
-
-.perfil-secao-titulo {
-    margin: 30px 0 14px;
-}
-
-
-.perfil-secao-titulo span {
-    display: block;
-
-    margin-bottom: 2px;
-
-    color: #BAFF45;
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 0.70rem;
-    font-weight: 900;
-
-    letter-spacing: 0.11em;
-
-    text-transform: uppercase;
-}
-
-
-.perfil-secao-titulo h2 {
-    margin: 0;
-
-    color: #FFFFFF;
-
-    font-family: "Baloo 2", sans-serif;
-
-    font-size: 1.58rem;
-    font-weight: 800;
-
-    line-height: 1.08;
-}
-
-/* =========================================================
-   ESTATÍSTICAS
-========================================================= */
-
-.perfil-estatisticas {
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
-    gap: 12px;
-
-    width: 100%;
-}
-
-
-/* =========================================================
-   CARD DE ESTATÍSTICA
-========================================================= */
-
-.perfil-estatistica {
-    position: relative;
-
-    display: flex;
-
-    align-items: center;
-
-    min-width: 0;
-    min-height: 98px;
-
-    padding: 14px;
-
-    box-sizing: border-box;
-
-    border: 2px solid #6FDC43;
-
-    border-radius: 17px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(6, 44, 61, 0.97),
-            rgba(7, 75, 91, 0.72)
-        );
-
-    box-shadow:
-        0 5px 0 rgba(111, 220, 67, 0.32),
-        0 9px 0 rgba(3, 25, 35, 0.68),
-        0 14px 20px rgba(0, 0, 0, 0.28);
-
-    overflow: hidden;
-}
-
-
-/* não usamos mais a pequena linha decorativa */
-
-.perfil-estatistica::before {
-    display: none;
-}
-
-
-/* =========================================================
-   CONTEÚDO DA ESTATÍSTICA
-========================================================= */
-
-.perfil-estatistica-conteudo {
-    position: relative;
-
-    z-index: 1;
-
-    display: flex;
-
-    align-items: center;
-
-    width: 100%;
-
-    gap: 11px;
-}
-
-
-/* =========================================================
-   ÍCONE DA ESTATÍSTICA
-========================================================= */
-
-.perfil-estatistica-icone {
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    flex: 0 0 auto;
-
-    width: 43px;
-    height: 43px;
-
-    border: none;
-
-    border-radius: 13px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(111, 220, 67, 0.16),
-            rgba(30, 139, 134, 0.11)
-        );
-
-    box-shadow:
-        0 4px 0 rgba(0, 0, 0, 0.22),
-        inset 0 0 13px rgba(186, 255, 69, 0.04);
-}
-
-
-.perfil-estatistica-icone svg {
-    width: 23px;
-    height: 23px;
-
-    color: #FFD84D;
-    stroke: currentColor;
-}
-
-
-/* LOCAIS + MISSÕES EXTRAS */
-
-.perfil-estatistica-icone.verde {
-    color: #6FDC43;
-}
-
-.perfil-estatistica-icone.verde svg {
-    color: #6FDC43;
-}
-
-
-/* RECOMPENSAS */
-
-.perfil-estatistica-icone.amarelo {
-    color: #FFD84D;
-}
-
-.perfil-estatistica-icone.amarelo svg {
-    color: #FFD84D;
-}
-
-
-/* MAPA / EXPLORAÇÃO */
-
-.perfil-estatistica-icone.ciano {
-    color: #00BFD8;
-}
-
-.perfil-estatistica-icone.ciano svg {
-    color: #00BFD8;
-}
-
-/* =========================================================
-   TEXTO DA ESTATÍSTICA
-========================================================= */
-
-.perfil-estatistica-texto {
-    min-width: 0;
-
-    flex: 1;
-}
-
-
-.perfil-estatistica-texto strong {
-    display: block;
-
-    margin-bottom: 2px;
-
-    color: #BAFF45;
-
-    font-family: "Oxanium", sans-serif;
-
-    font-size: 1.18rem;
-    font-weight: 800;
-
-    line-height: 1.05;
-}
-
-
-.perfil-estatistica-texto span {
-    display: block;
-
-    color: #C7DDDD;
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 0.70rem;
-    font-weight: 700;
-
-    line-height: 1.18;
-}
-
-
-/* =========================================================
-   MENU — MINHA CONTA
-========================================================= */
-
-.perfil-menu {
-    width: 100%;
-}
-
-
-/* =========================================================
-   OPÇÕES DE MINHA CONTA
-========================================================= */
-
-.perfil-opcao {
-    position: relative;
-
-    display: flex;
-
-    align-items: center;
-
-    width: 100%;
-    min-height: 76px;
-
-    margin: 0 0 11px;
-
-    padding: 12px 15px;
-
-    box-sizing: border-box;
-
-    border: 2px solid #6FDC43;
-
-    border-radius: 17px;
-
-    outline: none;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(6, 44, 61, 0.97),
-            rgba(7, 75, 91, 0.72)
-        );
-
-    color: #FFFFFF;
-
-    text-align: left;
-
-    font: inherit;
-
-    cursor: pointer;
-
-    box-shadow:
-        0 5px 0 rgba(111, 220, 67, 0.32),
-        0 9px 0 rgba(3, 25, 35, 0.68),
-        0 14px 20px rgba(0, 0, 0, 0.28);
-
-    transition:
-        transform 0.18s ease,
-        border-color 0.18s ease,
-        background 0.18s ease;
-
-    -webkit-tap-highlight-color: transparent;
-}
-
-
-.perfil-opcao:active {
-    transform: scale(0.985);
-}
-
-
-/* =========================================================
-   ÍCONE DAS OPÇÕES
-========================================================= */
-
-.perfil-opcao-icone {
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    flex: 0 0 auto;
-
-    width: 43px;
-    height: 43px;
-
-    margin-right: 13px;
-
-    border: none;
-
-    border-radius: 13px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(111, 220, 67, 0.16),
-            rgba(30, 139, 134, 0.11)
-        );
-
-    color: #FFD84D;
-
-    box-shadow:
-        0 4px 0 rgba(0, 0, 0, 0.22),
-        inset 0 0 13px rgba(186, 255, 69, 0.04);
-}
-
-
-.perfil-opcao-icone svg {
-    display: block;
-
-    width: 23px;
-    height: 23px;
-
-    color: #00BFD8;
-
-    stroke: #00BFD8;
-}
-
-
-/* =========================================================
-   TEXTO DAS OPÇÕES
-========================================================= */
-
-.perfil-opcao-texto {
-    min-width: 0;
-
-    flex: 1;
-}
-
-
-.perfil-opcao-texto strong {
-    display: block;
-
-    margin-bottom: 2px;
-
-    color: #FFFFFF;
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 0.88rem;
-    font-weight: 900;
-
-    line-height: 1.15;
-}
-
-
-.perfil-opcao-texto span {
-    display: block;
-
-    color: #C7DDDD;
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 0.70rem;
-    font-weight: 600;
-
-    line-height: 1.2;
-}
-
-
-/* =========================================================
-   SETA
-========================================================= */
-
-.perfil-opcao-seta {
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    flex: 0 0 auto;
-
-    width: 24px;
-    height: 24px;
-
-    margin-left: 8px;
-
-    color: rgba(199, 221, 221, 0.62);
-}
-
-
-.perfil-opcao-seta svg {
-    display: block;
-
-    width: 18px;
-    height: 18px;
-
-    stroke: currentColor;
-}
-
-
-/* =========================================================
-   HOVER DAS OPÇÕES — SOMENTE COMPUTADOR
-========================================================= */
-
-@media (hover: hover) and (pointer: fine) {
-
-    .perfil-menu > button.perfil-opcao:hover {
-        transform: translateY(-2px);
-
-        border-color: #BAFF45;
-
-        background:
-            linear-gradient(
-                145deg,
-                rgba(7, 75, 91, 0.98),
-                rgba(30, 139, 134, 0.72)
-            );
-    }
-
-}
-
-
-/* =========================================================
-   IDIOMA — CARD
-========================================================= */
-
-.perfil-idioma-bloco {
-    position: relative;
-
-    width: 100%;
-
-    margin: 0 0 11px;
-
-    box-sizing: border-box;
-
-    border: 2px solid #6FDC43;
-
-    border-radius: 17px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(6, 44, 61, 0.97),
-            rgba(7, 75, 91, 0.72)
-        );
-
-    box-shadow:
-        0 5px 0 rgba(111, 220, 67, 0.32),
-        0 9px 0 rgba(3, 25, 35, 0.68),
-        0 14px 20px rgba(0, 0, 0, 0.28);
-
-    overflow: hidden;
-}
-
-
-/* =========================================================
-   CABEÇALHO DO IDIOMA
-
-   IMPORTANTE:
-   esta área não é um botão e não recebe hover.
-========================================================= */
-
-.perfil-idioma-bloco .perfil-opcao,
-.perfil-idioma-bloco .perfil-opcao:hover,
-.perfil-idioma-bloco .perfil-opcao:focus,
-.perfil-idioma-bloco .perfil-opcao:active {
-    min-height: 76px;
-
-    margin: 0;
-
-    padding: 12px 15px 8px;
-
-    border: 0;
-
-    border-radius: 0;
-
-    outline: none;
-
-    background: transparent;
-
-    box-shadow: none;
-
-    transform: none;
-
-    cursor: default;
-}
-
-
-/* garante que o ícone não mude no desktop */
-
-.perfil-idioma-bloco .perfil-opcao-icone,
-.perfil-idioma-bloco .perfil-opcao:hover .perfil-opcao-icone,
-.perfil-idioma-bloco .perfil-opcao:focus .perfil-opcao-icone,
-.perfil-idioma-bloco .perfil-opcao:active .perfil-opcao-icone {
-    border: none;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(111, 220, 67, 0.16),
-            rgba(30, 139, 134, 0.11)
-        );
-
-    color: #00BFD8;
-
-    box-shadow:
-        0 4px 0 rgba(0, 0, 0, 0.22),
-        inset 0 0 13px rgba(186, 255, 69, 0.04);
-
-    transform: none;
-}
-
-
-.perfil-idioma-bloco .perfil-opcao-icone svg,
-.perfil-idioma-bloco .perfil-opcao:hover .perfil-opcao-icone svg {
-    color: #00BFD8;
-
-    stroke: #00BFD8;
-}
-
-
-/* =========================================================
-   BOTÕES DOS IDIOMAS
-========================================================= */
-
-.perfil-idiomas {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
-
-    gap: 8px;
-
-    width: 100%;
-
-    padding:
-        0
-        14px
-        14px;
-
-    box-sizing: border-box;
-}
-
-
-.perfil-idioma {
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    min-width: 0;
-    min-height: 43px;
-
-    padding: 8px 6px;
-
-    box-sizing: border-box;
-
-    border:
-    1px solid
-    transparent;
-
-    border-radius: 11px;
-
-    outline: none;
-
-    background:
-    linear-gradient(
-        145deg,
-        rgba(111, 220, 67, 0.16),
-        rgba(30, 139, 134, 0.11)
-    );
-
-    color:
-        rgba(199, 221, 221, 0.82);
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 0.72rem;
-    font-weight: 800;
-
-    text-align: center;
-
-    cursor: pointer;
-
-    box-shadow:
-    0 4px 0 rgba(0, 0, 0, 0.22);
-
-    transition:
-        transform 0.18s ease,
-        border-color 0.18s ease,
-        background 0.18s ease,
-        color 0.18s ease;
-
-    -webkit-tap-highlight-color: transparent;
-}
-
-
-.perfil-idioma:active {
-    transform: scale(0.97);
-}
-
-
-/* =========================================================
-   IDIOMA ATUAL
-========================================================= */
-
-.perfil-idioma.ativo {
-    border-color: #BAFF45;
-
-    background:
-        rgba(186, 255, 69, 0.11);
-
-    color: #BAFF45;
-}
-
-
-/* =========================================================
-   HOVER DOS IDIOMAS — SOMENTE COMPUTADOR
-========================================================= */
-
-@media (hover: hover) and (pointer: fine) {
-
-    .perfil-idioma:not(.ativo):hover {
-        border-color:
-            rgba(0, 191, 216, 0.55);
-
-        background:
-            rgba(0, 191, 216, 0.09);
-
-        color: #FFFFFF;
-
-        transform: translateY(-1px);
-    }
-
-
-    .perfil-idioma.ativo:hover {
-        border-color: #BAFF45;
-
-        background:
-            rgba(186, 255, 69, 0.14);
-
-        color: #BAFF45;
-
-        transform: none;
-    }
-
-}
-
-
-/* =========================================================
-   SAIR DA CONTA
-========================================================= */
-
-.perfil-opcao.sair {
-    border-color:
-        rgba(255, 105, 105, 0.68);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(6, 44, 61, 0.97),
-            rgba(85, 37, 48, 0.58)
-        );
-
-    box-shadow:
-        0 5px 0 rgba(255, 105, 105, 0.22),
-        0 9px 0 rgba(3, 25, 35, 0.68),
-        0 14px 20px rgba(0, 0, 0, 0.28);
-}
-
-
-.perfil-opcao.sair .perfil-opcao-icone {
-    background:
-        rgba(255, 105, 105, 0.10);
-
-    color: #FF7777;
-}
-
-
-.perfil-opcao.sair .perfil-opcao-icone svg {
-    color: #FF7777;
-
-    stroke: #FF7777;
-}
-
-
-.perfil-opcao.sair .perfil-opcao-texto strong {
-    color: #FF7777;
-}
-
-
-/* hover de sair somente no computador */
-
-@media (hover: hover) and (pointer: fine) {
-
-    .perfil-menu > button.perfil-opcao.sair:hover {
-        border-color:
-            rgba(255, 120, 120, 0.92);
-
-        background:
-            linear-gradient(
-                145deg,
-                rgba(6, 44, 61, 0.98),
-                rgba(105, 42, 54, 0.72)
-            );
-    }
-
-}
-
-/* =========================================================
-   MODAIS DO PERFIL — BASE
-========================================================= */
-
-.perfil-modal {
-    position: fixed;
-
-    inset: 0;
-
-    display: none;
-
-    align-items: center;
-    justify-content: center;
-
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;
-
-    padding: 20px;
-
-    box-sizing: border-box;
-
-    z-index: 10000;
-
-    overflow: hidden;
-}
-
-
-/* =========================================================
-   MODAL ABERTO
-========================================================= */
-
-.perfil-modal.aberto {
-    display: flex;
-}
-
-
-/* =========================================================
-   FUNDO DOS MODAIS
-========================================================= */
-
-.perfil-modal-fundo {
-    position: absolute;
-
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    background:
-        rgba(3, 25, 35, 0.84);
-
-    backdrop-filter: blur(7px);
-    -webkit-backdrop-filter: blur(7px);
-}
-
-
-/* =========================================================
-   CARD BASE DOS MODAIS
-========================================================= */
-
-.perfil-modal-card {
-    position: relative;
-
-    z-index: 1;
-
-    width: min(100%, 500px);
-
-    max-height: calc(100dvh - 40px);
-
-    padding: 26px;
-
-    box-sizing: border-box;
-
-    border: 2px solid #6FDC43;
-
-    border-radius: 23px;
-
-    background:
-        linear-gradient(
-            160deg,
-            rgba(6, 44, 61, 0.99),
-            rgba(7, 75, 91, 0.98)
-        );
-
-    box-shadow:
-        0 7px 0 rgba(111, 220, 67, 0.42),
-        0 12px 0 rgba(3, 25, 35, 0.72),
-        0 22px 45px rgba(0, 0, 0, 0.45);
-
-    overflow-x: hidden;
-    overflow-y: auto;
-
-    overscroll-behavior: contain;
-
-    -webkit-overflow-scrolling: touch;
-}
-
-
-/* =========================================================
-   BOTÃO X
-========================================================= */
-
-.perfil-modal-fechar {
-    position: absolute;
-
-    top: 15px;
-    right: 15px;
-
-    z-index: 3;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    width: 37px;
-    height: 37px;
-
-    padding: 0;
-
-    border:
-        1px solid
-        rgba(199, 221, 221, 0.18);
-
-    border-radius: 11px;
-
-    outline: none;
-
-    background:
-        rgba(3, 25, 35, 0.55);
-
-    color: #C7DDDD;
-
-    cursor: pointer;
-
-    transition:
-        background 0.18s ease,
-        border-color 0.18s ease,
-        color 0.18s ease,
-        transform 0.18s ease;
-
-    -webkit-tap-highlight-color: transparent;
-}
-
-
-.perfil-modal-fechar svg {
-    display: block;
-
-    width: 20px;
-    height: 20px;
-
-    stroke: currentColor;
-}
-
-
-.perfil-modal-fechar:active {
-    transform: scale(0.94);
-}
-
-
-@media (hover: hover) and (pointer: fine) {
-
-    .perfil-modal-fechar:hover {
-        border-color:
-            rgba(186, 255, 69, 0.60);
-
-        background:
-            rgba(186, 255, 69, 0.10);
-
-        color: #BAFF45;
-    }
-
-}
-
-
-/* =========================================================
-   CABEÇALHO DOS MODAIS
-========================================================= */
-
-.perfil-modal-cabecalho {
-    padding-right: 42px;
-
-    margin-bottom: 22px;
-}
-
-
-.perfil-modal-cabecalho > span {
-    display: block;
-
-    margin-bottom: 3px;
-
-    color: #BAFF45;
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 0.70rem;
-    font-weight: 900;
-
-    letter-spacing: 0.11em;
-
-    text-transform: uppercase;
-}
-
-
-.perfil-modal-cabecalho h2 {
-    margin: 0 0 4px;
-
-    color: #FFFFFF;
-
-    font-family: "Baloo 2", sans-serif;
-
-    font-size: 1.65rem;
-    font-weight: 800;
-
-    line-height: 1.08;
-}
-
-
-.perfil-modal-cabecalho p {
-    margin: 0;
-
-    color: #C7DDDD;
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 0.78rem;
-    font-weight: 600;
-
-    line-height: 1.35;
-}
-
-
-/* =========================================================
-   MEUS DADOS
-========================================================= */
-
-.perfil-modal-card-dados {
-    width: min(100%, 500px);
-
-    padding:
-        27px
-        26px
-        26px;
-}
-
-
-/* =========================================================
-   FORMULÁRIO
-========================================================= */
-
-.perfil-form {
-    display: flex;
-
-    flex-direction: column;
-
-    width: 100%;
-}
-
-
-/* =========================================================
-   CAMPOS
-========================================================= */
-
-.perfil-campo {
-    display: block;
-
-    width: 100%;
-
-    margin-bottom: 17px;
-}
-
-
-.perfil-campo > span {
-    display: block;
-
-    margin-bottom: 7px;
-
-    color: #FFFFFF;
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 0.78rem;
-    font-weight: 900;
-}
-
-
-.perfil-campo input {
-    display: block;
-
-    width: 100%;
-    height: 55px;
-
-    padding:
-        0
-        16px;
-
-    box-sizing: border-box;
-
-    border:
-        1px solid
-        rgba(199, 221, 221, 0.22);
-
-    border-radius: 15px;
-
-    outline: none;
-
-    background:
-        rgba(3, 25, 35, 0.67);
-
-    color: #FFFFFF;
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 0.88rem;
-    font-weight: 800;
-
-    transition:
-        border-color 0.18s ease,
-        box-shadow 0.18s ease,
-        background 0.18s ease;
-}
-
-
-.perfil-campo input::placeholder {
-    color:
-        rgba(199, 221, 221, 0.42);
-}
-
-
-.perfil-campo input:focus {
-    border-color: #BAFF45;
-
-    background:
-        rgba(3, 25, 35, 0.82);
-
-    box-shadow:
-        0 0 0 3px
-        rgba(186, 255, 69, 0.08);
-}
-
-
-/* =========================================================
-   CAMPO DESABILITADO — SENHA
-========================================================= */
-
-.perfil-campo input:disabled {
-    cursor: not-allowed;
-
-    opacity: 0.55;
-
-    color:
-        rgba(199, 221, 221, 0.65);
-
-    background:
-        rgba(3, 25, 35, 0.52);
-}
-
-
-/* =========================================================
-   TEXTO DE AJUDA
-========================================================= */
-
-.perfil-campo-ajuda {
-    display: block;
-
-    margin:
-        -7px
-        0
-        20px;
-
-    color:
-        rgba(199, 221, 221, 0.68);
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 0.68rem;
-    font-weight: 600;
-
-    line-height: 1.35;
-}
-
-
-/* =========================================================
-   BOTÃO SALVAR
-========================================================= */
-
-.perfil-salvar {
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    min-height: 54px;
-
-    margin-top: 2px;
-
-    padding:
-        12px
-        18px;
-
-    box-sizing: border-box;
-
-    border: none;
-
-    border-radius: 15px;
-
-    outline: none;
-
-    background:
-        linear-gradient(
-            100deg,
-            #BAFF45,
-            #6FDC43
-        );
-
-    color: #031923;
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 0.90rem;
-    font-weight: 900;
-
-    cursor: pointer;
-
-    box-shadow:
-        0 5px 0 rgba(3, 25, 35, 0.78);
-
-    transition:
-        transform 0.16s ease,
-        filter 0.16s ease;
-
-    -webkit-tap-highlight-color: transparent;
-}
-
-
-.perfil-salvar:active {
-    transform: translateY(3px);
-
-    box-shadow:
-        0 2px 0 rgba(3, 25, 35, 0.78);
-}
-
-
-@media (hover: hover) and (pointer: fine) {
-
-    .perfil-salvar:hover {
-        filter: brightness(1.06);
-    }
-
-}
-
-
-/* =========================================================
-   MODAIS PEQUENOS
-   IDIOMA / SAIR
-========================================================= */
-
-.perfil-modal-card-pequeno {
-    width: min(100%, 390px);
-
-    padding:
-        26px
-        23px
-        23px;
-
-    text-align: center;
-}
-
-
-/* =========================================================
-   ÍCONE DOS MODAIS PEQUENOS
-========================================================= */
-
-.perfil-confirmacao-icone {
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    width: 58px;
-    height: 58px;
-
-    margin:
-        0
-        auto
-        16px;
-
-    border-radius: 17px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(111, 220, 67, 0.17),
-            rgba(30, 139, 134, 0.13)
-        );
-
-    color: #00BFD8;
-
-    box-shadow:
-        0 5px 0 rgba(3, 25, 35, 0.50),
-        inset 0 0 14px rgba(186, 255, 69, 0.04);
-}
-
-
-.perfil-confirmacao-icone svg {
-    display: block;
-
-    width: 29px;
-    height: 29px;
-
-    stroke: currentColor;
-}
-
-
-/* =========================================================
-   ÍCONE DE SAÍDA
-========================================================= */
-
-#sairModal .perfil-confirmacao-icone {
-    background:
-        rgba(255, 105, 105, 0.10);
-
-    color: #FF7777;
-}
-
-
-/* =========================================================
-   TÍTULO DA CONFIRMAÇÃO
-========================================================= */
-
-.perfil-modal-card-pequeno h2 {
-    margin:
-        0
-        0
-        6px;
-
-    color: #FFFFFF;
-
-    font-family: "Baloo 2", sans-serif;
-
-    font-size: 1.55rem;
-    font-weight: 800;
-
-    line-height: 1.08;
-}
-
-
-.perfil-modal-card-pequeno p {
-    margin:
-        0
-        auto;
-
-    max-width: 310px;
-
-    color: #C7DDDD;
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 0.78rem;
-    font-weight: 600;
-
-    line-height: 1.38;
-}
-
-
-/* =========================================================
-   BOTÕES NÃO / SIM
-========================================================= */
-
-.perfil-confirmacao-acoes {
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
-    gap: 10px;
-
-    width: 100%;
-
-    margin-top: 22px;
-}
-
-
-.perfil-confirmacao-botao {
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    min-width: 0;
-    min-height: 48px;
-
-    padding:
-        10px
-        12px;
-
-    box-sizing: border-box;
-
-    border-radius: 13px;
-
-    outline: none;
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 0.82rem;
-    font-weight: 900;
-
-    cursor: pointer;
-
-    transition:
-        transform 0.16s ease,
-        background 0.16s ease,
-        border-color 0.16s ease,
-        filter 0.16s ease;
-
-    -webkit-tap-highlight-color: transparent;
-}
-
-
-.perfil-confirmacao-botao:active {
-    transform: scale(0.97);
-}
-
-
-/* =========================================================
-   NÃO
-========================================================= */
-
-.perfil-confirmacao-botao.nao {
-    border:
-        1px solid
-        rgba(199, 221, 221, 0.28);
-
-    background:
-        rgba(3, 25, 35, 0.55);
-
-    color: #C7DDDD;
-}
-
-
-/* =========================================================
-   SIM
-========================================================= */
-
-.perfil-confirmacao-botao.sim {
-    border:
-        1px solid
-        #BAFF45;
-
-    background:
-        linear-gradient(
-            100deg,
-            #BAFF45,
-            #6FDC43
-        );
-
-    color: #031923;
-
-    box-shadow:
-        0 4px 0 rgba(3, 25, 35, 0.65);
-}
-
-
-/* =========================================================
-   SIM — SAIR
-========================================================= */
-
-#sairModal
-.perfil-confirmacao-botao.sim {
-    border-color: #FF7777;
-
-    background:
-        linear-gradient(
-            100deg,
-            #FF7777,
-            #FF5F68
-        );
-
-    color: #031923;
-}
-
-
-/* =========================================================
-   HOVER DOS BOTÕES DE CONFIRMAÇÃO
-========================================================= */
-
-@media (hover: hover) and (pointer: fine) {
-
-    .perfil-confirmacao-botao.nao:hover {
-        border-color:
-            rgba(0, 191, 216, 0.55);
-
-        background:
-            rgba(0, 191, 216, 0.08);
-
-        color: #FFFFFF;
-    }
-
-
-    .perfil-confirmacao-botao.sim:hover {
-        filter: brightness(1.06);
-    }
-
-}
-
-
-/* =========================================================
-   RESPONSIVO — MODAIS
-========================================================= */
-
-@media (max-width: 600px) {
-
-    .perfil-modal {
-        padding: 16px;
-    }
-
-
-    .perfil-modal-card {
-        max-height:
-            calc(100dvh - 32px);
-
-        border-radius: 21px;
-    }
-
-
-    .perfil-modal-card-dados {
-        padding:
-            24px
-            20px
-            22px;
-    }
-
-
-    .perfil-modal-cabecalho {
-        padding-right: 38px;
-
-        margin-bottom: 20px;
-    }
-
-
-    .perfil-modal-cabecalho h2 {
-        font-size: 1.52rem;
-    }
-
-
-    .perfil-campo input {
-        height: 53px;
-    }
-
-
-    .perfil-modal-card-pequeno {
-        padding:
-            24px
-            20px
-            21px;
-    }
-
-}
-
-
-/* =========================================================
-   TELAS MUITO BAIXAS
-
-   Se não houver espaço vertical suficiente,
-   o card continua acessível por rolagem interna.
-========================================================= */
-
-@media (max-height: 620px) {
-
-    .perfil-modal {
-        align-items: flex-start;
-
-        overflow-y: auto;
-    }
-
-
-    .perfil-modal-card {
-        margin:
-            auto
-            0;
-
-        max-height: none;
-    }
-
-}
-
-/* =========================================================
-   SOBRE O BVENTURE — MODAL
-========================================================= */
-
-.sobre-modal {
-    position: fixed;
-    inset: 0;
-
-    display: none;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-
-    padding: 18px;
-
-    box-sizing: border-box;
-
-    z-index: 10000;
-
-    overflow: hidden;
-}
-
-
-.sobre-modal.aberto {
-    display: flex;
-}
-
-
-/* =========================================================
-   FUNDO
-========================================================= */
-
-.sobre-modal-fundo {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    background:
-        rgba(3, 25, 35, 0.84);
-
-    backdrop-filter: blur(7px);
-    -webkit-backdrop-filter: blur(7px);
-}
-
-
-/* =========================================================
-   CARD
-========================================================= */
-
-.sobre-modal-card {
-    position: relative;
-
-    z-index: 2;
-
-    width: min(100%, 570px);
-
-    max-height: calc(100dvh - 36px);
-
-    box-sizing: border-box;
-
-    padding:
-        28px
-        28px
-        26px;
-
-    border:
-        2px solid
-        #6FDC43;
-
-    border-radius: 24px;
-
-    background:
-        linear-gradient(
-            150deg,
-            rgba(7, 75, 91, 0.99),
-            rgba(6, 44, 61, 0.99)
-        );
-
-    box-shadow:
-        0 8px 0 rgba(73, 157, 46, 0.58),
-        0 20px 45px rgba(0, 0, 0, 0.40);
-
-    overflow-x: hidden;
-    overflow-y: auto;
-
-    scrollbar-width: none;
-
-    -ms-overflow-style: none;
-
-    -webkit-overflow-scrolling: touch;
-
-    overscroll-behavior: contain;
-}
-
-
-.sobre-modal-card::-webkit-scrollbar {
-    display: none;
-}
-
-
-/* =========================================================
-   BOTÃO X — CANTO ESQUERDO
-========================================================= */
-
-.sobre-modal-fechar {
-    position: relative;
-
-    z-index: 5;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 46px;
-    height: 46px;
-
-    margin:
-        0
-        0
-        22px;
-
-    padding: 0;
-
-    border:
-        1px solid
-        rgba(186, 255, 69, 0.35);
-
-    border-radius: 14px;
-
-    outline: none;
-
-    background:
-        rgba(3, 25, 35, 0.50);
-
-    color: #BAFF45;
-
-    cursor: pointer;
-
-    box-shadow:
-        0 4px 0 rgba(3, 25, 35, 0.42);
-
-    -webkit-tap-highlight-color: transparent;
-
-    transition:
-        background 0.18s ease,
-        transform 0.18s ease;
-}
-
-
-.sobre-modal-fechar svg {
-    display: block;
-
-    width: 25px;
-    height: 25px;
-
-    max-width: 25px;
-
-    stroke: currentColor;
-}
-
-
-.sobre-modal-fechar:active {
-    transform: translateY(2px);
-}
-
-
-@media (hover: hover) and (pointer: fine) {
-
-    .sobre-modal-fechar:hover {
-        background:
-            rgba(186, 255, 69, 0.10);
-    }
-
-}
-
-
-/* =========================================================
-   CABEÇALHO
-========================================================= */
-
-.sobre-modal-cabecalho {
-    position: relative;
-
-    padding: 0;
-
-    margin:
-        0
-        0
-        36px;
-}
-
-
-.sobre-modal-cabecalho > span {
-    display: block;
-
-    margin:
-        0
-        0
-        6px;
-
-    color: #BAFF45;
-
-    font-family:
-        "Nunito",
-        sans-serif;
-
-    font-size: 0.76rem;
-    font-weight: 900;
-
-    letter-spacing: 0.15em;
-
-    text-transform: uppercase;
-}
-
-
-.sobre-modal-cabecalho h2 {
-    margin: 0;
-
-    color: #FFFFFF;
-
-    font-family:
-        "Baloo 2",
-        sans-serif;
-
-    font-size: 2rem;
-    font-weight: 800;
-
-    line-height: 1.05;
-}
-
-
-/* linha verde abaixo do título */
-
-.sobre-modal-cabecalho::after {
-    content: "";
-
-    display: block;
-
-    width: 76px;
-    height: 6px;
-
-    margin-top: 22px;
-
-    border-radius: 999px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #BAFF45,
-            #6FDC43
-        );
-
-    box-shadow:
-        0 0 8px
-        rgba(186, 255, 69, 0.15);
-}
-
-
-/* caso exista descrição antiga no cabeçalho */
-
-.sobre-modal-cabecalho > p {
-    display: none;
-}
-
-
-/* =========================================================
-   CONTEÚDO
-========================================================= */
-
-.sobre-modal-conteudo {
-    width: 100%;
-}
-
-
-/* =========================================================
-   PARÁGRAFOS
-========================================================= */
-
-.sobre-modal-conteudo p {
-    margin:
-        0
-        0
-        24px;
-
-    color: #FFFFFF;
-
-    font-family:
-        "Nunito",
-        sans-serif;
-
-    font-size: 0.94rem;
-    font-weight: 500;
-
-    line-height: 1.62;
-}
-
-
-.sobre-modal-conteudo p:last-of-type {
-    margin-bottom: 0;
-}
-
-
-/* =========================================================
-   DESTAQUES VERDES
-========================================================= */
-
-.sobre-modal-conteudo strong {
-    color: #BAFF45;
-
-    font-weight: 900;
-}
-
-
-/* =========================================================
-   FRASE FINAL
-========================================================= */
-
-.sobre-modal-conteudo p.sobre-frase-final {
-    position: relative;
-
-    margin:
-        30px
-        0
-        0;
-
-    padding:
-        27px
-        8px
-        2px;
-
-    border-top:
-        1px solid
-        rgba(199, 221, 221, 0.14);
-
-    color:
-        #BAFF45;
-
-    font-family:
-        "Baloo 2",
-        sans-serif;
-
-    font-size:
-        1.2rem;
-
-    font-weight:
-        800;
-
-    line-height:
-        1.3;
-
-    text-align: center;
-}
-
-
-/* =========================================================
-   SCROLL PERSONALIZADO
-========================================================= */
-
-.sobre-scroll {
-    position: absolute;
-
-    top: 24px;
-    right: 7px;
-    bottom: 24px;
-
-    z-index: 6;
-
-    display: none;
-
-    width: 5px;
-
-    border-radius: 999px;
-
-    background:
-        rgba(3, 25, 35, 0.40);
-
-    pointer-events: none;
-}
-
-
-.sobre-scroll-thumb {
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    min-height: 55px;
-
-    border-radius: 999px;
-
-    background:
-        linear-gradient(
-            180deg,
-            #00BFD8,
-            #1E8B86
-        );
-
-    box-shadow:
-        0 0 8px
-        rgba(0, 191, 216, 0.20);
-}
-
-
-/* =========================================================
-   CELULAR
-========================================================= */
-
-@media (max-width: 520px) {
-
-    .sobre-modal {
-        padding: 14px;
-    }
-
-
-    .sobre-modal-card {
-        width: 100%;
-
-        max-height:
-            calc(100dvh - 28px);
-
-        padding:
-            24px
-            25px
-            24px;
-
-        border-radius: 22px;
-    }
-
-
-    .sobre-modal-fechar {
-        width: 44px;
-        height: 44px;
-
-        margin-bottom: 20px;
-    }
-
-
-    .sobre-modal-fechar svg {
-        width: 24px;
-        height: 24px;
-    }
-
-
-    .sobre-modal-cabecalho {
-        margin-bottom: 34px;
-    }
-
-
-    .sobre-modal-cabecalho > span {
-        font-size: 0.72rem;
-    }
-
-
-    .sobre-modal-cabecalho h2 {
-        font-size: 1.85rem;
-    }
-
-
-    .sobre-modal-cabecalho::after {
-        width: 70px;
-        height: 5px;
-
-        margin-top: 20px;
-    }
-
-
-    .sobre-modal-conteudo p {
-        margin-bottom: 23px;
-
-        font-size: 0.90rem;
-
-        line-height: 1.62;
-    }
-
-
-    .sobre-frase-final {
-        margin-top:
-            28px;
-
-        padding-top:
-            25px;
-
-        font-size:
-            1rem;
-    }
-
-}
-
-
-/* =========================================================
-   CELULARES PEQUENOS
-========================================================= */
-
-@media (max-width: 370px) {
-
-    .sobre-modal-card {
-        padding:
-            21px
-            21px
-            22px;
-    }
-
-
-    .sobre-modal-cabecalho h2 {
-        font-size: 1.7rem;
-    }
-
-
-    .sobre-modal-conteudo p {
-        font-size: 0.84rem;
-    }
-
-}
-
-/* =========================================================
-   PARTE 5
-   RESPONSIVIDADE GERAL DO PERFIL
-========================================================= */
-
-
-/* =========================================================
-   CELULARES PEQUENOS
-========================================================= */
-
-@media (max-width: 380px) {
-
-    /* =====================================================
-       TELA
-    ===================================================== */
-
-    .tela-perfil {
-        padding:
-            22px
-            15px
-            125px;
-    }
-
-
-    /* =====================================================
-       CABEÇALHO
-    ===================================================== */
-
-    .perfil-cabecalho {
-        margin-bottom: 18px;
-    }
-
-
-    .perfil-cabecalho h1 {
-        font-size: 1.78rem;
-    }
-
-
-    /* =====================================================
-       CARD DO JOGADOR
-    ===================================================== */
-
-    .perfil-jogador {
-        padding:
-            17px
-            14px;
-
-        border-radius: 19px;
-    }
-
-
-    .perfil-jogador-topo {
-        gap: 12px;
-    }
-
-
-    /* =====================================================
-       AVATAR
-    ===================================================== */
-
-    .perfil-avatar-area,
-    .perfil-avatar {
-        width: 72px;
-        height: 72px;
-    }
-
-
-    .perfil-avatar-placeholder {
-        font-size: 1.75rem;
-    }
-
-
-    .perfil-nivel {
-        min-width: 26px;
-        height: 26px;
-
-        padding:
-            0
-            6px;
-
-        font-size: 0.65rem;
-    }
-
-
-    /* =====================================================
-       NOME / NICK
-    ===================================================== */
-
-    .perfil-jogador-info h2 {
-        font-size: 1.22rem;
-    }
-
-
-    .perfil-jogador-info > span {
-        font-size: 0.72rem;
-    }
-
-
-    /* =====================================================
-       XP
-    ===================================================== */
-
-    .perfil-xp {
-        margin-top: 17px;
-    }
-
-
-    .perfil-xp-topo {
-        gap: 8px;
-    }
-
-
-    .perfil-xp-topo span,
-    .perfil-xp-topo strong {
-        font-size: 0.66rem;
-    }
-
-
-    /* =====================================================
-       TÍTULOS
-    ===================================================== */
-
-    .perfil-secao-titulo {
-        margin:
-            27px
-            0
-            12px;
-    }
-
-
-    .perfil-secao-titulo h2 {
-        font-size: 1.42rem;
-    }
-
-
-    /* =====================================================
-       ESTATÍSTICAS
-    ===================================================== */
-
-    .perfil-estatisticas {
-        gap: 9px;
-    }
-
-
-    .perfil-estatistica {
-        min-height: 92px;
-
-        padding: 11px;
-
-        border-radius: 15px;
-    }
-
-
-    .perfil-estatistica-conteudo {
-        gap: 8px;
-    }
-
-
-    .perfil-estatistica-icone,
-    .perfil-estatistica-icone.verde,
-    .perfil-estatistica-icone.ciano,
-    .perfil-estatistica-icone.amarelo {
-        width: 38px;
-        height: 38px;
-
-        border-radius: 11px;
-    }
-
-
-    .perfil-estatistica-icone svg,
-    .perfil-estatistica-icone.verde svg,
-    .perfil-estatistica-icone.ciano svg,
-    .perfil-estatistica-icone.amarelo svg {
-        width: 20px;
-        height: 20px;
-    }
-
-
-    .perfil-estatistica-texto strong {
-        font-size: 1.02rem;
-    }
-
-
-    .perfil-estatistica-texto span {
-        font-size: 0.62rem;
-    }
-
-
-    /* =====================================================
-       MINHA CONTA
-    ===================================================== */
-
-    .perfil-opcao {
-        min-height: 70px;
-
-        padding:
-            10px
-            12px;
-
-        border-radius: 15px;
-    }
-
-
-    .perfil-opcao-icone {
-        width: 39px;
-        height: 39px;
-
-        margin-right: 10px;
-
-        border-radius: 11px;
-    }
-
-
-    .perfil-opcao-icone svg {
-        width: 21px;
-        height: 21px;
-    }
-
-
-    .perfil-opcao-texto strong {
-        font-size: 0.81rem;
-    }
-
-
-    .perfil-opcao-texto span {
-        font-size: 0.64rem;
-    }
-
-
-    /* =====================================================
-       IDIOMA
-    ===================================================== */
-
-    .perfil-idioma-bloco {
-        border-radius: 15px;
-    }
-
-
-    .perfil-idioma-bloco .perfil-opcao,
-    .perfil-idioma-bloco .perfil-opcao:hover,
-    .perfil-idioma-bloco .perfil-opcao:focus,
-    .perfil-idioma-bloco .perfil-opcao:active {
-        min-height: 70px;
-
-        padding:
-            10px
-            12px
-            7px;
-    }
-
-
-    .perfil-idiomas {
-        gap: 6px;
-
-        padding:
-            0
-            11px
-            12px;
-    }
-
-
-    .perfil-idioma {
-        min-height: 40px;
-
-        padding:
-            7px
-            3px;
-
-        font-size: 0.64rem;
-
-        border-radius: 10px;
-    }
-
-}
-
-
-/* =========================================================
-   CELULAR / TABLET
-========================================================= */
-
-@media (min-width: 381px) and (max-width: 699px) {
-
-    .tela-perfil {
-        padding:
-            26px
-            20px
-            135px;
-    }
-
-
-    .perfil-conteudo {
-        max-width: 620px;
-    }
-
-}
-
-
-/* =========================================================
-   TABLETS
-========================================================= */
-
-@media (min-width: 700px) {
-
-    .tela-perfil {
-        padding:
-            38px
-            34px
-            145px;
-    }
-
-
-    .perfil-conteudo {
-        max-width: 760px;
-    }
-
-
-    /* =====================================================
-       CABEÇALHO
-    ===================================================== */
-
-    .perfil-cabecalho span {
-        font-size: 0.78rem;
-    }
-
-
-    .perfil-cabecalho h1 {
-        font-size: 2.25rem;
-    }
-
-
-    /* =====================================================
-       JOGADOR
-    ===================================================== */
-
-    .perfil-jogador {
-        padding:
-            24px
-            23px;
-    }
-
-
-    .perfil-avatar-area,
-    .perfil-avatar {
-        width: 92px;
-        height: 92px;
-    }
-
-
-    .perfil-avatar-placeholder {
-        font-size: 2.2rem;
-    }
-
-
-    .perfil-jogador-info h2 {
-        font-size: 1.58rem;
-    }
-
-
-    .perfil-jogador-info > span {
-        font-size: 0.84rem;
-    }
-
-
-    /* =====================================================
-       ESTATÍSTICAS
-    ===================================================== */
-
-    .perfil-estatisticas {
-        gap: 15px;
-    }
-
-
-    .perfil-estatistica {
-        min-height: 105px;
-
-        padding: 16px;
-    }
-
-
-    .perfil-estatistica-icone,
-    .perfil-estatistica-icone.verde,
-    .perfil-estatistica-icone.ciano,
-    .perfil-estatistica-icone.amarelo {
-        width: 47px;
-        height: 47px;
-    }
-
-
-    .perfil-estatistica-icone svg,
-    .perfil-estatistica-icone.verde svg,
-    .perfil-estatistica-icone.ciano svg,
-    .perfil-estatistica-icone.amarelo svg {
-        width: 25px;
-        height: 25px;
-    }
-
-
-    .perfil-estatistica-texto strong {
-        font-size: 1.28rem;
-    }
-
-
-    .perfil-estatistica-texto span {
-        font-size: 0.75rem;
-    }
-
-
-    /* =====================================================
-       MINHA CONTA
-    ===================================================== */
-
-    .perfil-opcao {
-        min-height: 82px;
-
-        padding:
-            14px
-            17px;
-    }
-
-
-    .perfil-opcao-icone {
-        width: 47px;
-        height: 47px;
-
-        margin-right: 15px;
-    }
-
-
-    .perfil-opcao-icone svg {
-        width: 25px;
-        height: 25px;
-    }
-
-
-    .perfil-opcao-texto strong {
-        font-size: 0.94rem;
-    }
-
-
-    .perfil-opcao-texto span {
-        font-size: 0.75rem;
-    }
-
-
-    /* =====================================================
-       IDIOMA
-    ===================================================== */
-
-    .perfil-idioma-bloco .perfil-opcao,
-    .perfil-idioma-bloco .perfil-opcao:hover,
-    .perfil-idioma-bloco .perfil-opcao:focus,
-    .perfil-idioma-bloco .perfil-opcao:active {
-        min-height: 82px;
-
-        padding:
-            14px
-            17px
-            9px;
-    }
-
-
-    .perfil-idiomas {
-        gap: 10px;
-
-        padding:
-            0
-            16px
-            16px;
-    }
-
-
-    .perfil-idioma {
-        min-height: 46px;
-
-        font-size: 0.77rem;
-    }
-
-
-    /* =====================================================
-       MODAIS
-    ===================================================== */
-
-    .perfil-modal-card-dados {
-        width: min(100%, 520px);
-    }
-
-
-    .perfil-modal-card-pequeno {
-        width: min(100%, 410px);
-    }
-
-
-    .sobre-modal-card {
-        width: min(100%, 540px);
-    }
-
-}
-
-
-/* =========================================================
-   DESKTOP
-========================================================= */
-
-@media (min-width: 1000px) {
-
-    .tela-perfil {
-        padding:
-            42px
-            40px
-            150px;
-    }
-
-
-    .perfil-conteudo {
-        max-width: 940px;
-    }
-
-
-
-    .perfil-estatistica {
-        min-height: 110px;
-    }
-
-
-    /* =====================================================
-       MINHA CONTA
-    ===================================================== */
-
-    .perfil-opcao,
-    .perfil-idioma-bloco {
-        border-radius: 18px;
-    }
-
-
-    /* =====================================================
-       MODAIS
-    ===================================================== */
-
-    .perfil-modal-card {
-        max-height:
-            calc(100dvh - 70px);
-    }
-
-
-    .sobre-modal-card {
-        max-height:
-            calc(100dvh - 70px);
-    }
-
-}
-
-
-/* =========================================================
-   TELAS MUITO LARGAS
-========================================================= */
-
-@media (min-width: 1300px) {
-
-    .perfil-conteudo {
-        max-width: 980px;
-    }
-
-}
-
-
-/* =========================================================
-   ACESSIBILIDADE — REDUZIR ANIMAÇÕES
-========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .perfil-opcao,
-    .perfil-idioma,
-    .perfil-modal-fechar,
-    .perfil-salvar,
-    .perfil-confirmacao-botao,
-    .sobre-modal-fechar,
-    .perfil-xp-barra,
-    .sobre-scroll-thumb {
-        transition: none;
-    }
-
-}
-
-
-/* =========================================================
-   AJUSTES DE FOCO POR TECLADO
-========================================================= */
-
-.perfil-opcao:focus-visible,
-.perfil-idioma:focus-visible,
-.perfil-modal-fechar:focus-visible,
-.perfil-salvar:focus-visible,
-.perfil-confirmacao-botao:focus-visible,
-.sobre-modal-fechar:focus-visible {
-    outline:
-        2px solid
-        #00BFD8;
-
-    outline-offset:
-        3px;
-}
-
-
-/* =========================================================
-   GARANTIAS FINAIS
-========================================================= */
-
-/*
-   Evita que imagens ou SVGs ultrapassem
-   seus respectivos elementos.
-*/
 
 .tela-perfil img,
 .tela-perfil svg {
     max-width: 100%;
 }
 
-
-/*
-   Os SVGs dos ícones não recebem eventos próprios.
-   O clique pertence ao botão/card.
-*/
-
-.perfil-opcao svg,
-.perfil-idioma svg,
-.perfil-modal-fechar svg,
-.perfil-confirmacao-botao svg,
-.sobre-modal-fechar svg {
-    pointer-events: none;
+.perfil-conteudo {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
 }
-
-
-/*
-   Garante que os modais permaneçam invisíveis
-   enquanto o JavaScript não adicionar .aberto.
-*/
-
-.perfil-modal:not(.aberto),
-.sobre-modal:not(.aberto) {
-    display: none;
-}
-
-
-/*
-   Quando abertos, ficam acima do conteúdo do app
-   e da navegação inferior.
-*/
-
-.perfil-modal.aberto,
-.sobre-modal.aberto {
-    z-index: 10000;
-}
-
-
 
 /* =========================================================
-   CORREÇÕES FINAIS — PERFIL
-   Compatível com o HTML atual do BVenture
+   2. CABEÇALHO E TÍTULOS DE SEÇÃO
 ========================================================= */
-
-
-/* =========================================================
-   1. CENTRALIZAR AVATAR + NOME + NICK
-========================================================= */
-
-.perfil-jogador {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    text-align: center;
+.perfil-cabecalho {
+    margin-bottom: 22px;
 }
 
-
-.perfil-avatar-area {
-    margin:
-        0
-        auto
-        12px;
-}
-
-
-.perfil-identidade {
-    width: 100%;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    text-align: center;
-
-    margin-bottom: 20px;
-}
-
-
-.perfil-identidade h2 {
-    margin:
-        0
-        0
-        3px;
-
-    text-align: center;
-}
-
-
-.perfil-identidade span {
+.perfil-cabecalho span {
     display: block;
-
-    text-align: center;
-}
-
-
-.perfil-xp {
-    width: 100%;
-
-    text-align: left;
-}
-
-
-.perfil-xp-topo {
-    width: 100%;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    text-align: left;
-}
-
-
-/* =========================================================
-   2. ESTATÍSTICAS — SEMPRE 2 × 2
-========================================================= */
-
-.perfil-estatisticas {
-    display: block;
-
-    width: 100%;
-}
-
-
-.perfil-estatisticas-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
-    gap: 12px;
-
-    width: 100%;
-}
-
-
-.perfil-estatistica {
-    position: relative;
-
-    width: 100%;
-    min-width: 0;
-    min-height: 100px;
-
-    box-sizing: border-box;
-
-    display: grid;
-
-    grid-template-columns:
-        48px
-        minmax(0, 1fr);
-
-    grid-template-rows:
-        auto
-        auto;
-
-    column-gap: 12px;
-
-    align-items: center;
-
-    padding:
-        14px;
-
-    text-align: left;
-}
-
-
-/* ÍCONE */
-
-.perfil-estatistica-icone,
-.perfil-estatistica-icone.verde,
-.perfil-estatistica-icone.ciano,
-.perfil-estatistica-icone.amarelo {
-    grid-column: 1;
-    grid-row:
-        1 /
-        3;
-
-    width: 48px;
-    height: 48px;
-
-    flex:
-        0
-        0
-        48px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    align-self: center;
-
-    margin: 0;
-
-    border: none;
-
-    border-radius: 14px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(111, 220, 67, 0.16),
-            rgba(30, 139, 134, 0.11)
-        );
-
-    box-shadow:
-        0 5px 0 rgba(3, 25, 35, 0.55),
-        0 8px 14px rgba(0, 0, 0, 0.18);
-}
-
-
-.perfil-estatistica-icone svg,
-.perfil-estatistica-icone.verde svg,
-.perfil-estatistica-icone.ciano svg,
-.perfil-estatistica-icone.amarelo svg {
-    width: 25px;
-    height: 25px;
-
-    color: #FFD84D;
-    stroke: #00BFD8;
-}
-
-
-/* NÚMERO */
-
-.perfil-estatistica > strong {
-    grid-column: 2;
-    grid-row: 1;
-
-    display: block;
-
-    align-self: end;
-
-    margin: 0;
-
+    margin-bottom: 2px;
     color: #BAFF45;
-
-    font-family:
-        "Oxanium",
-        sans-serif;
-
-    font-size: 1.35rem;
-    font-weight: 700;
-
-    line-height: 1;
-}
-
-
-/* TEXTO */
-
-.perfil-estatistica > span {
-    grid-column: 2;
-    grid-row: 2;
-
-    display: block;
-
-    align-self: start;
-
-    margin:
-        3px
-        0
-        0;
-
-    color: #FFFFFF;
-
-    font-family:
-        "Nunito",
-        sans-serif;
-
+    font-family: "Nunito", sans-serif;
     font-size: 0.72rem;
-    font-weight: 700;
-
-    line-height: 1.2;
-}
-
-
-/* =========================================================
-   3. BASE DOS POPUPS
-========================================================= */
-
-.perfil-modal {
-    position: fixed;
-
-    inset: 0;
-
-    width: 100%;
-    height: 100dvh;
-
-    z-index: 10000;
-
-    display: none;
-
-    align-items: center;
-    justify-content: center;
-
-    padding:
-        22px;
-
-    box-sizing: border-box;
-}
-
-
-.perfil-modal.aberto {
-    display: flex;
-}
-
-
-.perfil-modal-fundo {
-    position: absolute;
-
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    background:
-        rgba(
-            1,
-            17,
-            24,
-            0.82
-        );
-
-    backdrop-filter:
-        blur(8px);
-
-    -webkit-backdrop-filter:
-        blur(8px);
-}
-
-
-/* =========================================================
-   CARD DOS POPUPS
-========================================================= */
-
-.perfil-modal-card {
-    position: relative;
-
-    z-index: 2;
-
-    width:
-        min(
-            100%,
-            520px
-        );
-
-    max-height:
-        calc(
-            100dvh -
-            44px
-        );
-
-    overflow-y: auto;
-
-    box-sizing: border-box;
-
-    padding:
-        27px
-        25px;
-
-    border:
-        2px
-        solid
-        #6FDC43;
-
-    border-radius:
-        25px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(7, 75, 91, 0.98),
-            rgba(3, 44, 61, 0.99)
-        );
-
-    box-shadow:
-        0 9px 0 rgba(71, 151, 45, 0.65),
-        0 22px 50px rgba(0, 0, 0, 0.42);
-
-    color:
-        #FFFFFF;
-}
-
-
-.perfil-modal-card-dados {
-    width:
-        min(
-            100%,
-            520px
-        );
-}
-
-
-.perfil-modal-card-pequeno {
-    width:
-        min(
-            100%,
-            410px
-        );
-}
-
-
-/* =========================================================
-   4. POPUP — MEUS DADOS
-========================================================= */
-
-.perfil-modal-fechar {
-    position: absolute;
-
-    top: 17px;
-    right: 17px;
-
-    width: 43px;
-    height: 43px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 0;
-
-    border:
-        1px
-        solid
-        rgba(199, 221, 221, 0.22);
-
-    border-radius:
-        13px;
-
-    background:
-        rgba(3, 25, 35, 0.55);
-
-    color:
-        #C7DDDD;
-
-    cursor:
-        pointer;
-}
-
-
-.perfil-modal-fechar svg {
-    width: 22px;
-    height: 22px;
-}
-
-
-.perfil-modal-etiqueta {
-    display: block;
-
-    margin:
-        0
-        55px
-        5px
-        0;
-
-    color:
-        #BAFF45;
-
-    font-family:
-        "Nunito",
-        sans-serif;
-
-    font-size: 0.75rem;
     font-weight: 900;
-
-    letter-spacing:
-        0.08em;
-
-    text-transform:
-        uppercase;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
 }
 
-
-.perfil-modal-card-dados > h2 {
-    margin:
-        0
-        55px
-        4px
-        0;
-
-    color:
-        #FFFFFF;
-
-    font-family:
-        "Baloo 2",
-        sans-serif;
-
-    font-size:
-        2rem;
-
-    font-weight:
-        800;
-
-    line-height:
-        1.05;
-}
-
-
-.perfil-modal-descricao {
-    margin:
-        0
-        0
-        22px;
-
-    color:
-        #C7DDDD;
-
-    font-family:
-        "Nunito",
-        sans-serif;
-
-    font-size:
-        0.93rem;
-
-    line-height:
-        1.4;
-}
-
-
-/* =========================================================
-   FORMULÁRIO
-========================================================= */
-
-#formMeusDados {
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 17px;
-}
-
-
-.perfil-campo {
-    width: 100%;
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 7px;
-}
-
-
-.perfil-campo label {
-    color:
-        #FFFFFF;
-
-    font-family:
-        "Nunito",
-        sans-serif;
-
-    font-size:
-        0.83rem;
-
-    font-weight:
-        800;
-}
-
-
-.perfil-campo input {
-    width: 100%;
-    height: 57px;
-
-    box-sizing: border-box;
-
-    padding:
-        0
-        17px;
-
-    border:
-        1px
-        solid
-        rgba(199, 221, 221, 0.22);
-
-    border-radius:
-        15px;
-
-    outline:
-        none;
-
-    background:
-        rgba(3, 25, 35, 0.72);
-
-    color:
-        #FFFFFF;
-
-    font-family:
-        "Nunito",
-        sans-serif;
-
-    font-size:
-        0.95rem;
-
-    font-weight:
-        700;
-
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-
-.perfil-campo input:focus {
-    border-color:
-        #BAFF45;
-
-    box-shadow:
-        0 0 0 3px rgba(186, 255, 69, 0.1);
-}
-
-
-.perfil-campo input:disabled {
-    opacity:
-        0.48;
-
-    cursor:
-        not-allowed;
-}
-
-
-.perfil-campo input::placeholder {
-    color:
-        rgba(199, 221, 221, 0.55);
-}
-
-
-.perfil-campo small {
-    display:
-        block;
-
-    color:
-        rgba(199, 221, 221, 0.72);
-
-    font-family:
-        "Nunito",
-        sans-serif;
-
-    font-size:
-        0.7rem;
-
-    font-weight:
-        600;
-
-    line-height:
-        1.4;
-}
-
-
-/* =========================================================
-   BOTÃO SALVAR
-========================================================= */
-
-.perfil-modal-salvar {
-    width:
-        100%;
-
-    min-height:
-        56px;
-
-    margin-top:
-        4px;
-
-    padding:
-        12px
-        18px;
-
-    border:
-        none;
-
-    border-radius:
-        15px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #BAFF45,
-            #6FDC43
-        );
-
-    color:
-        #031923;
-
-    font-family:
-        "Nunito",
-        sans-serif;
-
-    font-size:
-        0.95rem;
-
-    font-weight:
-        900;
-
-    cursor:
-        pointer;
-
-    box-shadow:
-        0 6px 0 rgba(3, 25, 35, 0.6);
-
-    appearance:
-        none;
-
-    -webkit-appearance:
-        none;
-}
-
-
-/* =========================================================
-   5. POPUPS DE CONFIRMAÇÃO
-   IDIOMA + SAIR
-========================================================= */
-
-.perfil-modal-confirmacao
-.perfil-modal-card {
-    text-align:
-        center;
-
-    padding:
-        28px
-        24px
-        25px;
-}
-
-
-/* =========================================================
-   ÍCONE DA CONFIRMAÇÃO
-========================================================= */
-
-.perfil-modal-icone-confirmacao {
-    width:
-        72px;
-
-    height:
-        72px;
-
-    margin:
-        0
-        auto
-        19px;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        center;
-
-    border-radius:
-        22px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(111, 220, 67, 0.16),
-            rgba(30, 139, 134, 0.11)
-        );
-
-    color:
-        #00BFD8;
-
-    box-shadow:
-        0 5px 0 rgba(3, 25, 35, 0.55),
-        0 9px 18px rgba(0, 0, 0, 0.18);
-}
-
-
-.perfil-modal-icone-confirmacao svg {
-    display:
-        block;
-
-    width:
-        37px;
-
-    height:
-        37px;
-
-    max-width:
-        37px;
-
-    max-height:
-        37px;
-
-    color:
-        #00BFD8;
-
-    stroke:
-        #00BFD8;
-}
-
-
-/* SAIR */
-
-.perfil-modal-icone-confirmacao.sair {
-    background:
-        rgba(255, 95, 102, 0.1);
-
-    color:
-        #FF5F66;
-}
-
-
-.perfil-modal-icone-confirmacao.sair svg {
-    color:
-        #FF5F66;
-
-    stroke:
-        #FF5F66;
-}
-
-
-/* =========================================================
-   TÍTULO E TEXTO DA CONFIRMAÇÃO
-========================================================= */
-
-.perfil-modal-confirmacao
-.perfil-modal-card
-h2 {
-    margin:
-        0
-        0
-        7px;
-
-    color:
-        #FFFFFF;
-
-    font-family:
-        "Baloo 2",
-        sans-serif;
-
-    font-size:
-        1.55rem;
-
-    font-weight:
-        800;
-
-    line-height:
-        1.15;
-}
-
-
-.perfil-modal-confirmacao
-.perfil-modal-card
-p {
-    margin:
-        0
-        auto
-        23px;
-
-    max-width:
-        320px;
-
-    color:
-        #C7DDDD;
-
-    font-family:
-        "Nunito",
-        sans-serif;
-
-    font-size:
-        0.83rem;
-
-    font-weight:
-        600;
-
-    line-height:
-        1.4;
-}
-
-
-/* =========================================================
-   BOTÕES NÃO / SIM
-========================================================= */
-
-.perfil-modal-acoes {
-    width:
-        100%;
-
-    display:
-        grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
-    gap:
-        10px;
-}
-
-
-.perfil-modal-botao {
-    width:
-        100%;
-
-    min-width:
-        0;
-
-    min-height:
-        50px;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        center;
-
-    padding:
-        10px
-        14px;
-
-    border-radius:
-        14px;
-
-    font-family:
-        "Nunito",
-        sans-serif;
-
-    font-size:
-        0.88rem;
-
-    font-weight:
-        900;
-
-    cursor:
-        pointer;
-
-    appearance:
-        none;
-
-    -webkit-appearance:
-        none;
-}
-
-
-/* NÃO */
-
-.perfil-modal-botao.secundario {
-    border:
-        1px
-        solid
-        rgba(199, 221, 221, 0.35);
-
-    background:
-        rgba(3, 25, 35, 0.6);
-
-    color:
-        #FFFFFF;
-
-    box-shadow:
-        0 4px 0 rgba(3, 25, 35, 0.65);
-}
-
-
-/* SIM — IDIOMA */
-
-.perfil-modal-botao.principal {
-    border:
-        none;
-
-    background:
-        linear-gradient(
-            90deg,
-            #BAFF45,
-            #6FDC43
-        );
-
-    color:
-        #031923;
-
-    box-shadow:
-        0 4px 0 rgba(3, 25, 35, 0.65);
-}
-
-
-/* SIM — SAIR */
-
-.perfil-modal-botao.perigo {
-    border:
-        none;
-
-    background:
-        linear-gradient(
-            90deg,
-            #FF6B70,
-            #E94C54
-        );
-
-    color:
-        #FFFFFF;
-
-    box-shadow:
-        0 4px 0 rgba(3, 25, 35, 0.65);
-}
-
-
-/* =========================================================
-   HOVER SOMENTE EM DISPOSITIVOS COM MOUSE
-========================================================= */
-
-@media (hover: hover) and (pointer: fine) {
-
-    .perfil-modal-fechar:hover {
-        background:
-            rgba(0, 191, 216, 0.12);
-
-        color:
-            #00BFD8;
-    }
-
-
-    .perfil-modal-salvar:hover,
-    .perfil-modal-botao.principal:hover {
-        filter:
-            brightness(1.06);
-    }
-
-
-    .perfil-modal-botao.secundario:hover {
-        border-color:
-            #00BFD8;
-
-        background:
-            rgba(0, 191, 216, 0.08);
-    }
-
-
-    .perfil-modal-botao.perigo:hover {
-        filter:
-            brightness(1.07);
-    }
-
-}
-
-
-/* =========================================================
-   6. CELULARES
-========================================================= */
-
-@media (max-width: 520px) {
-
-    .perfil-modal {
-        padding:
-            16px;
-    }
-
-
-    .perfil-modal-card {
-        max-height:
-            calc(
-                100dvh -
-                32px
-            );
-
-        padding:
-            24px
-            20px;
-
-        border-radius:
-            22px;
-    }
-
-
-    .perfil-modal-card-dados {
-        padding-top:
-            26px;
-    }
-
-
-    .perfil-modal-card-dados > h2 {
-        font-size:
-            1.72rem;
-    }
-
-
-    .perfil-modal-fechar {
-        top:
-            14px;
-
-        right:
-            14px;
-
-        width:
-            40px;
-
-        height:
-            40px;
-    }
-
-
-    .perfil-campo input {
-        height:
-            54px;
-    }
-
-
-    .perfil-modal-icone-confirmacao {
-        width:
-            66px;
-
-        height:
-            66px;
-
-        border-radius:
-            20px;
-    }
-
-
-    .perfil-modal-icone-confirmacao svg {
-        width:
-            34px;
-
-        height:
-            34px;
-
-        max-width:
-            34px;
-
-        max-height:
-            34px;
-    }
-
-
-    .perfil-modal-confirmacao
-    .perfil-modal-card
-    h2 {
-        font-size:
-            1.4rem;
-    }
-
-
-    /* =============================================
-       ESTATÍSTICAS NO CELULAR CONTINUAM 2 × 2
-    ============================================== */
-
-    .perfil-estatisticas-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-
-        gap:
-            9px;
-    }
-
-
-    .perfil-estatistica {
-        min-height:
-            96px;
-
-        grid-template-columns:
-            41px
-            minmax(0, 1fr);
-
-        column-gap:
-            9px;
-
-        padding:
-            11px;
-    }
-
-
-    .perfil-estatistica-icone,
-    .perfil-estatistica-icone.verde,
-    .perfil-estatistica-icone.ciano,
-    .perfil-estatistica-icone.amarelo {
-        width:
-            41px;
-
-        height:
-            41px;
-    }
-
-
-    .perfil-estatistica-icone svg,
-    .perfil-estatistica-icone.verde svg,
-    .perfil-estatistica-icone.ciano svg,
-    .perfil-estatistica-icone.amarelo svg {
-        width:
-            22px;
-
-        height:
-            22px;
-    }
-
-
-    .perfil-estatistica > strong {
-        font-size:
-            1.15rem;
-    }
-
-
-    .perfil-estatistica > span {
-        font-size:
-            0.63rem;
-
-        overflow-wrap:
-            anywhere;
-    }
-
-}
-
-
-/* =========================================================
-   CELULARES MUITO ESTREITOS
-========================================================= */
-
-@media (max-width: 350px) {
-
-    .perfil-estatistica {
-        grid-template-columns:
-            37px
-            minmax(0, 1fr);
-
-        column-gap:
-            7px;
-
-        padding:
-            9px;
-    }
-
-
-    .perfil-estatistica-icone,
-    .perfil-estatistica-icone.verde,
-    .perfil-estatistica-icone.ciano,
-    .perfil-estatistica-icone.amarelo {
-        width:
-            37px;
-
-        height:
-            37px;
-    }
-
-
-    .perfil-estatistica > strong {
-        font-size:
-            1.02rem;
-    }
-
-
-    .perfil-estatistica > span {
-        font-size:
-            0.58rem;
-    }
-
-}
-
-/* =========================================================
-   CARD DO JOGADOR — VISUAL FINAL
-========================================================= */
-
-.perfil-jogador {
-    position: relative;
-
-    width: 100%;
-
-    box-sizing: border-box;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    padding:
-        28px
-        24px
-        24px;
-
-    overflow: hidden;
-
-    text-align: center;
-}
-
-
-/* =========================================================
-   AVATAR
-========================================================= */
-
-.perfil-avatar-area {
-    position: relative;
-
-    width: 104px;
-    height: 104px;
-
-    margin:
-        0
-        auto
-        18px;
-
-    flex:
-        0
-        0
-        104px;
-}
-
-
-.perfil-avatar-borda {
-    width: 100%;
-    height: 100%;
-
-    box-sizing: border-box;
-
-    padding: 4px;
-
-    border-radius: 50%;
-
-    background:
-        linear-gradient(
-            145deg,
-            #BAFF45,
-            #6FDC43
-        );
-
-    box-shadow:
-        0 7px 0 rgba(3, 25, 35, 0.55),
-        0 13px 25px rgba(0, 0, 0, 0.22);
-}
-
-
-.perfil-avatar {
-    width: 100%;
-    height: 100%;
-
-    overflow: hidden;
-
-    border-radius: 50%;
-
-    background:
-        #062C3D;
-}
-
-
-.perfil-avatar img {
-    width: 100%;
-    height: 100%;
-
-    display: block;
-
-    object-fit: cover;
-
-    border-radius: 50%;
-}
-
-
-/* =========================================================
-   NÍVEL
-========================================================= */
-
-.perfil-nivel {
-    position: absolute;
-
-    right: -9px;
-    bottom: -5px;
-
-    z-index: 4;
-
-    min-width: 53px;
-    height: 34px;
-
-    box-sizing: border-box;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding:
-        0
-        10px;
-
-    border:
-        3px
-        solid
-        #031923;
-
-    border-radius:
-        18px;
-
-    background:
-        #BAFF45;
-
-    color:
-        #031923;
-
-    font-family:
-        "Oxanium",
-        sans-serif;
-
-    font-size:
-        0.75rem;
-
-    font-weight:
-        800;
-
-    box-shadow:
-        0 4px 0 rgba(3, 25, 35, 0.4);
-}
-
-
-/* =========================================================
-   NOME E NICK
-========================================================= */
-
-.perfil-identidade {
-    position: relative;
-
-    z-index: 2;
-
-    width: 100%;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    margin:
-        0
-        0
-        25px;
-
-    text-align: center;
-}
-
-
-.perfil-identidade h2 {
-    margin:
-        0
-        0
-        3px;
-
-    color:
-        #FFFFFF;
-
-    font-family:
-        "Baloo 2",
-        sans-serif;
-
-    font-size:
-        1.75rem;
-
-    font-weight:
-        800;
-
-    line-height:
-        1.1;
-}
-
-
-.perfil-identidade span {
-    color:
-        #00BFD8;
-
-    font-family:
-        "Nunito",
-        sans-serif;
-
-    font-size:
-        1rem;
-
-    font-weight:
-        800;
-}
-
-
-/* =========================================================
-   CAIXA DE PROGRESSO DO NÍVEL
-========================================================= */
-
-.perfil-xp {
-    position: relative;
-
-    z-index: 2;
-
-    width: 100%;
-
-    box-sizing: border-box;
-
+.perfil-cabecalho h1 {
     margin: 0;
-
-    padding:
-        17px
-        18px
-        18px;
-
-    border:
-        1px
-        solid
-        rgba(199, 221, 221, 0.13);
-
-    border-radius:
-        18px;
-
-    background:
-        rgba(3, 25, 35, 0.38);
-
-    box-shadow:
-        inset 0 0 22px rgba(0, 0, 0, 0.08);
-
-    text-align:
-        left;
+    color: #FFFFFF;
+    font-family: "Baloo 2", sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.05;
 }
 
+.perfil-secao-titulo {
+    margin: 30px 0 14px;
+}
 
-.perfil-xp-topo {
-    width: 100%;
+.perfil-secao-titulo span {
+    display: block;
+    margin-bottom: 2px;
+    color: #BAFF45;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.70rem;
+    font-weight: 900;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+}
 
+.perfil-secao-titulo h2 {
+    margin: 0;
+    color: #FFFFFF;
+    font-family: "Baloo 2", sans-serif;
+    font-size: 1.58rem;
+    font-weight: 800;
+    line-height: 1.08;
+}
+
+/* =========================================================
+   3. CARD DO JOGADOR / BANNER DO TOPO
+========================================================= */
+.perfil-jogador {
+    position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-
-    gap:
-        15px;
-
-    margin:
-        0
-        0
-        13px;
-}
-
-
-.perfil-xp-topo span {
-    color:
-        #C7DDDD;
-
-    font-family:
-        "Nunito",
-        sans-serif;
-
-    font-size:
-        0.72rem;
-
-    font-weight:
-        900;
-
-    letter-spacing:
-        0.035em;
-}
-
-
-.perfil-xp-topo strong {
-    flex:
-        0
-        0
-        auto;
-
-    color:
-        #BAFF45;
-
-    font-family:
-        "Oxanium",
-        sans-serif;
-
-    font-size:
-        0.75rem;
-
-    font-weight:
-        800;
-
-    white-space:
-        nowrap;
-}
-
-
-/* =========================================================
-   BARRA DE XP
-========================================================= */
-
-.perfil-xp-barra {
-    position: relative;
-
     width: 100%;
-    height: 10px;
-
-    display: block;
-
-    overflow: hidden;
-
-    border-radius:
-        999px;
-
-    background:
-        #031923;
-
-    box-shadow:
-        inset 0 2px 4px rgba(0, 0, 0, 0.32);
-}
-
-
-.perfil-xp-preenchimento {
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    height: 100%;
-
-    display: block;
-
-    border-radius:
-        inherit;
-
-    background:
-        linear-gradient(
-            90deg,
-            #BAFF45,
-            #6FDC43
-        );
-
-    box-shadow:
-        0 0 10px rgba(186, 255, 69, 0.3);
-
-    transition:
-        width 0.45s ease;
-}
-
-
-/* =========================================================
-   CELULAR
-========================================================= */
-
-@media (max-width: 520px) {
-
-    .perfil-jogador {
-        padding:
-            26px
-            22px
-            22px;
-    }
-
-
-    .perfil-avatar-area {
-        width:
-            96px;
-
-        height:
-            96px;
-
-        flex-basis:
-            96px;
-
-        margin-bottom:
-            17px;
-    }
-
-
-    .perfil-identidade {
-        margin-bottom:
-            23px;
-    }
-
-
-    .perfil-identidade h2 {
-        font-size:
-            1.65rem;
-    }
-
-
-    .perfil-identidade span {
-        font-size:
-            0.95rem;
-    }
-
-
-    .perfil-xp {
-        padding:
-            16px
-            15px
-            17px;
-
-        border-radius:
-            17px;
-    }
-
-
-    .perfil-xp-topo {
-        margin-bottom:
-            11px;
-    }
-
-
-    .perfil-xp-barra {
-        height:
-            9px;
-    }
-
-}
-
-/* =========================================================
-   DETALHES DECORATIVOS DO CARD DO JOGADOR
-========================================================= */
-
-/* círculo menor — canto superior esquerdo */
-.perfil-jogador::before {
-    content: "";
-
-    position: absolute;
-
-    top: -55px;
-    left: -55px;
-
-    width: 155px;
-    height: 155px;
-
-    border-radius: 50%;
-
-    background:
-        rgba(30, 139, 134, 0.10);
-
-    pointer-events: none;
-
-    z-index: 0;
-}
-
-
-/* círculo maior — canto inferior direito */
-.perfil-jogador::after {
-    content: "";
-
-    position: absolute;
-
-    right: -45px;
-    bottom: -75px;
-
-    width: 190px;
-    height: 190px;
-
-    border-radius: 50%;
-
-    background:
-        rgba(30, 139, 134, 0.08);
-
-    pointer-events: none;
-
-    z-index: 0;
-}
-
-
-/* =========================================================
-   AVATAR MAIOR
-========================================================= */
-
-.perfil-avatar-area {
-    width: 125px;
-    height: 125px;
-
-    flex:
-        0
-        0
-        125px;
-
-    margin:
-        0
-        auto
-        20px;
-}
-
-
-/* deixa a imagem preencher corretamente o círculo */
-
-.perfil-avatar-borda {
-    width: 100%;
-    height: 100%;
-}
-
-
-.perfil-avatar {
-    width: 100%;
-    height: 100%;
-}
-
-
-.perfil-avatar img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-}
-
-
-/* =========================================================
-   AJUSTE DA ETIQUETA DE NÍVEL NO AVATAR MAIOR
-========================================================= */
-
-.perfil-nivel {
-    right: -7px;
-    bottom: 1px;
-
-    min-width: 58px;
-    height: 35px;
-
-    padding:
-        0
-        10px;
-
-    font-size:
-        0.78rem;
-}
-
-
-/* =========================================================
-   GARANTE QUE O CONTEÚDO FIQUE ACIMA DOS CÍRCULOS
-========================================================= */
-
-.perfil-avatar-area,
-.perfil-identidade,
-.perfil-xp {
-    position: relative;
-
-    z-index: 2;
-}
-
-
-/* =========================================================
-   CELULAR
-========================================================= */
-
-@media (max-width: 520px) {
-
-    .perfil-avatar-area {
-        width: 115px;
-        height: 115px;
-
-        flex-basis: 115px;
-    }
-
-
-    .perfil-jogador::before {
-        top: -50px;
-        left: -50px;
-
-        width: 135px;
-        height: 135px;
-    }
-
-
-    .perfil-jogador::after {
-        right: -45px;
-        bottom: -65px;
-
-        width: 165px;
-        height: 165px;
-    }
-
-}
-
-/* =========================================================
-   CÍRCULO MÉDIO — LADO DIREITO
-========================================================= */
-
-.perfil-jogador {
-    background:
-        radial-gradient(
-            circle 82px at calc(100% - 48px) 72%,
-            rgba(30, 139, 134, 0.09) 0,
-            rgba(30, 139, 134, 0.09) 99%,
-            transparent 100%
-        ),
-        linear-gradient(
-            145deg,
-            rgba(7, 75, 91, 0.96),
-            rgba(6, 44, 61, 0.96)
-        );
-}
-
-
-/* =========================================================
-   CELULAR
-========================================================= */
-
-@media (max-width: 520px) {
-
-    .perfil-jogador {
-        background:
-            radial-gradient(
-                circle 72px at calc(100% - 35px) 72%,
-                rgba(30, 139, 134, 0.09) 0,
-                rgba(30, 139, 134, 0.09) 99%,
-                transparent 100%
-            ),
-            linear-gradient(
-                145deg,
-                rgba(7, 75, 91, 0.96),
-                rgba(6, 44, 61, 0.96)
-            );
-    }
-
-}
-
-/* =========================================================
-   CÍRCULOS DECORATIVOS — AJUSTE FINAL
-========================================================= */
-
-/* círculo da esquerda */
-.perfil-jogador::before {
-    content: "";
-
-    position: absolute;
-
-    top: -55px;
-    left: -55px;
-
-    width: 155px;
-    height: 155px;
-
-    border-radius: 50%;
-
-    background:
-        rgba(30, 139, 134, 0.10);
-
-    pointer-events: none;
-
-    z-index: 0;
-}
-
-
-/* desativa o segundo círculo antigo da direita */
-.perfil-jogador::after {
-    display: none;
-}
-
-
-/* apenas UM círculo médio na direita */
-.perfil-jogador {
+    margin-bottom: 24px;
+    padding: 28px 24px 24px;
+    box-sizing: border-box;
+    border: 2px solid #6FDC43;
+    border-radius: 22px;
     background:
         radial-gradient(
             circle 82px at calc(100% - 45px) 75%,
@@ -5050,736 +122,1662 @@ p {
             rgba(7, 75, 91, 0.96),
             rgba(6, 44, 61, 0.96)
         );
-}
-
-
-/* =========================================================
-   CELULAR
-========================================================= */
-
-@media (max-width: 520px) {
-
-    .perfil-jogador::before {
-        top: -50px;
-        left: -50px;
-
-        width: 135px;
-        height: 135px;
-    }
-
-
-    .perfil-jogador {
-        background:
-            radial-gradient(
-                circle 72px at calc(100% - 38px) 75%,
-                rgba(30, 139, 134, 0.09) 0,
-                rgba(30, 139, 134, 0.09) 99%,
-                transparent 100%
-            ),
-            linear-gradient(
-                145deg,
-                rgba(7, 75, 91, 0.96),
-                rgba(6, 44, 61, 0.96)
-            );
-    }
-
-}
-
-/* =========================================================
-   TRANSIÇÃO DOS POP-UPS — PERFIL
-========================================================= */
-
-
-/* ESTADO INICIAL */
-
-.perfil-modal.preparando-popup .perfil-modal-card,
-.sobre-modal.preparando-popup .sobre-modal-card {
-    opacity: 0;
-
-    transform:
-        translate3d(
-            0,
-            45px,
-            0
-        );
-
-    transition: none;
-}
-
-
-.perfil-modal.preparando-popup .perfil-modal-fundo,
-.sobre-modal.preparando-popup .sobre-modal-fundo {
-    opacity: 0;
-
-    transition: none;
-}
-
-
-/* ENTRADA DO CARD */
-
-.perfil-modal.preparando-popup.popup-entrando .perfil-modal-card,
-.sobre-modal.preparando-popup.popup-entrando .sobre-modal-card {
-    opacity: 1;
-
-    transform:
-        translate3d(
-            0,
-            0,
-            0
-        );
-
-    transition:
-        transform 650ms cubic-bezier(.16, 1, .3, 1),
-        opacity 500ms ease;
-}
-
-
-/* ENTRADA DO FUNDO */
-
-.perfil-modal.preparando-popup.popup-entrando .perfil-modal-fundo,
-.sobre-modal.preparando-popup.popup-entrando .sobre-modal-fundo {
-    opacity: 1;
-
-    transition:
-        opacity 500ms ease;
-}
-
-
-/* OTIMIZAÇÃO */
-
-.perfil-modal-card,
-.sobre-modal-card {
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-}
-
-/* =========================================================
-   FRASE FINAL — SOBRE O BVENTURE
-========================================================= */
-
-.sobre-modal-frase {
-    width: 100%;
-
-    margin:
-        32px
-        auto
-        8px;
-
+    box-shadow:
+        0 6px 0 rgba(111, 220, 67, 0.34),
+        0 10px 0 rgba(3, 25, 35, 0.68),
+        0 16px 24px rgba(0, 0, 0, 0.28);
+    overflow: hidden;
     text-align: center;
-
-    font-family:
-        "Baloo 2",
-        sans-serif;
-
-    font-size:
-        22px;
-
-    font-weight:
-        800;
-
-    line-height:
-        1.25;
-
-    color:
-        #BAFF45;
 }
 
-/* =========================================================
-   ALTERAR AVATAR — PERFIL
-========================================================= */
+.perfil-jogador::before {
+    content: "";
+    position: absolute;
+    top: -55px;
+    left: -55px;
+    z-index: 0;
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    background: rgba(30, 139, 134, 0.10);
+    pointer-events: none;
+}
 
+.perfil-jogador.perfil-banner-topo {
+    align-items: flex-end;
+    width: calc(100% + 44px);
+    min-height: 190px;
+    margin: -26px -22px 14px;
+    padding: 54px 20px 20px;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    text-align: left;
+}
 
-/* avatar principal clicável */
+.perfil-jogador.perfil-banner-topo::before,
+.perfil-jogador.perfil-banner-topo::after {
+    display: none !important;
+    content: none !important;
+}
+
+.perfil-capa-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: var(--perfil-capa-imagem, url("../imagens-webp/boavista.webp"));
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.perfil-capa-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(3, 25, 35, 0.08) 0%,
+        rgba(3, 25, 35, 0.22) 45%,
+        rgba(3, 25, 35, 0.85) 82%,
+        #031923 100%
+    );
+}
+
+.perfil-topo-linha {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    transform: translateY(10px);
+}
+
+/* Avatar e nível */
+.perfil-avatar-area {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 125px;
+    width: 125px;
+    height: 125px;
+    margin: 0 auto 20px;
+}
+
+.perfil-banner-topo .perfil-avatar-area {
+    flex: 0 0 102px;
+    width: 102px;
+    height: 102px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.perfil-avatar-borda {
+    width: 100%;
+    height: 100%;
+    padding: 4px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #BAFF45, #6FDC43);
+    box-shadow:
+        0 7px 0 rgba(3, 25, 35, 0.55),
+        0 13px 25px rgba(0, 0, 0, 0.22);
+}
+
+.perfil-avatar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #062C3D;
+    overflow: hidden;
+}
+
+.perfil-avatar img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.perfil-avatar img.carregado {
+    opacity: 1;
+}
+
+.perfil-avatar-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: #BAFF45;
+    font-family: "Baloo 2", sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.perfil-avatar-placeholder.oculto {
+    display: none;
+}
+
+.perfil-nivel {
+    position: absolute;
+    right: -7px;
+    bottom: 1px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 58px;
+    height: 35px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    border: 3px solid #031923;
+    border-radius: 18px;
+    background: #BAFF45;
+    color: #031923;
+    font-family: "Oxanium", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    box-shadow: 0 4px 0 rgba(3, 25, 35, 0.4);
+}
 
 .perfil-avatar-botao {
     cursor: pointer;
-
     -webkit-tap-highlight-color: transparent;
-
-    transition:
-        transform 0.18s ease,
-        filter 0.18s ease;
+    transition: transform 0.18s ease, filter 0.18s ease;
 }
-
 
 .perfil-avatar-botao:active {
     transform: scale(0.96);
 }
 
-
 @media (hover: hover) and (pointer: fine) {
-
     .perfil-avatar-botao:hover {
         filter: brightness(1.08);
         transform: translateY(-2px);
     }
-
 }
 
-
-/* =========================================================
-   CARD DO POPUP
-========================================================= */
-
-.perfil-modal-card-avatar {
-    width: min(100%, 470px);
-
-    padding:
-        27px
-        25px
-        25px;
-
+/* Identidade */
+.perfil-identidade,
+.perfil-jogador-info {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 0 25px;
     text-align: center;
 }
 
-
-/* =========================================================
-   ETIQUETA
-========================================================= */
-
-.perfil-modal-etiqueta {
-    display: block;
-
-    margin:
-        0
-        42px
-        4px;
-
-    color: #BAFF45;
-
-    font-family: "Nunito", sans-serif;
-
-    font-size: 0.70rem;
-    font-weight: 900;
-
-    letter-spacing: 0.11em;
-
-    text-transform: uppercase;
-}
-
-
-/* =========================================================
-   TÍTULO
-========================================================= */
-
-.perfil-modal-card-avatar h2 {
-    margin:
-        0
-        42px
-        5px;
-
+.perfil-identidade h2,
+.perfil-jogador-info h2 {
+    margin: 0 0 3px;
     color: #FFFFFF;
-
     font-family: "Baloo 2", sans-serif;
-
-    font-size: 1.65rem;
+    font-size: 1.75rem;
     font-weight: 800;
-
-    line-height: 1.08;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
 }
 
-
-/* =========================================================
-   DESCRIÇÃO
-========================================================= */
-
-.perfil-modal-descricao {
-    max-width: 340px;
-
-    margin:
-        0
-        auto
-        24px;
-
-    color: #C7DDDD;
-
+.perfil-identidade span,
+.perfil-jogador-info > span {
+    display: block;
+    color: #00BFD8;
     font-family: "Nunito", sans-serif;
-
-    font-size: 0.78rem;
-    font-weight: 600;
-
-    line-height: 1.4;
+    font-size: 1rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
 }
 
-
-/* =========================================================
-   GRADE DE AVATARES
-========================================================= */
-
-.perfil-avatar-opcoes {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
-
-    gap: 14px;
-
-    width: 100%;
-
-    max-width: 330px;
-
-    margin:
-        0
-        auto
-        25px;
+.perfil-banner-topo .perfil-identidade {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+    padding-left: 14px;
+    border-left: 3.5px solid #BAFF45;
+    align-items: flex-start;
+    text-align: left;
 }
 
+.perfil-banner-topo .perfil-identidade h2 {
+    margin: 0 0 2px;
+    font-size: 1.65rem;
+    line-height: 1.08;
+    text-align: left;
+}
 
-/* =========================================================
-   CADA AVATAR
-========================================================= */
+.perfil-banner-topo .perfil-identidade span {
+    font-size: 1.02rem;
+    text-align: left;
+}
 
-.perfil-avatar-opcao {
+/* Botão editar capa */
+.perfil-botao-editar-capa {
     position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border: 2px solid #BAFF45;
+    border-radius: 999px;
+    background: rgba(3, 25, 35, 0.65);
+    color: #FFFFFF;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    transition: transform 0.16s ease, background 0.16s ease;
+}
 
+.perfil-botao-editar-capa:hover {
+    background: rgba(3, 25, 35, 0.85);
+    transform: translateY(-1px);
+}
+
+.perfil-botao-editar-capa:active {
+    transform: scale(0.97);
+}
+
+/* Barra de XP */
+.perfil-xp {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 17px 18px 18px;
+    border: 1px solid rgba(199, 221, 221, 0.13);
+    border-radius: 18px;
+    background: rgba(3, 25, 35, 0.38);
+    box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.08);
+    text-align: left;
+}
+
+.perfil-xp-topo {
+    width: 100%;
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 0 0 13px;
+}
 
+.perfil-xp-topo span {
+    color: #C7DDDD;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.035em;
+}
+
+.perfil-xp-topo strong {
+    flex: 0 0 auto;
+    color: #BAFF45;
+    font-family: "Oxanium", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.perfil-xp-trilho,
+.perfil-xp-barra {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: #031923;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.32);
+    overflow: hidden;
+}
+
+.perfil-xp-preenchimento {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #BAFF45, #6FDC43);
+    box-shadow: 0 0 10px rgba(186, 255, 69, 0.3);
+    transition: width 0.45s ease;
+}
+
+/* =========================================================
+   4. ESTATÍSTICAS (2 × 2)
+========================================================= */
+.perfil-estatisticas {
+    width: 100%;
+}
+
+.perfil-estatisticas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.perfil-estatistica {
+    position: relative;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 100px;
+    padding: 14px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 17px;
+    background: linear-gradient(
+        145deg,
+        rgba(6, 44, 61, 0.97),
+        rgba(7, 75, 91, 0.72)
+    );
+    box-shadow:
+        0 8px 0 rgba(3, 25, 35, 0.72),
+        0 14px 22px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    text-align: left;
+}
+
+.perfil-estatistica-icone {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: center;
+    display: flex;
     align-items: center;
     justify-content: center;
-
-    aspect-ratio: 1 / 1;
-
-    width: 100%;
-
-    padding: 4px;
-
-    box-sizing: border-box;
-
-    border:
-        2px solid
-        rgba(199, 221, 221, 0.18);
-
-    border-radius: 50%;
-
-    outline: none;
-
-    background:
-        rgba(3, 25, 35, 0.58);
-
-    cursor: pointer;
-
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(
+        145deg,
+        rgba(111, 220, 67, 0.16),
+        rgba(30, 139, 134, 0.11)
+    );
+    color: #FFD84D;
     box-shadow:
-        0 5px 0 rgba(3, 25, 35, 0.50),
-        0 9px 16px rgba(0, 0, 0, 0.18);
+        0 5px 0 rgba(3, 25, 35, 0.55),
+        0 8px 14px rgba(0, 0, 0, 0.18);
+}
 
-    transition:
-        transform 0.18s ease,
-        border-color 0.18s ease,
-        background 0.18s ease,
-        box-shadow 0.18s ease;
+.perfil-estatistica-icone svg {
+    display: block;
+    width: 25px;
+    height: 25px;
+    stroke: currentColor;
+}
 
+.perfil-estatistica-icone.verde { color: #6FDC43; }
+.perfil-estatistica-icone.amarelo { color: #FFD84D; }
+.perfil-estatistica-icone.ciano { color: #00BFD8; }
+
+.perfil-estatistica:has(#perfilLocais) .perfil-estatistica-icone { color: #6FDC43; }
+.perfil-estatistica:has(#perfilRecompensas) .perfil-estatistica-icone { color: #FFD84D; }
+.perfil-estatistica:has(#perfilMissoesExtras) .perfil-estatistica-icone { color: #20D98B; }
+.perfil-estatistica:has(#perfilExploracao) .perfil-estatistica-icone { color: #00BFD8; }
+
+.perfil-estatistica > strong {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    display: block;
+    margin: 0;
+    color: #BAFF45;
+    font-family: "Oxanium", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.perfil-estatistica > span {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    display: block;
+    margin: 3px 0 0;
+    color: #FFFFFF;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* =========================================================
+   5. MENU — MINHA CONTA, TEMA, IDIOMA E SAIR
+========================================================= */
+.perfil-menu {
+    width: 100%;
+}
+
+.perfil-opcao {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 76px;
+    margin: 0 0 11px;
+    padding: 12px 15px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 17px;
+    outline: none;
+    background: linear-gradient(
+        145deg,
+        rgba(6, 44, 61, 0.97),
+        rgba(7, 75, 91, 0.72)
+    );
+    color: #FFFFFF;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    box-shadow:
+        0 8px 0 rgba(3, 25, 35, 0.72),
+        0 14px 22px rgba(0, 0, 0, 0.35);
+    transition: transform 0.18s ease, background 0.18s ease;
     -webkit-tap-highlight-color: transparent;
 }
 
+.perfil-opcao:active {
+    transform: scale(0.985);
+}
+
+.perfil-opcao svg,
+.perfil-idioma svg,
+.perfil-modal-fechar svg,
+.perfil-confirmacao-botao svg,
+.sobre-modal-fechar svg {
+    pointer-events: none;
+}
+
+.perfil-opcao-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 43px;
+    width: 43px;
+    height: 43px;
+    margin-right: 13px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(
+        145deg,
+        rgba(111, 220, 67, 0.16),
+        rgba(30, 139, 134, 0.11)
+    );
+    color: #FFD84D;
+    box-shadow:
+        0 4px 0 rgba(0, 0, 0, 0.22),
+        inset 0 0 13px rgba(186, 255, 69, 0.04);
+}
+
+.perfil-opcao-icone svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+    stroke: currentColor;
+}
+
+#botaoMeusDados .perfil-opcao-icone { color: #00BFD8; }
+#botaoSobre .perfil-opcao-icone { color: #6FDC43; }
+#botaoSair .perfil-opcao-icone { color: #FF5A5F; }
+
+.perfil-opcao-texto {
+    min-width: 0;
+    flex: 1;
+}
+
+.perfil-opcao-texto strong {
+    display: block;
+    margin-bottom: 2px;
+    color: #FFFFFF;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.88rem;
+    font-weight: 900;
+    line-height: 1.15;
+}
+
+.perfil-opcao-texto span {
+    display: block;
+    color: #C7DDDD;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.70rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.perfil-opcao-seta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    margin-left: 8px;
+    color: rgba(199, 221, 221, 0.62);
+}
+
+.perfil-opcao-seta svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .perfil-menu > button.perfil-opcao:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(
+            145deg,
+            rgba(7, 75, 91, 0.98),
+            rgba(30, 139, 134, 0.72)
+        );
+    }
+}
+
+/* Tema do jogo (Claro / Escuro) */
+.perfil-tema-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 18px;
+    background: #073847;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
+.perfil-tema-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.perfil-tema-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 12px;
+    background: #0c4452;
+    color: #a3ff3e;
+    box-shadow: 0 3px 0 rgba(2, 18, 24, 0.72);
+}
+
+.perfil-tema-icone svg {
+    width: 20px;
+    height: 20px;
+}
+
+.perfil-tema-textos {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.perfil-tema-titulo {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.perfil-tema-subtitulo {
+    margin: 0;
+    color: rgba(235, 246, 248, 0.8);
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.perfil-tema-opcoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.perfil-tema-botao {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 12px;
+    background: #14494e;
+    color: #f2f8f9;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(2, 18, 24, 0.72);
+    transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.perfil-tema-botao:hover {
+    background: #1a565b;
+}
+
+.perfil-tema-botao:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(2, 18, 24, 0.72);
+}
+
+.perfil-tema-botao.ativo {
+    background: #184e4b;
+    color: #a3ff3e;
+}
+
+/* Idioma */
+.perfil-idioma-bloco {
+    position: relative;
+    width: 100%;
+    margin: 0 0 11px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 17px;
+    background: linear-gradient(
+        145deg,
+        rgba(6, 44, 61, 0.97),
+        rgba(7, 75, 91, 0.72)
+    );
+    box-shadow:
+        0 8px 0 rgba(3, 25, 35, 0.72),
+        0 14px 22px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.perfil-idioma-bloco .perfil-opcao,
+.perfil-idioma-bloco .perfil-opcao:hover,
+.perfil-idioma-bloco .perfil-opcao:focus,
+.perfil-idioma-bloco .perfil-opcao:active {
+    min-height: 76px;
+    margin: 0;
+    padding: 12px 15px 8px;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+    cursor: default;
+}
+
+.perfil-idioma-bloco .perfil-opcao-icone,
+.perfil-idioma-bloco .perfil-opcao:hover .perfil-opcao-icone,
+.perfil-idioma-bloco .perfil-opcao:focus .perfil-opcao-icone,
+.perfil-idioma-bloco .perfil-opcao:active .perfil-opcao-icone {
+    border: none;
+    background: linear-gradient(
+        145deg,
+        rgba(111, 220, 67, 0.16),
+        rgba(30, 139, 134, 0.11)
+    );
+    color: #FFD84D;
+    box-shadow:
+        0 4px 0 rgba(0, 0, 0, 0.22),
+        inset 0 0 13px rgba(186, 255, 69, 0.04);
+    transform: none;
+}
+
+.perfil-idiomas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    padding: 0 14px 14px;
+    box-sizing: border-box;
+}
+
+.perfil-idioma {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 43px;
+    padding: 8px 6px;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    outline: none;
+    background: linear-gradient(
+        145deg,
+        rgba(111, 220, 67, 0.16),
+        rgba(30, 139, 134, 0.11)
+    );
+    color: rgba(199, 221, 221, 0.82);
+    font-family: "Nunito", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.perfil-idioma:active {
+    transform: scale(0.97);
+}
+
+.perfil-idioma.ativo,
+.perfil-idioma.ativo:hover {
+    border-color: transparent;
+    background: rgba(186, 255, 69, 0.11);
+    color: #BAFF45;
+    box-shadow:
+        0 4px 0 rgba(3, 25, 35, 0.65),
+        0 8px 14px rgba(0, 0, 0, 0.28);
+    transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .perfil-idioma:not(.ativo):hover {
+        border-color: rgba(0, 191, 216, 0.55);
+        background: rgba(0, 191, 216, 0.09);
+        color: #FFFFFF;
+        transform: translateY(-1px);
+    }
+}
+
+/* Sair da conta */
+.perfil-opcao.sair {
+    background: linear-gradient(
+        145deg,
+        rgba(6, 44, 61, 0.97),
+        rgba(85, 37, 48, 0.58)
+    );
+    box-shadow:
+        0 8px 0 rgba(3, 25, 35, 0.72),
+        0 14px 22px rgba(0, 0, 0, 0.35);
+}
+
+.perfil-opcao.sair .perfil-opcao-icone {
+    background: rgba(255, 105, 105, 0.10);
+    color: #FF7777;
+}
+
+.perfil-opcao.sair .perfil-opcao-texto strong {
+    color: #FF7777;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .perfil-menu > button.perfil-opcao.sair:hover {
+        background: linear-gradient(
+            145deg,
+            rgba(6, 44, 61, 0.98),
+            rgba(105, 42, 54, 0.72)
+        );
+    }
+}
+
+/* =========================================================
+   6. MODAIS DO PERFIL (MEUS DADOS, AVATAR, CONFIRMAÇÃO)
+========================================================= */
+.perfil-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 22px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.perfil-modal.aberto {
+    display: flex;
+}
+
+.perfil-modal:not(.aberto) {
+    display: none;
+}
+
+.perfil-modal-fundo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(1, 17, 24, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.perfil-modal-card {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 520px);
+    max-height: calc(100dvh - 44px);
+    padding: 27px 25px;
+    box-sizing: border-box;
+    border: 2px solid #6FDC43;
+    border-radius: 25px;
+    background: linear-gradient(
+        145deg,
+        rgba(7, 75, 91, 0.98),
+        rgba(3, 44, 61, 0.99)
+    );
+    box-shadow:
+        0 9px 0 rgba(71, 151, 45, 0.65),
+        0 22px 50px rgba(0, 0, 0, 0.42);
+    color: #FFFFFF;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.perfil-modal-card-dados {
+    width: min(100%, 520px);
+}
+
+.perfil-modal-card-pequeno {
+    width: min(100%, 410px);
+    padding: 26px 23px 23px;
+    text-align: center;
+}
+
+.perfil-modal-card-avatar {
+    width: min(100%, 470px);
+    padding: 27px 25px 25px;
+    text-align: center;
+}
+
+.perfil-modal-fechar {
+    position: absolute;
+    top: 17px;
+    right: 17px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    padding: 0;
+    border: 1px solid rgba(199, 221, 221, 0.22);
+    border-radius: 13px;
+    outline: none;
+    background: rgba(3, 25, 35, 0.55);
+    color: #C7DDDD;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.perfil-modal-fechar svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+}
+
+.perfil-modal-fechar:active {
+    transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .perfil-modal-fechar:hover {
+        border-color: rgba(186, 255, 69, 0.60);
+        background: rgba(186, 255, 69, 0.10);
+        color: #BAFF45;
+    }
+}
+
+.perfil-modal-cabecalho {
+    padding-right: 42px;
+    margin-bottom: 22px;
+}
+
+.perfil-modal-cabecalho > span,
+.perfil-modal-etiqueta {
+    display: block;
+    margin: 0 0 4px;
+    color: #BAFF45;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.perfil-modal-card-avatar .perfil-modal-etiqueta {
+    margin: 0 42px 4px;
+}
+
+.perfil-modal-cabecalho h2,
+.perfil-modal-card-dados > h2,
+.perfil-modal-card-avatar h2 {
+    margin: 0 0 5px;
+    color: #FFFFFF;
+    font-family: "Baloo 2", sans-serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1.08;
+}
+
+.perfil-modal-card-avatar h2 {
+    margin: 0 42px 5px;
+}
+
+.perfil-modal-cabecalho p,
+.perfil-modal-descricao {
+    margin: 0 auto 22px;
+    max-width: 360px;
+    color: #C7DDDD;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Formulário Meus Dados */
+.perfil-form,
+#formMeusDados {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    width: 100%;
+}
+
+.perfil-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+}
+
+.perfil-campo > span,
+.perfil-campo label {
+    display: block;
+    color: #FFFFFF;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.perfil-campo input {
+    display: block;
+    width: 100%;
+    height: 55px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border: 1px solid rgba(199, 221, 221, 0.22);
+    border-radius: 15px;
+    outline: none;
+    background: rgba(3, 25, 35, 0.72);
+    color: #FFFFFF;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.perfil-campo input::placeholder {
+    color: rgba(199, 221, 221, 0.48);
+}
+
+.perfil-campo input:focus {
+    border-color: #BAFF45;
+    background: rgba(3, 25, 35, 0.85);
+    box-shadow: 0 0 0 3px rgba(186, 255, 69, 0.1);
+}
+
+.perfil-campo input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.perfil-campo small,
+.perfil-campo-ajuda {
+    display: block;
+    color: rgba(199, 221, 221, 0.70);
+    font-family: "Nunito", sans-serif;
+    font-size: 0.70rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.perfil-salvar,
+.perfil-modal-salvar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 4px;
+    padding: 12px 18px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 15px;
+    outline: none;
+    background: linear-gradient(90deg, #BAFF45, #6FDC43);
+    color: #031923;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.92rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 5px 0 rgba(3, 25, 35, 0.72);
+    appearance: none;
+    -webkit-appearance: none;
+    transition: transform 0.16s ease, filter 0.16s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.perfil-salvar:active,
+.perfil-modal-salvar:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 rgba(3, 25, 35, 0.72);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .perfil-salvar:hover,
+    .perfil-modal-salvar:hover {
+        filter: brightness(1.06);
+    }
+}
+
+/* Grade de avatares */
+.perfil-avatar-opcoes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    max-width: 330px;
+    margin: 0 auto 25px;
+}
+
+.perfil-avatar-opcao {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    padding: 4px;
+    box-sizing: border-box;
+    border: 2px solid rgba(199, 221, 221, 0.18);
+    border-radius: 50%;
+    outline: none;
+    background: rgba(3, 25, 35, 0.58);
+    cursor: pointer;
+    box-shadow:
+        0 5px 0 rgba(3, 25, 35, 0.50),
+        0 9px 16px rgba(0, 0, 0, 0.18);
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+}
 
 .perfil-avatar-opcao img {
     display: block;
-
     width: 100%;
     height: 100%;
-
     border-radius: 50%;
-
     object-fit: cover;
-
     pointer-events: none;
-
     user-select: none;
-
     -webkit-user-drag: none;
 }
 
-
-/* =========================================================
-   AVATAR SELECIONADO
-========================================================= */
-
 .perfil-avatar-opcao.selecionado {
     border-color: #BAFF45;
-
-    background:
-        rgba(186, 255, 69, 0.12);
-
+    background: rgba(186, 255, 69, 0.12);
     box-shadow:
         0 0 0 3px rgba(186, 255, 69, 0.10),
         0 5px 0 rgba(3, 25, 35, 0.55),
         0 9px 18px rgba(0, 0, 0, 0.22);
 }
 
-
 .perfil-avatar-opcao.selecionado::after {
     content: "✓";
-
     position: absolute;
-
     right: -3px;
     bottom: -2px;
-
     display: flex;
-
     align-items: center;
     justify-content: center;
-
     width: 27px;
     height: 27px;
-
     box-sizing: border-box;
-
-    border:
-        3px solid
-        #062C3D;
-
+    border: 3px solid #062C3D;
     border-radius: 50%;
-
     background: #BAFF45;
-
     color: #031923;
-
     font-family: "Nunito", sans-serif;
-
     font-size: 0.78rem;
     font-weight: 1000;
-
-    box-shadow:
-        0 3px 7px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.28);
 }
-
-
-/* clique */
 
 .perfil-avatar-opcao:active {
     transform: scale(0.94);
 }
 
-
-/* hover apenas em dispositivos com mouse */
-
 @media (hover: hover) and (pointer: fine) {
-
     .perfil-avatar-opcao:not(.selecionado):hover {
-        border-color:
-            rgba(0, 191, 216, 0.70);
-
-        background:
-            rgba(0, 191, 216, 0.08);
-
-        transform:
-            translateY(-2px);
+        border-color: rgba(0, 191, 216, 0.70);
+        background: rgba(0, 191, 216, 0.08);
+        transform: translateY(-2px);
     }
-
 }
 
-
-/* =========================================================
-   BOTÕES CANCELAR / CONFIRMAR
-========================================================= */
-
-.perfil-avatar-acoes {
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
-    gap: 10px;
-
-    width: 100%;
+/* Confirmação / Ações */
+.perfil-modal-confirmacao .perfil-modal-card {
+    padding: 28px 24px 25px;
+    text-align: center;
 }
 
-
-.perfil-modal-botao {
+.perfil-confirmacao-icone,
+.perfil-modal-icone-confirmacao {
     display: flex;
-
     align-items: center;
     justify-content: center;
+    width: 66px;
+    height: 66px;
+    margin: 0 auto 18px;
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        rgba(111, 220, 67, 0.16),
+        rgba(30, 139, 134, 0.11)
+    );
+    color: #00BFD8;
+    box-shadow:
+        0 5px 0 rgba(3, 25, 35, 0.55),
+        0 9px 18px rgba(0, 0, 0, 0.18);
+}
 
-    min-width: 0;
-    min-height: 50px;
+.perfil-confirmacao-icone svg,
+.perfil-modal-icone-confirmacao svg {
+    display: block;
+    width: 34px;
+    height: 34px;
+    stroke: currentColor;
+}
 
-    padding:
-        10px
-        14px;
+#sairModal .perfil-confirmacao-icone,
+.perfil-modal-icone-confirmacao.sair {
+    background: rgba(255, 95, 102, 0.1);
+    color: #FF5F66;
+}
 
-    box-sizing: border-box;
+.perfil-modal-card-pequeno h2,
+.perfil-modal-confirmacao .perfil-modal-card h2 {
+    margin: 0 0 7px;
+    color: #FFFFFF;
+    font-family: "Baloo 2", sans-serif;
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.15;
+}
 
-    border-radius: 14px;
-
-    outline: none;
-
+.perfil-modal-card-pequeno p,
+.perfil-modal-confirmacao .perfil-modal-card p {
+    margin: 0 auto 22px;
+    max-width: 320px;
+    color: #C7DDDD;
     font-family: "Nunito", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
 
+.perfil-confirmacao-acoes,
+.perfil-modal-acoes,
+.perfil-avatar-acoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.perfil-confirmacao-botao,
+.perfil-modal-botao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 14px;
+    box-sizing: border-box;
+    border-radius: 14px;
+    outline: none;
+    font-family: "Nunito", sans-serif;
     font-size: 0.84rem;
     font-weight: 900;
-
     cursor: pointer;
-
-    transition:
-        transform 0.16s ease,
-        filter 0.16s ease,
-        border-color 0.16s ease,
-        background 0.16s ease;
-
+    appearance: none;
+    -webkit-appearance: none;
+    transition: transform 0.16s ease, filter 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     -webkit-tap-highlight-color: transparent;
 }
 
-
+.perfil-confirmacao-botao:active,
 .perfil-modal-botao:active {
     transform: scale(0.97);
 }
 
-
-/* cancelar */
-
+.perfil-confirmacao-botao.nao,
 .perfil-modal-botao.secundario {
-    border:
-        1px solid
-        rgba(199, 221, 221, 0.28);
-
-    background:
-        rgba(3, 25, 35, 0.55);
-
+    border: 1px solid rgba(199, 221, 221, 0.28);
+    background: rgba(3, 25, 35, 0.55);
     color: #C7DDDD;
 }
 
-
-/* confirmar */
-
+.perfil-confirmacao-botao.sim,
 .perfil-modal-botao.principal {
-    border:
-        1px solid
-        #BAFF45;
-
-    background:
-        linear-gradient(
-            100deg,
-            #BAFF45,
-            #6FDC43
-        );
-
+    border: 1px solid #BAFF45;
+    background: linear-gradient(100deg, #BAFF45, #6FDC43);
     color: #031923;
-
-    box-shadow:
-        0 4px 0 rgba(3, 25, 35, 0.65);
+    box-shadow: 0 4px 0 rgba(3, 25, 35, 0.65);
 }
 
-
-/* botão ainda sem seleção */
+#sairModal .perfil-confirmacao-botao.sim,
+.perfil-modal-botao.perigo {
+    border: none;
+    background: linear-gradient(90deg, #FF6B70, #E94C54);
+    color: #FFFFFF;
+    box-shadow: 0 4px 0 rgba(3, 25, 35, 0.65);
+}
 
 .perfil-modal-botao.principal:disabled {
-    border-color:
-        rgba(199, 221, 221, 0.16);
-
-    background:
-        rgba(199, 221, 221, 0.12);
-
-    color:
-        rgba(199, 221, 221, 0.42);
-
+    border-color: rgba(199, 221, 221, 0.16);
+    background: rgba(199, 221, 221, 0.12);
+    color: rgba(199, 221, 221, 0.42);
     box-shadow: none;
-
     cursor: not-allowed;
 }
 
+@media (hover: hover) and (pointer: fine) {
+    .perfil-confirmacao-botao.nao:hover,
+    .perfil-modal-botao.secundario:hover {
+        border-color: rgba(0, 191, 216, 0.55);
+        background: rgba(0, 191, 216, 0.08);
+        color: #FFFFFF;
+    }
+
+    .perfil-confirmacao-botao.sim:hover,
+    .perfil-modal-botao.principal:hover,
+    .perfil-modal-botao.perigo:hover {
+        filter: brightness(1.06);
+    }
+}
 
 /* =========================================================
-   CELULAR
+   7. MODAL SELETOR DE BANNER (1 A 7)
 ========================================================= */
-
-@media (max-width: 520px) {
-
-    .perfil-modal-card-avatar {
-        padding:
-            25px
-            20px
-            21px;
-    }
-
-
-    .perfil-modal-card-avatar h2 {
-        font-size: 1.52rem;
-    }
-
-
-    .perfil-avatar-opcoes {
-        max-width: 300px;
-
-        gap: 12px;
-
-        margin-bottom: 22px;
-    }
-
-
-    .perfil-modal-descricao {
-        margin-bottom: 21px;
-    }
-
+.bv-modal-banner-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(3, 25, 35, 0.82);
+    backdrop-filter: blur(6px);
 }
 
-
-/* =========================================================
-   CELULARES PEQUENOS
-========================================================= */
-
-@media (max-width: 370px) {
-
-    .perfil-avatar-opcoes {
-        gap: 9px;
-    }
-
-
-    .perfil-modal-card-avatar {
-        padding:
-            23px
-            17px
-            19px;
-    }
-
-
-    .perfil-modal-botao {
-        min-height: 47px;
-
-        font-size: 0.78rem;
-    }
-
+.bv-modal-banner-backdrop.aberto {
+    display: flex;
 }
 
-.perfil-modal-card-avatar .perfil-modal-descricao {
-    text-align: center;
-}
-
-.perfil-modal-card-avatar > .perfil-modal-descricao {
+.bv-modal-banner {
     width: 100%;
-    max-width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 0;
-    padding-right: 0;
+    max-width: 520px;
+    max-height: 86vh;
+    overflow-y: auto;
+    padding: 20px;
+    border-radius: 22px;
+    border: 1px solid rgba(186, 255, 69, 0.25);
+    background: #062836;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    color: #ffffff;
+    font-family: "Nunito", sans-serif;
+}
+
+.bv-modal-banner-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.bv-modal-banner-topo h3 {
+    margin: 0;
+    color: #ffffff;
+    font-family: "Baloo 2", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.bv-modal-banner-fechar {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.bv-modal-banner-fechar:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.bv-banner-opcoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.bv-banner-opcao {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    background: #031923;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.bv-banner-opcao:hover {
+    transform: translateY(-2px);
+    border-color: rgba(186, 255, 69, 0.6);
+}
+
+.bv-banner-opcao.selecionado {
+    border-color: #BAFF45;
+    box-shadow: 0 0 0 2px rgba(186, 255, 69, 0.28);
+}
+
+.bv-banner-opcao img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bv-banner-opcao span {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(3, 25, 35, 0.85);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+/* =========================================================
+   8. MODAL SOBRE O BVENTURE
+========================================================= */
+.sobre-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 18px;
     box-sizing: border-box;
-    text-align: center;
+    overflow: hidden;
 }
 
-/* =========================================================
-   PERFIL — HEROICONS AMARELOS
-   SOMENTE ÍCONES QUE ERAM AZUIS
-========================================================= */
-
-/* 4 cards de estatísticas */
-.perfil-estatistica-icone svg,
-.perfil-estatistica-icone.verde svg,
-.perfil-estatistica-icone.ciano svg,
-.perfil-estatistica-icone.amarelo svg {
-    color: #FFD84D;
-    stroke: #FFD84D;
+.sobre-modal.aberto {
+    display: flex;
 }
 
-
-/* Opções da conta */
-.perfil-opcao:not(.sair) .perfil-opcao-icone svg {
-    color: #FFD84D;
-    stroke: #FFD84D;
+.sobre-modal:not(.aberto) {
+    display: none;
 }
 
-
-/* Idioma — possui regras próprias */
-.perfil-idioma-bloco .perfil-opcao-icone svg,
-.perfil-idioma-bloco .perfil-opcao:hover .perfil-opcao-icone svg,
-.perfil-idioma-bloco .perfil-opcao:focus .perfil-opcao-icone svg,
-.perfil-idioma-bloco .perfil-opcao:active .perfil-opcao-icone svg {
-    color: #FFD84D;
-    stroke: #FFD84D;
+.sobre-modal-fundo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(3, 25, 35, 0.84);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
 }
 
+.sobre-modal-card {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 570px);
+    max-height: calc(100dvh - 36px);
+    padding: 28px 28px 26px;
+    box-sizing: border-box;
+    border: 2px solid #6FDC43;
+    border-radius: 24px;
+    background: linear-gradient(
+        150deg,
+        rgba(7, 75, 91, 0.99),
+        rgba(6, 44, 61, 0.99)
+    );
+    box-shadow:
+        0 8px 0 rgba(73, 157, 46, 0.58),
+        0 20px 45px rgba(0, 0, 0, 0.40);
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
 
+.sobre-modal-card::-webkit-scrollbar {
+    display: none;
+}
 
-/* =========================================================
-   CORES DOS ÍCONES — ESTATÍSTICAS
-========================================================= */
+.sobre-modal-fechar {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin: 0 0 22px;
+    padding: 0;
+    border: 1px solid rgba(186, 255, 69, 0.35);
+    border-radius: 14px;
+    outline: none;
+    background: rgba(3, 25, 35, 0.50);
+    color: #BAFF45;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(3, 25, 35, 0.42);
+    transition: background 0.18s ease, transform 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+}
 
-/* Locais desbloqueados — VERDE */
-.perfil-estatistica:has(#perfilLocais) .perfil-estatistica-icone svg {
-    color: #6FDC43;
+.sobre-modal-fechar svg {
+    display: block;
+    width: 25px;
+    height: 25px;
     stroke: currentColor;
 }
 
-
-/* Recompensas obtidas — AMARELO */
-.perfil-estatistica:has(#perfilRecompensas) .perfil-estatistica-icone svg {
-    color: #FFD84D;
-    stroke: currentColor;
+.sobre-modal-fechar:active {
+    transform: translateY(2px);
 }
 
-
-/* Missões extras — VERDE ESMERALDA */
-.perfil-estatistica:has(#perfilMissoesExtras) .perfil-estatistica-icone svg {
-    color: #20D98B;
-    stroke: currentColor;
+@media (hover: hover) and (pointer: fine) {
+    .sobre-modal-fechar:hover {
+        background: rgba(186, 255, 69, 0.10);
+    }
 }
 
-
-
-/* Exploração de Boa Vista — CIANO */
-.perfil-estatistica:has(#perfilExploracao) .perfil-estatistica-icone svg {
-    color: #00BFD8;
-    stroke: currentColor;
+.sobre-modal-cabecalho {
+    position: relative;
+    margin: 0 0 36px;
+    padding: 0;
 }
 
-/* =========================================================
-   CORES DOS ÍCONES — MINHA CONTA
-========================================================= */
-
-/* Meus dados — CIANO */
-#botaoMeusDados .perfil-opcao-icone svg {
-    color: #00BFD8;
-    stroke: currentColor;
+.sobre-modal-cabecalho > span {
+    display: block;
+    margin: 0 0 6px;
+    color: #BAFF45;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.76rem;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
 }
 
-
-/* Idioma — AMARELO */
-.perfil-idioma-bloco .perfil-opcao-icone svg {
-    color: #FFD84D;
-    stroke: currentColor;
+.sobre-modal-cabecalho h2 {
+    margin: 0;
+    color: #FFFFFF;
+    font-family: "Baloo 2", sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.05;
 }
 
-
-/* Sobre o BVenture — VERDE */
-#botaoSobre .perfil-opcao-icone svg {
-    color: #6FDC43;
-    stroke: currentColor;
+.sobre-modal-cabecalho::after {
+    content: "";
+    display: block;
+    width: 76px;
+    height: 6px;
+    margin-top: 22px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #BAFF45, #6FDC43);
+    box-shadow: 0 0 8px rgba(186, 255, 69, 0.15);
 }
 
-
-/* Sair da conta — VERMELHO */
-#botaoSair .perfil-opcao-icone svg {
-    color: #FF5A5F;
-    stroke: currentColor;
+.sobre-modal-cabecalho > p {
+    display: none;
 }
 
-/* CORREÇÃO — FRASE FINAL SOBRE O BVENTURE */
-.sobre-modal .sobre-modal-card .sobre-modal-conteudo .sobre-frase-final {
+.sobre-modal-conteudo {
+    width: 100%;
+}
+
+.sobre-modal-conteudo p {
+    margin: 0 0 24px;
+    color: #FFFFFF;
+    font-family: "Nunito", sans-serif;
+    font-size: 0.94rem;
+    font-weight: 500;
+    line-height: 1.62;
+}
+
+.sobre-modal-conteudo p:last-of-type {
+    margin-bottom: 0;
+}
+
+.sobre-modal-conteudo strong {
+    color: #BAFF45;
+    font-weight: 900;
+}
+
+.sobre-modal-conteudo p.sobre-frase-final,
+.sobre-modal-frase {
+    position: relative;
+    width: 100%;
+    margin: 30px auto 8px;
+    padding: 27px 8px 2px;
+    border-top: 1px solid rgba(199, 221, 221, 0.14);
     color: #BAFF45 !important;
     font-family: "Baloo 2", sans-serif !important;
+    font-size: 1.2rem;
     font-weight: 800 !important;
+    line-height: 1.3;
     text-align: center;
 }
 
+.sobre-scroll {
+    position: absolute;
+    top: 24px;
+    right: 7px;
+    bottom: 24px;
+    z-index: 6;
+    display: none;
+    width: 5px;
+    border-radius: 999px;
+    background: rgba(3, 25, 35, 0.40);
+    pointer-events: none;
+}
 
-/* ==========================================
-   BVENTURE — SISTEMA DE AVALIAÇÃO
-========================================== */
+.sobre-scroll-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 55px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #00BFD8, #1E8B86);
+    box-shadow: 0 0 8px rgba(0, 191, 216, 0.20);
+}
 
+/* =========================================================
+   9. POP-UP DE AVALIAÇÃO
+========================================================= */
 .bv-avaliacao-overlay {
     position: fixed;
     inset: 0;
-    z-index: 99999;
-    display: none;
+    z-index: 99999 !important;
+    display: flex !important;
     align-items: center;
     justify-content: center;
     padding: 20px;
     background: rgba(0, 12, 20, 0.82);
     backdrop-filter: blur(7px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 350ms ease, visibility 350ms ease;
 }
 
 .bv-avaliacao-overlay.ativo {
-    display: flex;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
 }
 
 .bv-avaliacao-card {
@@ -5787,16 +1785,30 @@ p {
     width: 100%;
     max-width: 420px;
     max-height: 90dvh;
-    overflow-y: auto;
-    box-sizing: border-box;
     padding: 30px 24px;
+    box-sizing: border-box;
     border: 2px solid #6FDC43;
     border-radius: 24px;
     background: linear-gradient(145deg, #073E4D, #031923);
-    box-shadow: 0 8px 0 rgba(111,220,67,.22),
-                0 24px 55px rgba(0,0,0,.45);
-    color: white;
+    box-shadow:
+        0 8px 0 rgba(111, 220, 67, 0.22),
+        0 24px 55px rgba(0, 0, 0, 0.45);
+    color: #ffffff;
     text-align: center;
+    overflow-y: auto;
+    opacity: 0;
+    transform: translateY(25px) scale(0.94);
+    transition: opacity 400ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bv-avaliacao-overlay.ativo .bv-avaliacao-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+#avaliacaoModal .bv-avaliacao-card h2 {
+    font-family: "Baloo 2", cursive !important;
+    font-weight: 700;
 }
 
 .bv-avaliacao-fechar {
@@ -5845,7 +1857,7 @@ p {
     color: #637B80;
     font-size: clamp(34px, 9vw, 43px);
     cursor: pointer;
-    transition: transform .2s, color .2s;
+    transition: transform 0.2s, color 0.2s;
 }
 
 .bv-avaliacao-estrelas button.selecionada {
@@ -5866,7 +1878,7 @@ p {
 #formAvaliacaoBventure label {
     display: block;
     margin-bottom: 10px;
-    color: white;
+    color: #ffffff;
     text-align: left;
     font-size: 14px;
     font-weight: 800;
@@ -5874,13 +1886,13 @@ p {
 
 #avaliacaoComentario {
     width: 100%;
-    box-sizing: border-box;
     padding: 14px;
+    box-sizing: border-box;
     border: 1px solid #327C78;
     border-radius: 13px;
     outline: none;
     background: #062D39;
-    color: white;
+    color: #ffffff;
     font: inherit;
     font-size: 14px;
     resize: vertical;
@@ -5915,7 +1927,7 @@ p {
 }
 
 .bv-avaliacao-enviar:disabled {
-    opacity: .55;
+    opacity: 0.55;
     cursor: wait;
 }
 
@@ -5944,136 +1956,812 @@ p {
     line-height: 1.6;
 }
 
-.bv-avaliacao-overlay.ativo {
-    display: flex !important;
-    z-index: 99999 !important;
-}
-
-
-/* ==========================================
-   BVENTURE — ANIMAÇÃO DOS POP-UPS
-========================================== */
-
-.bv-avaliacao-overlay {
-    display: flex !important;
+/* =========================================================
+   10. TRANSIÇÃO DE POP-UPS, FOCO E ACESSIBILIDADE
+========================================================= */
+.perfil-modal.preparando-popup .perfil-modal-card,
+.sobre-modal.preparando-popup .sobre-modal-card {
     opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-
-    transition:
-        opacity 0.3s ease,
-        visibility 0.3s ease;
+    transform: translate3d(0, 45px, 0);
+    transition: none;
 }
 
-.bv-avaliacao-overlay.ativo {
-    display: flex !important;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-.bv-avaliacao-overlay .bv-avaliacao-card {
+.perfil-modal.preparando-popup .perfil-modal-fundo,
+.sobre-modal.preparando-popup .sobre-modal-fundo {
     opacity: 0;
-    transform: translateY(18px) scale(0.96);
-
-    transition:
-        opacity 0.3s ease,
-        transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: none;
 }
 
-.bv-avaliacao-overlay.ativo .bv-avaliacao-card {
+.perfil-modal.preparando-popup.popup-entrando .perfil-modal-card,
+.sobre-modal.preparando-popup.popup-entrando .sobre-modal-card {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0);
+    transition: transform 650ms cubic-bezier(.16, 1, .3, 1), opacity 500ms ease;
+}
+
+.perfil-modal.preparando-popup.popup-entrando .perfil-modal-fundo,
+.sobre-modal.preparando-popup.popup-entrando .sobre-modal-fundo {
+    opacity: 1;
+    transition: opacity 500ms ease;
+}
+
+.perfil-opcao:focus-visible,
+.perfil-idioma:focus-visible,
+.perfil-modal-fechar:focus-visible,
+.perfil-salvar:focus-visible,
+.perfil-confirmacao-botao:focus-visible,
+.sobre-modal-fechar:focus-visible {
+    outline: 2px solid #00BFD8;
+    outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .perfil-opcao,
+    .perfil-idioma,
+    .perfil-modal-fechar,
+    .perfil-salvar,
+    .perfil-confirmacao-botao,
+    .sobre-modal-fechar,
+    .perfil-xp-barra,
+    .perfil-xp-preenchimento,
+    .sobre-scroll-thumb,
     .bv-avaliacao-overlay,
-    .bv-avaliacao-overlay .bv-avaliacao-card {
+    .bv-avaliacao-card {
         transition: none;
     }
 }
 
+/* =========================================================
+   11. RESPONSIVIDADE
+========================================================= */
+@media (max-width: 520px) {
+    .bv-banner-opcoes {
+        grid-template-columns: 1fr;
+    }
 
-/* ==========================================
-   CORREÇÃO — POPUPS BVENTURE
-========================================== */
+    .perfil-modal,
+    .sobre-modal {
+        padding: 14px;
+    }
 
-.bv-avaliacao-overlay {
-    display: flex !important;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-}
+    .perfil-modal-card {
+        max-height: calc(100dvh - 32px);
+        padding: 24px 20px;
+        border-radius: 22px;
+    }
 
-.bv-avaliacao-overlay.ativo {
-    display: flex !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-}
+    .perfil-modal-card-avatar {
+        padding: 25px 20px 21px;
+    }
 
-.bv-avaliacao-overlay .bv-avaliacao-card {
-    opacity: 0;
-    transform: translateY(15px) scale(0.96);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-}
+    .perfil-modal-card-avatar h2 {
+        margin: 0 36px 5px;
+        font-size: 1.52rem;
+    }
 
-.bv-avaliacao-overlay.ativo .bv-avaliacao-card {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-}
+    .perfil-modal-fechar {
+        top: 14px;
+        right: 14px;
+        width: 40px;
+        height: 40px;
+    }
 
+    .perfil-campo input {
+        height: 54px;
+    }
 
-/* ==========================================
-   BVENTURE — TRANSIÇÃO SUAVE DOS POP-UPS
-========================================== */
+    .perfil-avatar-opcoes {
+        max-width: 300px;
+        gap: 12px;
+        margin-bottom: 22px;
+    }
 
-.bv-avaliacao-overlay {
-    display: flex !important;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
+    .perfil-estatisticas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
 
-    transition:
-        opacity 350ms ease,
-        visibility 350ms ease;
-}
+    .perfil-estatistica {
+        min-height: 96px;
+        grid-template-columns: 41px minmax(0, 1fr);
+        column-gap: 9px;
+        padding: 11px;
+    }
 
-.bv-avaliacao-overlay.ativo {
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-}
+    .perfil-estatistica-icone {
+        flex: 0 0 41px;
+        width: 41px;
+        height: 41px;
+    }
 
-/* Animação do cartão */
+    .perfil-estatistica-icone svg {
+        width: 22px;
+        height: 22px;
+    }
 
-.bv-avaliacao-overlay .bv-avaliacao-card {
-    opacity: 0;
-    transform: translateY(25px) scale(0.94);
+    .perfil-estatistica > strong {
+        font-size: 1.15rem;
+    }
 
-    transition:
-        opacity 400ms ease,
-        transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
-}
+    .perfil-estatistica > span {
+        font-size: 0.63rem;
+        overflow-wrap: anywhere;
+    }
 
-.bv-avaliacao-overlay.ativo .bv-avaliacao-card {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-}
+    .sobre-modal-card {
+        width: 100%;
+        max-height: calc(100dvh - 28px);
+        padding: 24px 25px 24px;
+        border-radius: 22px;
+    }
 
-/* Acessibilidade */
+    .sobre-modal-fechar {
+        width: 44px;
+        height: 44px;
+        margin-bottom: 20px;
+    }
 
-@media (prefers-reduced-motion: reduce) {
-    .bv-avaliacao-overlay,
-    .bv-avaliacao-overlay .bv-avaliacao-card {
-        transition: none;
+    .sobre-modal-fechar svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .sobre-modal-cabecalho {
+        margin-bottom: 34px;
+    }
+
+    .sobre-modal-cabecalho > span {
+        font-size: 0.72rem;
+    }
+
+    .sobre-modal-cabecalho h2 {
+        font-size: 1.85rem;
+    }
+
+    .sobre-modal-cabecalho::after {
+        width: 70px;
+        height: 5px;
+        margin-top: 20px;
+    }
+
+    .sobre-modal-conteudo p {
+        margin-bottom: 23px;
+        font-size: 0.90rem;
+    }
+
+    .sobre-frase-final,
+    .sobre-modal-conteudo p.sobre-frase-final {
+        margin-top: 28px;
+        padding-top: 25px;
+        font-size: 1rem;
     }
 }
 
+@media (max-width: 420px) {
+    .perfil-jogador.perfil-banner-topo {
+        width: calc(100% + 40px);
+        min-height: 176px;
+        margin: -26px -20px 12px;
+        padding: 48px 16px 18px;
+    }
 
-/* Título do pop-up de avaliação */
-#avaliacaoModal .bv-avaliacao-card h2 {
-    font-family: 'Baloo 2', cursive !important;
-    font-weight: 700;
+    .perfil-topo-linha {
+        gap: 10px;
+        transform: translateY(8px);
+    }
+
+    .perfil-banner-topo .perfil-avatar-area {
+        flex: 0 0 88px;
+        width: 88px;
+        height: 88px;
+    }
+
+    .perfil-banner-topo .perfil-identidade {
+        padding-left: 11px;
+    }
+
+    .perfil-banner-topo .perfil-identidade h2 {
+        font-size: 1.38rem;
+    }
+
+    .perfil-banner-topo .perfil-identidade span {
+        font-size: 0.9rem;
+    }
+
+    .perfil-botao-editar-capa {
+        padding: 7px 12px;
+        font-size: 0.78rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .tela-perfil {
+        padding: 22px 15px 125px;
+    }
+
+    .perfil-cabecalho {
+        margin-bottom: 18px;
+    }
+
+    .perfil-cabecalho h1 {
+        font-size: 1.78rem;
+    }
+
+    .perfil-secao-titulo {
+        margin: 27px 0 12px;
+    }
+
+    .perfil-secao-titulo h2 {
+        font-size: 1.42rem;
+    }
+
+    .perfil-opcao {
+        min-height: 70px;
+        padding: 10px 12px;
+        border-radius: 15px;
+    }
+
+    .perfil-opcao-icone {
+        flex: 0 0 39px;
+        width: 39px;
+        height: 39px;
+        margin-right: 10px;
+        border-radius: 11px;
+    }
+
+    .perfil-opcao-icone svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .perfil-opcao-texto strong {
+        font-size: 0.81rem;
+    }
+
+    .perfil-opcao-texto span {
+        font-size: 0.64rem;
+    }
+
+    .perfil-idioma-bloco {
+        border-radius: 15px;
+    }
+
+    .perfil-idioma-bloco .perfil-opcao,
+    .perfil-idioma-bloco .perfil-opcao:hover,
+    .perfil-idioma-bloco .perfil-opcao:focus,
+    .perfil-idioma-bloco .perfil-opcao:active {
+        min-height: 70px;
+        padding: 10px 12px 7px;
+    }
+
+    .perfil-idiomas {
+        gap: 6px;
+        padding: 0 11px 12px;
+    }
+
+    .perfil-idioma {
+        min-height: 40px;
+        padding: 7px 3px;
+        font-size: 0.64rem;
+        border-radius: 10px;
+    }
+}
+
+@media (max-width: 370px) {
+    .sobre-modal-card {
+        padding: 21px 21px 22px;
+    }
+
+    .sobre-modal-cabecalho h2 {
+        font-size: 1.7rem;
+    }
+
+    .sobre-modal-conteudo p {
+        font-size: 0.84rem;
+    }
+
+    .perfil-avatar-opcoes {
+        gap: 9px;
+    }
+
+    .perfil-modal-card-avatar {
+        padding: 23px 17px 19px;
+    }
+
+    .perfil-modal-botao {
+        min-height: 47px;
+        font-size: 0.78rem;
+    }
+}
+
+@media (max-width: 350px) {
+    .perfil-estatistica {
+        grid-template-columns: 37px minmax(0, 1fr);
+        column-gap: 7px;
+        padding: 9px;
+    }
+
+    .perfil-estatistica-icone {
+        flex: 0 0 37px;
+        width: 37px;
+        height: 37px;
+    }
+
+    .perfil-estatistica > strong {
+        font-size: 1.02rem;
+    }
+
+    .perfil-estatistica > span {
+        font-size: 0.58rem;
+    }
+}
+
+@media (min-width: 381px) and (max-width: 699px) {
+    .tela-perfil {
+        padding: 26px 20px 135px;
+    }
+
+    .perfil-conteudo {
+        max-width: 620px;
+    }
+}
+
+@media (min-width: 700px) {
+    .tela-perfil {
+        padding: 38px 34px 145px;
+    }
+
+    .perfil-conteudo {
+        max-width: 760px;
+    }
+
+    .perfil-cabecalho span {
+        font-size: 0.78rem;
+    }
+
+    .perfil-cabecalho h1 {
+        font-size: 2.25rem;
+    }
+
+    .perfil-estatisticas-grid {
+        gap: 15px;
+    }
+
+    .perfil-estatistica {
+        min-height: 105px;
+        padding: 16px;
+    }
+
+    .perfil-estatistica-icone {
+        flex: 0 0 47px;
+        width: 47px;
+        height: 47px;
+    }
+
+    .perfil-estatistica-icone svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .perfil-estatistica > strong {
+        font-size: 1.28rem;
+    }
+
+    .perfil-estatistica > span {
+        font-size: 0.75rem;
+    }
+
+    .perfil-opcao {
+        min-height: 82px;
+        padding: 14px 17px;
+    }
+
+    .perfil-opcao-icone {
+        flex: 0 0 47px;
+        width: 47px;
+        height: 47px;
+        margin-right: 15px;
+    }
+
+    .perfil-opcao-icone svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .perfil-opcao-texto strong {
+        font-size: 0.94rem;
+    }
+
+    .perfil-opcao-texto span {
+        font-size: 0.75rem;
+    }
+
+    .perfil-idioma-bloco .perfil-opcao,
+    .perfil-idioma-bloco .perfil-opcao:hover,
+    .perfil-idioma-bloco .perfil-opcao:focus,
+    .perfil-idioma-bloco .perfil-opcao:active {
+        min-height: 82px;
+        padding: 14px 17px 9px;
+    }
+
+    .perfil-idiomas {
+        gap: 10px;
+        padding: 0 16px 16px;
+    }
+
+    .perfil-idioma {
+        min-height: 46px;
+        font-size: 0.77rem;
+    }
+
+    .perfil-modal-card-dados {
+        width: min(100%, 520px);
+    }
+
+    .perfil-modal-card-pequeno {
+        width: min(100%, 410px);
+    }
+
+    .sobre-modal-card {
+        width: min(100%, 540px);
+    }
+}
+
+@media (min-width: 1000px) {
+    .tela-perfil {
+        padding: 42px 40px 150px;
+    }
+
+    .perfil-conteudo {
+        max-width: 940px;
+    }
+
+    .perfil-estatistica {
+        min-height: 110px;
+    }
+
+    .perfil-opcao,
+    .perfil-idioma-bloco {
+        border-radius: 18px;
+    }
+
+    .perfil-modal-card,
+    .sobre-modal-card {
+        max-height: calc(100dvh - 70px);
+    }
+}
+
+@media (min-width: 1300px) {
+    .perfil-conteudo {
+        max-width: 980px;
+    }
+}
+
+@media (max-height: 620px) {
+    .perfil-modal {
+        align-items: flex-start;
+        overflow-y: auto;
+    }
+
+    .perfil-modal-card {
+        margin: auto 0;
+        max-height: none;
+    }
+}
+
+/* =========================================================
+   12. MODO CLARO (html[data-tema="claro"])
+========================================================= */
+html[data-tema="claro"] body:has(.tela-perfil.tela-ativa) {
+    background-color: var(--azul-quase-preto);
+    background-image:
+        linear-gradient(
+            rgba(238, 245, 247, 0.72),
+            rgba(238, 245, 247, 0.82)
+        ),
+        url("../imagens-webp/fundoprincipalclaro.webp");
+}
+
+html[data-tema="claro"] .perfil-cabecalho span,
+html[data-tema="claro"] .perfil-secao-titulo span {
+    color: var(--verde-limao);
+}
+
+html[data-tema="claro"] .perfil-cabecalho h1,
+html[data-tema="claro"] .perfil-secao-titulo h2 {
+    color: var(--branco);
+}
+
+html[data-tema="claro"] .perfil-jogador {
+    border-color: var(--verde);
+    background: linear-gradient(145deg, #ffffff, #eaf4f7);
+    box-shadow:
+        0 6px 0 rgba(75, 158, 0, 0.25),
+        0 14px 24px rgba(7, 38, 51, 0.10);
+}
+
+html[data-tema="claro"] .perfil-jogador.perfil-banner-topo {
+    background-color: #eef5f7;
+    background-image: none;
+    box-shadow: none;
+}
+
+html[data-tema="claro"] .perfil-capa-overlay,
+html[data-tema="claro"] .perfil-banner-topo .perfil-capa-bg::after {
+    background: linear-gradient(
+        180deg,
+        rgba(238, 245, 247, 0.25) 0%,
+        rgba(238, 245, 247, 0.72) 68%,
+        #eef5f7 100%
+    );
+}
+
+html[data-tema="claro"] .perfil-identidade h2,
+html[data-tema="claro"] .perfil-jogador-info h2 {
+    color: #072633;
+}
+
+html[data-tema="claro"] .perfil-identidade span,
+html[data-tema="claro"] .perfil-jogador-info > span {
+    color: var(--azul-ciano);
+}
+
+html[data-tema="claro"] .perfil-nivel {
+    border-color: #ffffff;
+    background: var(--verde-limao);
+    color: #031923;
+}
+
+html[data-tema="claro"] .perfil-botao-editar-capa {
+    border-color: var(--verde);
+    background: rgba(255, 255, 255, 0.9);
+    color: #072633;
+    box-shadow: 0 6px 16px rgba(7, 38, 51, 0.16);
+}
+
+html[data-tema="claro"] .perfil-botao-editar-capa:hover {
+    background: #ffffff;
+}
+
+html[data-tema="claro"] .perfil-xp {
+    border-color: rgba(7, 38, 51, 0.12);
+    background: #f2f8fa;
+    box-shadow: none;
+}
+
+html[data-tema="claro"] .perfil-xp-topo span {
+    color: var(--branco-azulado);
+}
+
+html[data-tema="claro"] .perfil-xp-topo strong {
+    color: var(--verde-limao);
+}
+
+html[data-tema="claro"] .perfil-xp-trilho,
+html[data-tema="claro"] .perfil-xp-barra {
+    background: #dce9ed;
+    box-shadow: inset 0 1px 3px rgba(7, 38, 51, 0.12);
+}
+
+html[data-tema="claro"] .perfil-estatistica,
+html[data-tema="claro"] .perfil-opcao,
+html[data-tema="claro"] .perfil-idioma-bloco {
+    background: #ffffff;
+    box-shadow:
+        0 6px 0 rgba(7, 38, 51, 0.10),
+        0 12px 20px rgba(7, 38, 51, 0.08);
+}
+
+html[data-tema="claro"] .perfil-estatistica-icone,
+html[data-tema="claro"] .perfil-opcao-icone {
+    background: #eef6f7;
+    box-shadow: 0 3px 0 rgba(7, 38, 51, 0.12);
+}
+
+html[data-tema="claro"] .perfil-estatistica > strong {
+    color: var(--verde-limao);
+}
+
+html[data-tema="claro"] .perfil-estatistica > span,
+html[data-tema="claro"] .perfil-opcao-texto span {
+    color: var(--branco-azulado);
+}
+
+html[data-tema="claro"] .perfil-opcao-texto strong {
+    color: #072633;
+}
+
+html[data-tema="claro"] .perfil-opcao-seta {
+    color: rgba(7, 38, 51, 0.55);
+}
+
+html[data-tema="claro"] .perfil-idioma {
+    background: #eef4f6;
+    color: #072633;
+    box-shadow: 0 3px 0 rgba(7, 38, 51, 0.14);
+}
+
+html[data-tema="claro"] .perfil-idioma.ativo,
+html[data-tema="claro"] .perfil-idioma.ativo:hover {
+    background: #e2f7d4;
+    color: #1b6b1f;
+    box-shadow: 0 3px 0 rgba(27, 107, 31, 0.22);
+}
+
+html[data-tema="claro"] .perfil-opcao.sair {
+    background: #fff5f5;
+}
+
+html[data-tema="claro"] .perfil-opcao.sair .perfil-opcao-icone {
+    background: rgba(233, 76, 84, 0.12);
+    color: #d93843;
+}
+
+html[data-tema="claro"] .perfil-opcao.sair .perfil-opcao-texto strong {
+    color: #d93843;
+}
+
+html[data-tema="claro"] .perfil-tema-box {
+    background: #ffffff;
+    box-shadow: 0 6px 16px rgba(7, 56, 71, 0.1);
+}
+
+html[data-tema="claro"] .perfil-tema-icone {
+    background: #eef6f7;
+    color: #2e7d32;
+    box-shadow: 0 3px 0 rgba(7, 56, 71, 0.18);
+}
+
+html[data-tema="claro"] .perfil-tema-titulo {
+    color: #073847;
+}
+
+html[data-tema="claro"] .perfil-tema-subtitulo {
+    color: #46636d;
+}
+
+html[data-tema="claro"] .perfil-tema-botao {
+    background: #eef4f6;
+    color: #073847;
+    box-shadow: 0 3px 0 rgba(7, 56, 71, 0.18);
+}
+
+html[data-tema="claro"] .perfil-tema-botao:hover {
+    background: #e1ecef;
+}
+
+html[data-tema="claro"] .perfil-tema-botao:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(7, 56, 71, 0.18);
+}
+
+html[data-tema="claro"] .perfil-tema-botao.ativo {
+    background: #e2f7d4;
+    color: #1b6b1f;
+}
+
+html[data-tema="claro"] .perfil-modal-fundo,
+html[data-tema="claro"] .sobre-modal-fundo,
+html[data-tema="claro"] .bv-modal-banner-backdrop,
+html[data-tema="claro"] .bv-avaliacao-overlay {
+    background: rgba(7, 38, 51, 0.48);
+}
+
+html[data-tema="claro"] .perfil-modal-card,
+html[data-tema="claro"] .sobre-modal-card,
+html[data-tema="claro"] .bv-modal-banner,
+html[data-tema="claro"] .bv-avaliacao-card {
+    background: linear-gradient(145deg, #ffffff, #eaf4f7);
+    color: #072633;
+    box-shadow:
+        0 8px 0 rgba(75, 158, 0, 0.25),
+        0 20px 45px rgba(7, 38, 51, 0.18);
+}
+
+html[data-tema="claro"] .perfil-modal-cabecalho > span,
+html[data-tema="claro"] .perfil-modal-etiqueta,
+html[data-tema="claro"] .sobre-modal-cabecalho > span,
+html[data-tema="claro"] .bv-avaliacao-etiqueta,
+html[data-tema="claro"] .bv-avaliacao-nota {
+    color: var(--verde-limao);
+}
+
+html[data-tema="claro"] .perfil-modal-cabecalho h2,
+html[data-tema="claro"] .perfil-modal-card-dados > h2,
+html[data-tema="claro"] .perfil-modal-card-avatar h2,
+html[data-tema="claro"] .perfil-modal-card-pequeno h2,
+html[data-tema="claro"] .perfil-modal-confirmacao .perfil-modal-card h2,
+html[data-tema="claro"] .sobre-modal-cabecalho h2,
+html[data-tema="claro"] .sobre-modal-conteudo p,
+html[data-tema="claro"] .bv-modal-banner-topo h3,
+html[data-tema="claro"] .bv-avaliacao-card h2,
+html[data-tema="claro"] #formAvaliacaoBventure label,
+html[data-tema="claro"] .perfil-campo > span,
+html[data-tema="claro"] .perfil-campo label {
+    color: #072633;
+}
+
+html[data-tema="claro"] .perfil-modal-cabecalho p,
+html[data-tema="claro"] .perfil-modal-descricao,
+html[data-tema="claro"] .perfil-modal-card-pequeno p,
+html[data-tema="claro"] .perfil-modal-confirmacao .perfil-modal-card p,
+html[data-tema="claro"] .bv-avaliacao-descricao,
+html[data-tema="claro"] .bv-avaliacao-agradecimento p {
+    color: var(--branco-azulado);
+}
+
+html[data-tema="claro"] .perfil-campo input,
+html[data-tema="claro"] #avaliacaoComentario {
+    border-color: rgba(7, 38, 51, 0.18);
+    background: #f2f8fa;
+    color: #072633;
+}
+
+html[data-tema="claro"] .perfil-modal-fechar,
+html[data-tema="claro"] .sobre-modal-fechar,
+html[data-tema="claro"] .bv-modal-banner-fechar {
+    border-color: rgba(7, 38, 51, 0.16);
+    background: #eef5f7;
+    color: #072633;
+}
+
+html[data-tema="claro"] .perfil-confirmacao-botao.nao,
+html[data-tema="claro"] .perfil-modal-botao.secundario {
+    border-color: rgba(7, 38, 51, 0.18);
+    background: #eef4f6;
+    color: #072633;
+}
+
+/* =========================================================
+   CORREÇÃO DO BLOCO DE IDIOMA NO MODO CLARO
+========================================================= */
+html[data-tema="claro"] .perfil-idioma-bloco {
+    background: #ffffff;
+    box-shadow: 0 6px 16px rgba(7, 56, 71, 0.10);
+}
+
+html[data-tema="claro"] .perfil-idioma-bloco .perfil-opcao,
+html[data-tema="claro"] .perfil-idioma-bloco .perfil-opcao:hover,
+html[data-tema="claro"] .perfil-idioma-bloco .perfil-opcao:focus,
+html[data-tema="claro"] .perfil-idioma-bloco .perfil-opcao:active {
+    background: transparent;
+    box-shadow: none;
+}
+
+html[data-tema="claro"] .perfil-idioma-bloco .perfil-opcao-icone,
+html[data-tema="claro"] .perfil-idioma-bloco .perfil-opcao:hover .perfil-opcao-icone,
+html[data-tema="claro"] .perfil-idioma-bloco .perfil-opcao:focus .perfil-opcao-icone,
+html[data-tema="claro"] .perfil-idioma-bloco .perfil-opcao:active .perfil-opcao-icone {
+    background: #eef6f7;
+    color: #e0a800;
+    box-shadow: 0 3px 0 rgba(7, 56, 71, 0.18);
+}
+
+html[data-tema="claro"] .perfil-idioma-bloco .perfil-opcao-texto strong {
+    color: #073847;
+}
+
+html[data-tema="claro"] .perfil-idioma-bloco .perfil-opcao-texto span {
+    color: #46636d;
+}
+
+html[data-tema="claro"] .perfil-idioma {
+    background: #eef4f6;
+    color: #073847;
+    box-shadow: 0 3px 0 rgba(7, 56, 71, 0.18);
+}
+
+html[data-tema="claro"] .perfil-idioma:not(.ativo):hover {
+    border-color: transparent;
+    background: #e1ecef;
+    color: #073847;
+    transform: none;
+}
+
+html[data-tema="claro"] .perfil-idioma.ativo,
+html[data-tema="claro"] .perfil-idioma.ativo:hover {
+    border-color: transparent;
+    background: #e2f7d4;
+    color: #1b6b1f;
+    box-shadow: 0 3px 0 rgba(7, 56, 71, 0.18);
 }

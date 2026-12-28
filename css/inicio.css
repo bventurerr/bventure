@@ -16,12 +16,25 @@ body:has(#telaInicio.tela-ativa) {
             rgba(3, 25, 35, 0.85),
             rgba(3, 25, 35, 0.85)
         ),
-        url("../imagens-webp/fundoprincipal1.webp");
+        url("../imagens-webp/fundodetudo.webp");
 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
+}
+
+html[data-tema="claro"] body:has(#telaInicio.tela-ativa) {
+
+    background-color: var(--azul-quase-preto);
+
+    background-image:
+        linear-gradient(
+            rgba(238, 245, 247, 0.72),
+            rgba(238, 245, 247, 0.82)
+        ),
+        url("../imagens-webp/fundoprincipalclaro.webp");
+
 }
 
 
@@ -75,6 +88,20 @@ body:has(#telaInicio.tela-ativa) {
         radial-gradient(
             circle at 90% 48%,
             rgba(0, 191, 216, 0.06),
+            transparent 30%
+        );
+}
+
+html[data-tema="claro"] #telaInicio::before {
+    background:
+        radial-gradient(
+            circle at 10% 15%,
+            rgba(75, 158, 0, 0.08),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 90% 48%,
+            rgba(0, 143, 163, 0.08),
             transparent 30%
         );
 }
@@ -142,6 +169,10 @@ body:has(#telaInicio.tela-ativa) {
     letter-spacing: 0.08em;
 }
 
+html[data-tema="claro"] .inicio-saudacao {
+    color: #9A6700;
+}
+
 
 .inicio-boas-vindas h1 {
     margin: 0;
@@ -159,6 +190,12 @@ body:has(#telaInicio.tela-ativa) {
         0 0 18px rgba(186, 255, 69, 0.16);
 }
 
+html[data-tema="claro"] .inicio-boas-vindas h1 {
+    text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.85),
+        0 0 12px rgba(75, 158, 0, 0.14);
+}
+
 
 .inicio-boas-vindas p {
     max-width: 520px;
@@ -174,6 +211,10 @@ body:has(#telaInicio.tela-ativa) {
 
     text-shadow:
         0 2px 4px rgba(3, 25, 35, 0.95);
+}
+
+html[data-tema="claro"] .inicio-boas-vindas p {
+    text-shadow: none;
 }
 
 
@@ -215,6 +256,20 @@ body:has(#telaInicio.tela-ativa) {
     gap: 10px;
 }
 
+html[data-tema="claro"] .inicio-xp {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.97),
+            rgba(232, 243, 247, 0.98)
+        );
+
+    box-shadow:
+        0 5px 0 rgba(60, 153, 30, 0.25),
+        0 8px 0 rgba(7, 38, 51, 0.08),
+        0 12px 22px rgba(7, 38, 51, 0.12);
+}
+
 
 .inicio-xp-icone {
     width: 42px;
@@ -243,6 +298,17 @@ body:has(#telaInicio.tela-ativa) {
 
     box-shadow:
         inset 0 0 14px rgba(186, 255, 69, 0.05);
+}
+
+html[data-tema="claro"] .inicio-xp-icone {
+    border-color: rgba(75, 158, 0, 0.35);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(111, 220, 67, 0.18),
+            rgba(0, 143, 163, 0.12)
+        );
 }
 
 
@@ -316,6 +382,10 @@ body:has(#telaInicio.tela-ativa) {
         0 2px 4px rgba(3, 25, 35, 0.95);
 }
 
+html[data-tema="claro"] .inicio-secao-etiqueta {
+    text-shadow: none;
+}
+
 
 .inicio-secao-titulo h2 {
     color: var(--branco);
@@ -328,6 +398,10 @@ body:has(#telaInicio.tela-ativa) {
 
     text-shadow:
         0 2px 5px rgba(3, 25, 35, 0.95);
+}
+
+html[data-tema="claro"] .inicio-secao-titulo h2 {
+    text-shadow: none;
 }
 
 
@@ -347,6 +421,10 @@ body:has(#telaInicio.tela-ativa) {
     text-shadow:
         0 2px 5px rgba(3, 25, 35, 0.90),
         0 0 10px rgba(186, 255, 69, 0.22);
+}
+
+html[data-tema="claro"] .inicio-progresso-geral {
+    text-shadow: none;
 }
 
 
@@ -388,6 +466,15 @@ body:has(#telaInicio.tela-ativa) {
         0 0 22px rgba(0, 191, 216, 0.10);
 
     isolation: isolate;
+}
+
+html[data-tema="claro"] .mapa-principal-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.98),
+            rgba(232, 244, 248, 0.99)
+        );
 }
 
 
@@ -497,6 +584,10 @@ body:has(#telaInicio.tela-ativa) {
     letter-spacing: 0.10em;
 }
 
+html[data-tema="claro"] .mapa-detalhe-centro {
+    color: rgba(7, 38, 51, 0.65);
+}
+
 
 /* =========================================================
    MAPA
@@ -528,6 +619,14 @@ body:has(#telaInicio.tela-ativa) {
         );
 
     -webkit-user-drag: none;
+}
+
+html[data-tema="claro"] .mapa-principal-imagem {
+    filter:
+        drop-shadow(
+            0 8px 10px
+            rgba(7, 38, 51, 0.16)
+        );
 }
 
 
@@ -580,6 +679,15 @@ body:has(#telaInicio.tela-ativa) {
         box-shadow 0.2s ease;
 }
 
+html[data-tema="claro"] .municipio-progresso:not(.disponivel) {
+    background: rgba(255, 255, 255, 0.95);
+    color: #072633;
+    border-color: rgba(0, 143, 163, 0.45);
+    box-shadow:
+        0 3px 0 rgba(7, 38, 51, 0.14),
+        0 4px 8px rgba(7, 38, 51, 0.12);
+}
+
 
 .municipio-progresso span {
     pointer-events: none;
@@ -613,6 +721,10 @@ body:has(#telaInicio.tela-ativa) {
         0 3px 0 rgba(111, 220, 67, 0.52),
         0 5px 9px rgba(0, 0, 0, 0.28),
         0 0 10px rgba(186, 255, 69, 0.20);
+}
+
+html[data-tema="claro"] .municipio-progresso.disponivel {
+    color: #072633;
 }
 
 
@@ -786,6 +898,15 @@ body:has(#telaInicio.tela-ativa) {
     isolation: isolate;
 }
 
+html[data-tema="claro"] .progresso-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.98),
+            rgba(235, 246, 249, 0.99)
+        );
+}
+
 
 /* detalhe inferior */
 
@@ -931,6 +1052,10 @@ body:has(#telaInicio.tela-ativa) {
         0 0 10px rgba(186, 255, 69, 0.12);
 }
 
+html[data-tema="claro"] .progresso-info strong {
+    text-shadow: none;
+}
+
 
 .progresso-descricao {
     max-width: 120px;
@@ -945,6 +1070,10 @@ body:has(#telaInicio.tela-ativa) {
     font-weight: 700;
 
     line-height: 1.22;
+}
+
+html[data-tema="claro"] .progresso-descricao {
+    color: var(--branco-azulado);
 }
 
 
@@ -972,6 +1101,10 @@ body:has(#telaInicio.tela-ativa) {
     pointer-events: none;
 
     user-select: none;
+}
+
+html[data-tema="claro"] .progresso-canto {
+    color: rgba(75, 158, 0, 0.09);
 }
 
 
@@ -1301,6 +1434,19 @@ body:has(#telaInicio.tela-ativa) {
 
 }
 
+html[data-tema="claro"] #telaInicio .progresso-card .progresso-icone {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(7, 38, 51, 0.06),
+            rgba(0, 143, 163, 0.08)
+        ) !important;
+
+    box-shadow:
+        0 4px 0 rgba(7, 38, 51, 0.12),
+        0 6px 12px rgba(7, 38, 51, 0.08) !important;
+}
+
 
 /* =========================================================
    CORES DOS ÍCONES — SEU PROGRESSO
@@ -1312,11 +1458,19 @@ body:has(#telaInicio.tela-ativa) {
     stroke: currentColor;
 }
 
+html[data-tema="claro"] .progresso-card:has(#estatisticaExploracao) .progresso-icone svg {
+    color: #008FA3;
+}
+
 
 /* DESCOBERTAS — VERDE */
 .progresso-card:has(#estatisticaLocais) .progresso-icone svg {
     color: #6FDC43;
     stroke: currentColor;
+}
+
+html[data-tema="claro"] .progresso-card:has(#estatisticaLocais) .progresso-icone svg {
+    color: #3C991E;
 }
 
 
@@ -1326,9 +1480,38 @@ body:has(#telaInicio.tela-ativa) {
     stroke: currentColor;
 }
 
+html[data-tema="claro"] .progresso-card:has(#estatisticaMissoes) .progresso-icone svg {
+    color: #139A62;
+}
+
 
 /* PRÊMIOS — AMARELO */
 .progresso-card:has(#estatisticaRecompensas) .progresso-icone svg {
     color: #FFD84D;
     stroke: currentColor;
+}
+
+html[data-tema="claro"] .progresso-card:has(#estatisticaRecompensas) .progresso-icone svg {
+    color: #C99200;
+}
+
+
+/* Teste rápido — Início: remove borda verde e mantém sombreado */
+.mapa-principal-card,
+.progresso-card {
+    border: none;
+    box-shadow:
+        0 8px 0 rgba(3, 25, 35, 0.72),
+        0 14px 22px rgba(0, 0, 0, 0.35);
+}
+
+html[data-tema="claro"] .mapa-principal-card,
+html[data-tema="claro"] .progresso-card {
+    box-shadow:
+        0 8px 0 rgba(7, 38, 51, 0.14),
+        0 14px 24px rgba(7, 38, 51, 0.10);
+}
+
+.mapa-principal-card::before {
+    display: none;
 }

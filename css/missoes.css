@@ -17,12 +17,24 @@ body:has(#telaMissoes.tela-ativa) {
             rgba(3, 25, 35, 0.85),
             rgba(3, 25, 35, 0.85)
         ),
-        url("../imagens-webp/fundoprincipal1.webp");
+        url("../imagens-webp/fundodetudo.webp");
 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
+}
+
+html[data-tema="claro"] body:has(#telaMissoes.tela-ativa) {
+
+    background-color: var(--azul-quase-preto);
+
+    background-image:
+        linear-gradient(
+            rgba(238, 245, 247, 0.72),
+            rgba(238, 245, 247, 0.82)
+        ),
+        url("../imagens-webp/fundoprincipalclaro.webp");
 }
 
 
@@ -88,10 +100,15 @@ body:has(#telaMissoes.tela-ativa) {
 
     line-height: 0.95;
 
-    color: #ffffff;
+    color: var(--branco);
 
     text-shadow:
         0 4px 0 rgba(3, 25, 35, 0.35);
+}
+
+html[data-tema="claro"] .missoes-topo h1 {
+    text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.85);
 }
 
 
@@ -128,18 +145,25 @@ body:has(#telaMissoes.tela-ativa) {
 
     overflow: hidden;
 
-    border: 2px solid var(--verde-limao);
+    border: 1px solid #6FDC43;
 
     border-radius: 28px;
 
     background: var(--azul-quase-preto);
 
     box-shadow:
-        0 7px 0 rgba(111, 220, 67, 0.35),
-        0 13px 0 rgba(3, 25, 35, 0.62),
-        0 22px 38px rgba(0, 0, 0, 0.30);
+        0 8px 0 rgba(3, 25, 35, 0.72),
+        0 14px 22px rgba(0, 0, 0, 0.35);
 
     isolation: isolate;
+}
+
+html[data-tema="claro"] .missao-destaque {
+    background: #ffffff;
+
+    box-shadow:
+        0 8px 0 rgba(7, 38, 51, 0.14),
+        0 14px 24px rgba(7, 38, 51, 0.12);
 }
 
 
@@ -157,7 +181,7 @@ body:has(#telaMissoes.tela-ativa) {
     z-index: -3;
 
     background-image:
-        url("../imagens-webp/boavista.webp");
+        url("../imagens-webp/fundoboavista.webp");
 
     background-position: center;
 
@@ -193,13 +217,25 @@ body:has(#telaMissoes.tela-ativa) {
     background:
         linear-gradient(
             180deg,
-            rgba(3, 25, 35, 0.04) 0%,
-            rgba(3, 25, 35, 0.10) 28%,
-            rgba(3, 25, 35, 0.35) 52%,
-            rgba(3, 25, 35, 0.82) 72%,
-            rgba(3, 25, 35, 0.96) 100%
+            rgba(3, 25, 35, 0.08) 0%,
+            rgba(3, 25, 35, 0.22) 28%,
+            rgba(3, 25, 35, 0.52) 52%,
+            rgba(3, 25, 35, 0.90) 72%,
+            rgba(3, 25, 35, 0.98) 100%
         );
 }
+
+html[data-tema="claro"] .missao-destaque-overlay {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.28) 0%,
+            rgba(255, 255, 255, 0.48) 55%,
+            rgba(255, 255, 255, 0.85) 75%
+        );
+}
+
+
 
 
 /* =========================================================
@@ -240,10 +276,10 @@ body:has(#telaMissoes.tela-ativa) {
 
     letter-spacing: 0.08em;
 
-    color: var(--verde-limao);
+    color: #BAFF45;
 
     text-shadow:
-        0 2px 5px rgba(0, 0, 0, 0.45);
+        0 2px 5px rgba(0, 0, 0, 0.55);
 }
 
 
@@ -260,7 +296,7 @@ body:has(#telaMissoes.tela-ativa) {
     color: #ffffff;
 
     text-shadow:
-        0 3px 8px rgba(0, 0, 0, 0.55);
+        0 3px 8px rgba(0, 0, 0, 0.65);
 }
 
 
@@ -298,7 +334,7 @@ body:has(#telaMissoes.tela-ativa) {
     color: #ffffff;
 
     text-shadow:
-        0 2px 4px rgba(0, 0, 0, 0.40);
+        0 2px 4px rgba(0, 0, 0, 0.50);
 }
 
 
@@ -310,10 +346,10 @@ body:has(#telaMissoes.tela-ativa) {
     font-size: 1rem;
     font-weight: 800;
 
-    color: var(--verde-limao);
+    color: #BAFF45;
 
     text-shadow:
-        0 2px 5px rgba(0, 0, 0, 0.45);
+        0 2px 5px rgba(0, 0, 0, 0.55);
 }
 
 
@@ -350,8 +386,8 @@ body:has(#telaMissoes.tela-ativa) {
     background:
         linear-gradient(
             90deg,
-            var(--verde-limao),
-            var(--verde)
+            #BAFF45,
+            #6FDC43
         );
 
     box-shadow:
@@ -363,6 +399,17 @@ body:has(#telaMissoes.tela-ativa) {
         cubic-bezier(.22, 1, .36, 1);
 }
 
+/* Apenas os textos "EXPLORE" e "Progresso da exploração" em azul escuro no modo claro */
+html[data-tema="claro"] .missao-destaque .missao-nome span,
+html[data-tema="claro"] .missao-destaque .missao-progresso-topo span {
+    color: #031923 !important;
+    text-shadow: none !important;
+}
+
+/* Borda verde mais grossa na caixa de Boa Vista no modo claro */
+html[data-tema="claro"] .missao-destaque {
+    border: 3px solid #6FDC43 !important;
+}
 
 /* =========================================================
    BOTÃO EXPLORAR BOA VISTA
@@ -394,11 +441,11 @@ body:has(#telaMissoes.tela-ativa) {
     background:
         linear-gradient(
             90deg,
-            var(--verde-limao),
+            #BAFF45,
             #7bec3e
         );
 
-    color: var(--azul-quase-preto);
+    color: #031923;
 
     font-family: "Nunito", sans-serif;
 
@@ -620,10 +667,14 @@ body:has(#telaMissoes.tela-ativa) {
 
     line-height: 1;
 
-    color: #ffffff;
+    color: var(--branco);
 
     text-shadow:
         0 3px 5px rgba(3, 25, 35, 0.35);
+}
+
+html[data-tema="claro"] .missoes-secao-titulo h2 {
+    text-shadow: none;
 }
 
 
@@ -662,6 +713,14 @@ body:has(#telaMissoes.tela-ativa) {
 
     box-shadow:
         0 4px 0 rgba(3, 25, 35, 0.40);
+}
+
+html[data-tema="claro"] .missoes-secao-titulo > strong {
+    border-color: rgba(75, 158, 0, 0.35);
+    background: #ffffff;
+    box-shadow:
+        0 4px 0 rgba(7, 38, 51, 0.10),
+        0 6px 14px rgba(7, 38, 51, 0.08);
 }
 
 
@@ -723,6 +782,19 @@ body:has(#telaMissoes.tela-ativa) {
         border-color 0.22s ease;
 }
 
+html[data-tema="claro"] .municipio-card {
+    border-color: rgba(7, 38, 51, 0.12);
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #edf5f7
+        );
+    box-shadow:
+        0 5px 0 rgba(7, 38, 51, 0.10),
+        0 9px 18px rgba(7, 38, 51, 0.08);
+}
+
 
 /* =========================================================
    MUNICÍPIO BLOQUEADO
@@ -762,6 +834,11 @@ body:has(#telaMissoes.tela-ativa) {
     filter: grayscale(1);
 
     opacity: 0.72;
+}
+
+html[data-tema="claro"] .municipio-cadeado {
+    border-color: rgba(7, 38, 51, 0.14);
+    background: rgba(220, 234, 239, 0.85);
 }
 
 
@@ -804,6 +881,10 @@ body:has(#telaMissoes.tela-ativa) {
 
     color:
         rgba(199, 221, 221, 0.48);
+}
+
+html[data-tema="claro"] .municipio-card > div:last-child > span {
+    color: rgba(7, 38, 51, 0.56);
 }
 
 

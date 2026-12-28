@@ -608,7 +608,7 @@
                         Explore perto de você
                     </h2>
 
-                    <p>Descubra os pontos turísticos mais próximos!</p>
+                    
                 </div>
 
                 <div
@@ -1389,100 +1389,48 @@
                      CABEÇALHO
                 ============================================== -->
 
-                <header class="perfil-cabecalho">
-
-                    <span
-    class="perfil-etiqueta"
-    data-i18n="perfil.jogador"
->
-    JOGADOR
-</span>
-
-<h1 data-i18n="perfil.titulo">
-    Perfil
-</h1>
-
-<p data-i18n="perfil.acompanhe">
-    Acompanhe sua jornada no BVenture.
-</p>
-                </header>
+              
 
 
-                <!-- =============================================
-                     CARTÃO DO JOGADOR
-                ============================================== -->
+                <section class="perfil-jogador perfil-banner-topo">
+    <!-- Foto de fundo apenas do topo + degradê para o fundo do jogo -->
+    <div class="perfil-capa-bg" id="perfilCapaBg" aria-hidden="true"></div>
+    <div class="perfil-capa-overlay" aria-hidden="true"></div>
 
-                <section class="perfil-jogador">
-
-
-                    <!-- DECORAÇÕES -->
-
-                    <div
-                        class="perfil-decoracao perfil-decoracao-1"
-                        aria-hidden="true"
-                    ></div>
-
-                    <div
-                        class="perfil-decoracao perfil-decoracao-2"
-                        aria-hidden="true"
-                    ></div>
-
-
-<!-- AVATAR -->
-
-<div
-    class="perfil-avatar-area perfil-avatar-clicavel"
-    id="botaoEditarAvatar"
-    role="button"
-    tabindex="0"
-    aria-label="Alterar avatar"
->
-
-    <div class="perfil-avatar-borda">
-
-        <div class="perfil-avatar">
-
-            <img
-                id="perfilAvatar"
-                src=""
-                alt="Avatar do jogador"
-            >
-
-            <div
-                class="perfil-avatar-placeholder"
-                id="perfilAvatarPlaceholder"
-                aria-hidden="true"
-            >
-                J
+    <!-- Linha horizontal: Avatar | Barra vertical + Nome/Nick | Botão Editar -->
+    <div class="perfil-topo-linha">
+        <div
+            class="perfil-avatar-area perfil-avatar-clicavel"
+            id="botaoEditarAvatar"
+            role="button"
+            tabindex="0"
+            aria-label="Alterar avatar"
+        >
+            <div class="perfil-avatar-borda">
+                <div class="perfil-avatar">
+                    <img id="perfilAvatar" src="" alt="Avatar do jogador">
+                    <div class="perfil-avatar-placeholder" id="perfilAvatarPlaceholder" aria-hidden="true">
+                        J
+                    </div>
+                </div>
             </div>
-
         </div>
 
+        <div class="perfil-identidade">
+            <h2 id="perfilNome">Jogador</h2>
+            <span id="perfilNick">@jogador</span>
+        </div>
+
+        <button
+            type="button"
+            class="perfil-botao-editar-capa"
+            id="botaoEditarCapa"
+            aria-label="Alterar foto de fundo do perfil"
+        >
+            <span>Editar</span>
+        </button>
     </div>
-
-
-    
-
-</div>
-
-
-                    <!-- NOME E NICK -->
-
-                    <div class="perfil-identidade">
-
-                        <h2 id="perfilNome">
-                            Jogador
-                        </h2>
-
-                        <span id="perfilNick">
-                            @jogador
-                        </span>
-
-                    </div>
-
-
-                    
-                </section>
+</section>
 
                 <!-- DIVISÓRIA -->
                 <div
@@ -1851,6 +1799,60 @@
 </div>
 
 
+<div class="perfil-tema-box">
+
+    <div class="perfil-tema-topo">
+
+        <div class="perfil-tema-icone" aria-hidden="true">
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+        </div>
+
+        <div class="perfil-tema-textos">
+            <span class="perfil-tema-titulo">Tema do jogo</span>
+            <p class="perfil-tema-subtitulo">Escolha o tema do BVenture</p>
+        </div>
+
+    </div>
+
+    <div class="perfil-tema-opcoes" role="group" aria-label="Escolher tema">
+
+        <button
+            type="button"
+            class="perfil-tema-botao"
+            data-tema-opcao="escuro"
+        >
+            Escuro
+        </button>
+
+        <button
+            type="button"
+            class="perfil-tema-botao"
+            data-tema-opcao="claro"
+        >
+            Claro
+        </button>
+
+    </div>
+
+</div>
+
                     <!-- SOBRE O BVENTURE -->
 
                     <button
@@ -2154,8 +2156,51 @@
                 >
             </button>
 
-        </div>
+            <button
+                type="button"
+                class="perfil-avatar-opcao"
+                data-avatar="icones-webp/icon7.webp"
+            >
+                <img
+                    src="icones-webp/icon7.webp"
+                    alt="Avatar 7"
+                >
+            </button>
 
+            <button
+                type="button"
+                class="perfil-avatar-opcao"
+                data-avatar="icones-webp/icon8.webp"
+            >
+                <img
+                    src="icones-webp/icon8.webp"
+                    alt="Avatar 8"
+                >
+            </button>
+
+            <button
+                type="button"
+                class="perfil-avatar-opcao"
+                data-avatar="icones-webp/icon9.webp"
+            >
+                <img
+                    src="icones-webp/icon9.webp"
+                    alt="Avatar 9"
+                >
+            </button>
+
+            <button
+                type="button"
+                class="perfil-avatar-opcao"
+                data-avatar="icones-webp/icon10.webp"
+            >
+                <img
+                    src="icones-webp/icon10.webp"
+                    alt="Avatar 10"
+                >
+            </button>
+
+        </div>
 
         <div class="perfil-avatar-acoes">
 
@@ -3139,6 +3184,33 @@
     </div>
 </div>
 
+<!-- =============================================
+     POP-UP — ESCOLHER BANNER DO PERFIL (1 A 7)
+============================================== -->
+<div
+    class="bv-modal-banner-backdrop"
+    id="modalBannerPerfil"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tituloModalBannerPerfil"
+>
+    <div class="bv-modal-banner">
+        <div class="bv-modal-banner-topo">
+            <h3 id="tituloModalBannerPerfil">Escolher banner do perfil</h3>
+            <button
+                type="button"
+                class="bv-modal-banner-fechar"
+                id="fecharModalBannerPerfil"
+                aria-label="Fechar janela de banners"
+            >
+                ✕
+            </button>
+        </div>
+
+        <div class="bv-banner-opcoes" id="listaBannersPerfil"></div>
+    </div>
+</div>
+
     <!-- =========================================================
         JAVASCRIPT
     ========================================================= -->
@@ -3173,6 +3245,8 @@
     <script type="module" src="js/avaliacoes.js"></script>
 
     <script src="./js/pwa.js"></script>
+
+    <script type="module" src="js/tema.js"></script>
 
 
 

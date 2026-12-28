@@ -1,11 +1,10 @@
-
 /* =========================================================
    BVENTURE — TELA DE RECOMPENSAS
    ESTILO COMPLETO E ORGANIZADO
 ========================================================= */
 
 /* =========================================================
-   1. FUNDO DA TELA
+1. FUNDO DA TELA
 ========================================================= */
 
 body:has(.tela-recompensas.tela-ativa),
@@ -17,7 +16,7 @@ body:has(#telaRecompensas.tela-ativa) {
             rgba(3, 25, 35, 0.85),
             rgba(3, 25, 35, 0.85)
         ),
-        url("../imagens-webp/fundoprincipal1.webp");
+        url("../imagens-webp/fundodetudo.webp");
 
     background-size: cover;
     background-position: center;
@@ -25,16 +24,12 @@ body:has(#telaRecompensas.tela-ativa) {
     background-attachment: fixed;
 }
 
-/* Remover fundos sólidos dos contêineres */
-
 body:has(.tela-recompensas.tela-ativa) .app,
 body:has(.tela-recompensas.tela-ativa) .app-conteudo,
 body:has(#telaRecompensas.tela-ativa) .app,
 body:has(#telaRecompensas.tela-ativa) .app-conteudo {
     background: transparent;
 }
-
-/* Tela principal */
 
 .tela-recompensas {
     width: 100%;
@@ -45,7 +40,7 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
 }
 
 /* =========================================================
-   2. CONTÊINER PRINCIPAL
+2. CONTÊINER PRINCIPAL
 ========================================================= */
 
 .tela-recompensas .recompensas-container {
@@ -59,17 +54,19 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
 }
 
 /* =========================================================
-   3. CABEÇALHO
+3. CABEÇALHO
 ========================================================= */
 
 .tela-recompensas .recompensas-cabecalho {
-    width: 100%;
+    position: relative;
+    left: -30px;
+
+    width: calc(100% + 30px);
     margin: 0 0 30px;
     padding: 0;
+
     text-align: left;
 }
-
-/* Etiqueta: BENEFÍCIOS EXCLUSIVOS */
 
 .tela-recompensas .recompensas-etiqueta {
     display: block;
@@ -88,8 +85,6 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
     text-transform: uppercase;
 }
 
-/* Título: Recompensas */
-
 .tela-recompensas .recompensas-cabecalho h1 {
     margin: 0 0 12px;
     padding: 0;
@@ -104,8 +99,6 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
     letter-spacing: -1.5px;
     text-align: left;
 }
-
-/* Descrição */
 
 .tela-recompensas .recompensas-descricao {
     width: 100%;
@@ -123,7 +116,7 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
 }
 
 /* =========================================================
-   4. CARTÃO PRINCIPAL
+4. CARTÃO PRINCIPAL
 ========================================================= */
 
 .recompensa-card {
@@ -151,7 +144,7 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
 }
 
 /* =========================================================
-   5. DESTAQUE DO DESCONTO
+5. DESTAQUE DO DESCONTO
 ========================================================= */
 
 .recompensa-card-destaque {
@@ -180,8 +173,6 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
         );
 }
 
-/* Etiqueta do parceiro */
-
 .recompensa-parceiro {
     align-self: flex-start;
 
@@ -197,8 +188,6 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
 
     letter-spacing: 1.2px;
 }
-
-/* Porcentagem */
 
 .recompensa-desconto {
     display: flex;
@@ -227,8 +216,6 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
     letter-spacing: 1px;
 }
 
-/* Estabelecimento */
-
 .recompensa-estabelecimento span {
     color: #a7c6c9;
 
@@ -249,7 +236,7 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
 }
 
 /* =========================================================
-   6. CONTEÚDO DO CARTÃO
+6. CONTEÚDO DO CARTÃO
 ========================================================= */
 
 .recompensa-card-conteudo {
@@ -268,7 +255,7 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
 }
 
 /* =========================================================
-   7. STATUS DA RECOMPENSA
+7. STATUS DA RECOMPENSA
 ========================================================= */
 
 .recompensa-status {
@@ -288,28 +275,16 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
     font-weight: 900;
 }
 
-/* Disponível */
-
-.recompensa-status[data-status="disponivel"] {
-    background: rgba(186, 255, 69, 0.13);
-    color: #baff45;
-}
-
-/* Emitido */
-
-.recompensa-status[data-status="emitido"] {
-    background: rgba(79, 188, 255, 0.15);
-    color: #80d2ff;
-}
-
-/* Resgatado */
-
+.recompensa-status[data-status="disponivel"],
 .recompensa-status[data-status="resgatado"] {
     background: rgba(186, 255, 69, 0.13);
     color: #baff45;
 }
 
-/* Categoria */
+.recompensa-status[data-status="emitido"] {
+    background: rgba(79, 188, 255, 0.15);
+    color: #80d2ff;
+}
 
 .recompensa-categoria {
     color: #9bb7be;
@@ -319,7 +294,7 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
 }
 
 /* =========================================================
-   8. TEXTO DO CARTÃO
+8. TEXTO DO CARTÃO
 ========================================================= */
 
 .recompensa-card-conteudo h3 {
@@ -344,7 +319,7 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
 }
 
 /* =========================================================
-   9. REQUISITO DA RECOMPENSA
+9. REQUISITO DA RECOMPENSA
 ========================================================= */
 
 .recompensa-requisito {
@@ -361,8 +336,6 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
 
     background: #092833;
 }
-
-/* Ícone */
 
 .recompensa-requisito-icone {
     display: flex;
@@ -382,8 +355,6 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
     font-size: 15px;
 }
 
-/* Título do requisito */
-
 .recompensa-requisito strong {
     display: block;
 
@@ -395,8 +366,6 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
     font-weight: 900;
 }
 
-/* Descrição do requisito */
-
 .recompensa-requisito p {
     margin: 0;
 
@@ -407,7 +376,7 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
 }
 
 /* =========================================================
-   10. BOTÃO DA RECOMPENSA
+10. BOTÃO DA RECOMPENSA
 ========================================================= */
 
 .recompensa-botao {
@@ -437,14 +406,10 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
         transform 0.2s ease;
 }
 
-/* Hover */
-
 .recompensa-botao:not(:disabled):hover {
     background: #d0ff82;
     transform: translateY(-2px);
 }
-
-/* Desabilitado */
 
 .recompensa-botao:disabled {
     background: #31505a;
@@ -454,15 +419,13 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
     transform: none;
 }
 
-/* Acessibilidade */
-
 .recompensa-botao:focus-visible {
     outline: 3px solid #ffffff;
     outline-offset: 3px;
 }
 
 /* =========================================================
-   11. MENSAGENS
+11. MENSAGENS
 ========================================================= */
 
 .recompensa-feedback {
@@ -481,7 +444,7 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
 }
 
 /* =========================================================
-   12. VOUCHER
+12. VOUCHER E QR CODE (PÁGINA)
 ========================================================= */
 
 .recompensa-voucher {
@@ -499,8 +462,6 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
 .recompensa-voucher[hidden] {
     display: none !important;
 }
-
-/* Cabeçalho do voucher */
 
 .recompensa-voucher-topo {
     display: flex;
@@ -521,8 +482,6 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
     color: #ffffff;
 }
 
-/* Desconto */
-
 .recompensa-voucher-desconto {
     margin: 18px 0 10px;
 
@@ -535,16 +494,12 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
     line-height: 1.1;
 }
 
-/* Informações */
-
 .recompensa-voucher p {
     color: #c5dadd;
 
     font-size: 12px;
     line-height: 1.7;
 }
-
-/* Código */
 
 .recompensa-voucher-codigo {
     margin-top: 15px;
@@ -561,20 +516,22 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
     overflow-wrap: anywhere;
 }
 
-/* QR Code */
-
 #qrCodeBomCafe {
     display: block;
 
-    max-width: 100%;
-    height: auto;
+    width: 180px;
+    height: 180px;
 
-    margin: 16px auto;
+    max-width: 100%;
+
+    margin: 18px auto;
+    padding: 8px;
 
     border-radius: 12px;
 
     background: #ffffff;
-    padding: 8px;
+    box-sizing: content-box;
+    object-fit: contain;
 }
 
 #qrCodeBomCafe[hidden] {
@@ -582,7 +539,7 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
 }
 
 /* =========================================================
-   13. INFORMAÇÃO FINAL
+13. INFORMAÇÃO FINAL
 ========================================================= */
 
 .recompensas-informacao {
@@ -620,16 +577,315 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
 }
 
 /* =========================================================
-   14. RESPONSIVIDADE
+14. MODAL DO VOUCHER (#recompensaBomCafeModal)
+========================================================= */
+
+#recompensaBomCafeModal[hidden] {
+    display: none !important;
+}
+
+#recompensaBomCafeModal:not([hidden]) {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2147483647 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    height: 100dvh !important;
+
+    margin: 0 !important;
+    padding: 16px !important;
+
+    background: transparent !important;
+
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+#recompensaBomCafeModal .recompensa-modal-fundo {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    background: rgba(0, 10, 17, 0.9) !important;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    animation: none !important;
+}
+
+#recompensaBomCafeModal:not([hidden]) .recompensa-modal-fundo {
+    animation: voucherFundoSuave 0.35s ease both !important;
+}
+
+#recompensaBomCafeModal .recompensa-modal-janela {
+    position: relative !important;
+    z-index: 1 !important;
+
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 420px !important;
+    max-height: calc(100dvh - 32px) !important;
+
+    margin: auto !important;
+    padding: 30px 18px 20px !important;
+
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+
+    border: 2px solid #baff45 !important;
+    border-radius: 28px !important;
+
+    background: linear-gradient(
+        145deg,
+        #073e4d 0%,
+        #031923 100%
+    ) !important;
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.65),
+        0 0 30px rgba(186, 255, 69, 0.08) !important;
+
+    box-sizing: border-box !important;
+    transform-origin: center bottom;
+    animation: none !important;
+}
+
+#recompensaBomCafeModal .recompensa-modal-janela.voucher-entrando {
+    animation: voucherSubirSuave 0.55s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        both !important;
+}
+
+#recompensaBomCafeModal .recompensa-modal-fechar {
+    position: absolute !important;
+    top: 14px !important;
+    right: 14px !important;
+    z-index: 5 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 52px !important;
+    height: 52px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 1px solid #285663 !important;
+    border-radius: 17px !important;
+
+    background: #062b39 !important;
+    color: #d5edf0 !important;
+
+    font-size: 32px !important;
+    font-weight: 300 !important;
+    line-height: 1 !important;
+
+    cursor: pointer !important;
+    transform: none !important;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease !important;
+}
+
+#recompensaBomCafeModal .recompensa-modal-fechar:hover {
+    background: #104251 !important;
+    border-color: #baff45 !important;
+    color: #baff45 !important;
+    transform: none !important;
+}
+
+#recompensaBomCafeModal .recompensa-modal-fechar:focus-visible {
+    outline: 2px solid #baff45 !important;
+    outline-offset: 3px !important;
+}
+
+#recompensaBomCafeModal .recompensa-voucher {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+
+    width: 100% !important;
+
+    margin: 0 !important;
+    padding: 12px 0 0 !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+}
+
+#recompensaBomCafeModal .recompensa-voucher-topo {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-height: 0 !important;
+    width: 100% !important;
+
+    margin: 0 0 2px !important;
+    padding: 0 !important;
+
+    gap: 8px !important;
+    text-align: center !important;
+}
+
+#recompensaBomCafeModal .recompensa-voucher-topo span {
+    margin-bottom: 12px !important;
+
+    color: #b4d0d5 !important;
+
+    font-size: 11px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.5px !important;
+    text-align: center !important;
+}
+
+#recompensaBomCafeModal .recompensa-voucher-topo strong {
+    color: #ffffff !important;
+
+    font-family: "Baloo 2", sans-serif !important;
+    font-size: 26px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: 1px !important;
+    text-align: center !important;
+}
+
+#recompensaBomCafeModal .recompensa-voucher-desconto {
+    width: 100% !important;
+
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+
+    color: #baff45 !important;
+
+    font-family: "Baloo 2", cursive !important;
+    font-size: 54px !important;
+    font-weight: 800 !important;
+    line-height: 1.05 !important;
+    letter-spacing: -1.5px !important;
+    text-align: center !important;
+}
+
+#recompensaBomCafeModal .recompensa-voucher p {
+    width: 100% !important;
+    max-width: 310px !important;
+
+    margin: 0 auto 24px !important;
+    padding: 0 !important;
+
+    color: #bad2d7 !important;
+
+    font-family: "Nunito", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.65 !important;
+    text-align: center !important;
+}
+
+#recompensaBomCafeModal .recompensa-voucher-codigo {
+    width: 100% !important;
+
+    margin: 0 0 24px !important;
+    padding: 14px 12px !important;
+
+    box-sizing: border-box !important;
+
+    border: 1px solid #285360 !important;
+    border-radius: 12px !important;
+
+    background: #031d28 !important;
+    color: #ffffff !important;
+
+    font-family: "Nunito", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    line-height: 1.5 !important;
+
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
+    user-select: all;
+}
+
+#recompensaBomCafeModal #qrCodeBomCafe {
+    display: block !important;
+
+    width: 190px !important;
+    height: 190px !important;
+
+    max-width: calc(100% - 24px) !important;
+
+    margin: 0 auto !important;
+    padding: 12px !important;
+
+    border: none !important;
+    border-radius: 16px !important;
+
+    background: #ffffff !important;
+
+    box-sizing: content-box !important;
+    object-fit: contain !important;
+}
+
+#recompensaBomCafeModal #qrCodeBomCafe[hidden] {
+    display: none !important;
+}
+
+body.recompensa-modal-aberto {
+    overflow: hidden !important;
+}
+
+@keyframes voucherSubirSuave {
+    from {
+        opacity: 0;
+        transform: translateY(65px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes voucherFundoSuave {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* =========================================================
+15. RESPONSIVIDADE E ACESSIBILIDADE
 ========================================================= */
 
 @media (max-width: 600px) {
-
     .tela-recompensas .recompensas-container {
         padding: 0 15px 95px;
     }
 
     .tela-recompensas .recompensas-cabecalho {
+        left: -17px;
         margin-bottom: 28px;
     }
 
@@ -670,388 +926,21 @@ body:has(#telaRecompensas.tela-ativa) .app-conteudo {
     .recompensas-informacao {
         max-width: 100%;
     }
-}
 
-/* =========================================================
-   15. REDUÇÃO DE MOVIMENTO
-========================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .recompensa-card,
-    .recompensa-botao {
-        transition: none;
-    }
-
-}
-
-
-/* =========================================
-   CABEÇALHO MAIS À ESQUERDA
-   SEM MOVER O CARTÃO
-========================================= */
-
-.tela-recompensas .recompensas-cabecalho {
-    position: relative;
-    left: -30px;
-    width: calc(100% + 30px);
-}
-
-/* Ajuste para celulares */
-
-@media (max-width: 600px) {
-    .tela-recompensas .recompensas-cabecalho {
-        left: -17px;
-    }
-}
-
-
-
-/* =========================================================
-   BVENTURE — MODAL DO VOUCHER
-   ========================================================= */
-
-/* SOBREPOSIÇÃO */
-
-#recompensaBomCafeModal {
-    position: fixed !important;
-    inset: 0 !important;
-    z-index: 2147483647 !important;
-
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    width: 100% !important;
-    height: 100dvh !important;
-
-    margin: 0 !important;
-    padding: 20px !important;
-
-    box-sizing: border-box !important;
-    isolation: isolate;
-}
-
-#recompensaBomCafeModal[hidden] {
-    display: none !important;
-}
-
-/* FUNDO ESCURECIDO */
-
-#recompensaBomCafeModal .recompensa-modal-fundo {
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: 0 !important;
-
-    background: rgba(0, 12, 19, 0.86) !important;
-
-    backdrop-filter: blur(9px);
-    -webkit-backdrop-filter: blur(9px);
-}
-
-/* JANELA PRINCIPAL */
-
-#recompensaBomCafeModal .recompensa-modal-janela {
-    position: relative !important;
-    z-index: 1 !important;
-
-    display: block !important;
-
-    width: 100% !important;
-    max-width: 410px !important;
-    max-height: calc(100dvh - 40px) !important;
-
-    margin: auto !important;
-    padding: 28px 26px 30px !important;
-
-    overflow-y: auto !important;
-    overscroll-behavior: contain;
-
-    box-sizing: border-box !important;
-
-    border: 1.5px solid #baff45 !important;
-    border-radius: 26px !important;
-
-    background: linear-gradient(
-        155deg,
-        #0a3c49 0%,
-        #062b37 55%,
-        #041e29 100%
-    ) !important;
-
-    box-shadow:
-        0 28px 90px rgba(0, 0, 0, 0.55),
-        0 0 30px rgba(186, 255, 69, 0.04) !important;
-
-    scrollbar-width: thin;
-    scrollbar-color: #37616b transparent;
-}
-
-/* BOTÃO FECHAR */
-
-#recompensaBomCafeModal .recompensa-modal-fechar {
-    position: absolute !important;
-    top: 16px !important;
-    right: 16px !important;
-    z-index: 5 !important;
-
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    width: 42px !important;
-    height: 42px !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    border: 1px solid #315b66 !important;
-    border-radius: 13px !important;
-
-    background: #082b37 !important;
-    color: #d8eaec !important;
-
-    font-family: Arial, sans-serif !important;
-    font-size: 28px !important;
-    font-weight: 300 !important;
-    line-height: 1 !important;
-
-    cursor: pointer !important;
-
-    transform: none !important;
-
-    transition:
-        background-color 0.25s ease,
-        border-color 0.25s ease,
-        color 0.25s ease !important;
-}
-
-#recompensaBomCafeModal .recompensa-modal-fechar:hover {
-    background: #124451 !important;
-    border-color: #baff45 !important;
-    color: #baff45 !important;
-    transform: none !important;
-}
-
-#recompensaBomCafeModal .recompensa-modal-fechar:focus-visible {
-    outline: 2px solid #baff45 !important;
-    outline-offset: 3px !important;
-}
-
-/* CONTEÚDO DO VOUCHER */
-
-#recompensaBomCafeModal .recompensa-voucher {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-
-    width: 100% !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    border: none !important;
-    border-radius: 0 !important;
-
-    background: transparent !important;
-
-    box-shadow: none !important;
-    box-sizing: border-box !important;
-
-    text-align: center !important;
-}
-
-/* CABEÇALHO */
-
-#recompensaBomCafeModal .recompensa-voucher-topo {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-
-    width: 100% !important;
-    min-height: 42px !important;
-
-    margin: 0 0 26px !important;
-    padding: 0 54px 0 0 !important;
-
-    box-sizing: border-box !important;
-
-    gap: 8px !important;
-
-    color: #b4d0d5 !important;
-
-    font-family: "Nunito", sans-serif !important;
-    font-size: 10px !important;
-    font-weight: 900 !important;
-
-    letter-spacing: 1px !important;
-    text-align: left !important;
-}
-
-#recompensaBomCafeModal .recompensa-voucher-topo strong {
-    color: #ffffff !important;
-
-    font-size: 10px !important;
-    font-weight: 900 !important;
-
-    white-space: nowrap !important;
-}
-
-/* DESCONTO */
-
-#recompensaBomCafeModal .recompensa-voucher-desconto {
-    width: 100% !important;
-
-    margin: 0 0 12px !important;
-    padding: 0 !important;
-
-    color: #baff45 !important;
-
-    font-family: "Baloo 2", cursive !important;
-    font-size: clamp(42px, 10vw, 56px) !important;
-    font-weight: 800 !important;
-    line-height: 1.05 !important;
-
-    letter-spacing: -1.5px !important;
-    text-align: center !important;
-}
-
-/* DESCRIÇÃO */
-
-#recompensaBomCafeModal .recompensa-voucher p {
-    width: 100% !important;
-    max-width: 310px !important;
-
-    margin: 0 auto 24px !important;
-    padding: 0 !important;
-
-    color: #bad2d7 !important;
-
-    font-family: "Nunito", sans-serif !important;
-    font-size: 13px !important;
-    font-weight: 500 !important;
-    line-height: 1.65 !important;
-
-    text-align: center !important;
-}
-
-/* CÓDIGO INDIVIDUAL */
-
-#recompensaBomCafeModal .recompensa-voucher-codigo {
-    width: 100% !important;
-
-    margin: 0 0 24px !important;
-    padding: 14px 12px !important;
-
-    box-sizing: border-box !important;
-
-    border: 1px solid #285360 !important;
-    border-radius: 12px !important;
-
-    background: #031d28 !important;
-    color: #ffffff !important;
-
-    font-family: "Nunito", sans-serif !important;
-    font-size: 12px !important;
-    font-weight: 900 !important;
-    line-height: 1.5 !important;
-
-    text-align: center !important;
-    overflow-wrap: anywhere !important;
-    user-select: all;
-}
-
-/* QR CODE */
-
-#recompensaBomCafeModal #qrCodeBomCafe {
-    display: block !important;
-
-    width: 190px !important;
-    height: 190px !important;
-
-    max-width: calc(100% - 24px) !important;
-
-    margin: 0 auto !important;
-    padding: 12px !important;
-
-    border: none !important;
-    border-radius: 16px !important;
-
-    background: #ffffff !important;
-
-    box-sizing: content-box !important;
-    object-fit: contain !important;
-}
-
-#recompensaBomCafeModal #qrCodeBomCafe[hidden] {
-    display: none !important;
-}
-
-/* ANIMAÇÃO DE ENTRADA */
-
-#recompensaBomCafeModal:not([hidden])
-.recompensa-modal-janela {
-    animation: bventureVoucherEntrada 0.65s
-        cubic-bezier(0.22, 1, 0.36, 1)
-        both !important;
-}
-
-@keyframes bventureVoucherEntrada {
-    0% {
-        opacity: 0;
-        transform: translate3d(0, 85px, 0) scale(0.96);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-}
-
-/* ANIMAÇÃO DO FUNDO */
-
-#recompensaBomCafeModal:not([hidden])
-.recompensa-modal-fundo {
-    animation: bventureFundoEntrada 0.4s ease both !important;
-}
-
-@keyframes bventureFundoEntrada {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-/* BLOQUEAR ROLAGEM DA PÁGINA */
-
-body.recompensa-modal-aberto {
-    overflow: hidden !important;
-}
-
-/* ADAPTAÇÃO PARA CELULARES */
-
-@media (max-width: 480px) {
-
-    #recompensaBomCafeModal {
-        padding: 14px !important;
+    #recompensaBomCafeModal:not([hidden]) {
+        padding: 12px !important;
     }
 
     #recompensaBomCafeModal .recompensa-modal-janela {
         max-width: 390px !important;
-        max-height: calc(100dvh - 28px) !important;
-
+        max-height: calc(100dvh - 24px) !important;
         padding: 22px 18px 26px !important;
-
         border-radius: 23px !important;
     }
 
     #recompensaBomCafeModal .recompensa-modal-fechar {
         top: 14px !important;
         right: 14px !important;
-
         width: 40px !important;
         height: 40px !important;
     }
@@ -1059,7 +948,6 @@ body.recompensa-modal-aberto {
     #recompensaBomCafeModal .recompensa-voucher-topo {
         margin-bottom: 24px !important;
         padding-right: 48px !important;
-
         font-size: 9px !important;
     }
 
@@ -1085,10 +973,7 @@ body.recompensa-modal-aberto {
     }
 }
 
-/* TELAS MUITO PEQUENAS */
-
 @media (max-height: 650px) {
-
     #recompensaBomCafeModal .recompensa-modal-janela {
         padding-top: 18px !important;
         padding-bottom: 18px !important;
@@ -1107,564 +992,248 @@ body.recompensa-modal-aberto {
     }
 }
 
-/* ACESSIBILIDADE */
-
 @media (prefers-reduced-motion: reduce) {
-
-    #recompensaBomCafeModal:not([hidden])
-    .recompensa-modal-janela,
-
-    #recompensaBomCafeModal:not([hidden])
-    .recompensa-modal-fundo {
-        animation: none !important;
-    }
-}
-
-
-/* =====================================================
-   BVENTURE — CORREÇÃO DO MODAL DE RECOMPENSAS
-   ===================================================== */
-
-/* O modal deve ficar oculto até ser aberto pelo JS */
-
-#recompensaBomCafeModal[hidden] {
-    display: none !important;
-}
-
-/* Modal ocupando a tela inteira */
-
-#recompensaBomCafeModal:not([hidden]) {
-    position: fixed !important;
-    inset: 0 !important;
-    z-index: 2147483647 !important;
-
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    width: 100% !important;
-    height: 100dvh !important;
-
-    margin: 0 !important;
-    padding: 16px !important;
-
-    background: transparent !important;
-
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-}
-
-/* Fundo escuro atrás do voucher */
-
-#recompensaBomCafeModal .recompensa-modal-fundo {
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: 0 !important;
-
-    width: 100% !important;
-    height: 100% !important;
-
-    background: rgba(0, 10, 17, 0.9) !important;
-
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-}
-
-/* Janela centralizada */
-
-#recompensaBomCafeModal .recompensa-modal-janela {
-    position: relative !important;
-    z-index: 1 !important;
-
-    display: block !important;
-
-    width: 100% !important;
-    max-width: 420px !important;
-    max-height: calc(100dvh - 32px) !important;
-
-    margin: auto !important;
-    padding: 52px 16px 16px !important;
-
-    overflow-y: auto !important;
-    overscroll-behavior: contain;
-
-    border: 1px solid #285663 !important;
-    border-radius: 22px !important;
-
-    background: linear-gradient(
-        145deg,
-        #073e4d,
-        #031923
-    ) !important;
-
-    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.7) !important;
-
-    box-sizing: border-box !important;
-}
-
-/* Botão X */
-
-#recompensaBomCafeModal .recompensa-modal-fechar {
-    position: absolute !important;
-    top: 10px !important;
-    right: 10px !important;
-    z-index: 2 !important;
-
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    width: 36px !important;
-    height: 36px !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    border: none !important;
-    border-radius: 50% !important;
-
-    background: #baff45 !important;
-    color: #031923 !important;
-
-    font-size: 26px !important;
-    line-height: 1 !important;
-
-    cursor: pointer !important;
-}
-
-/* Voucher dentro da janela */
-
-#recompensaBomCafeModal .recompensa-voucher {
-    display: block !important;
-
-    width: 100% !important;
-
-    margin: 0 !important;
-    padding: 20px 16px !important;
-
-    border: 1px dashed #baff45 !important;
-    border-radius: 18px !important;
-
-    background: #092b36 !important;
-
-    box-sizing: border-box !important;
-    text-align: center !important;
-}
-
-/* QR Code */
-
-#recompensaBomCafeModal #qrCodeBomCafe {
-    display: block;
-
-    width: 180px !important;
-    height: 180px !important;
-
-    max-width: 100% !important;
-
-    margin: 18px auto !important;
-    padding: 8px !important;
-
-    border-radius: 12px !important;
-
-    background: #ffffff !important;
-    box-sizing: content-box !important;
-}
-
-/* Impedir rolagem do fundo */
-
-body.recompensa-modal-aberto {
-    overflow: hidden !important;
-}
-
-/* Ajuste para celular */
-
-@media (max-width: 600px) {
-    #recompensaBomCafeModal:not([hidden]) {
-        padding: 12px !important;
+    .recompensa-card,
+    .recompensa-botao {
+        transition: none;
     }
 
-    #recompensaBomCafeModal .recompensa-modal-janela {
-        max-height: calc(100dvh - 24px) !important;
-        padding: 50px 12px 12px !important;
-    }
-
-    #recompensaBomCafeModal .recompensa-voucher {
-        padding: 18px 12px !important;
-    }
-
-    #recompensaBomCafeModal #qrCodeBomCafe {
-        width: 170px !important;
-        height: 170px !important;
-    }
-}
-
-
-
-/* ============================================
-   BVENTURE — VISUAL FINAL DO POP-UP
-   ============================================ */
-
-/* Borda verde ao redor da janela */
-
-#recompensaBomCafeModal .recompensa-modal-janela {
-    border: 2px solid #baff45 !important;
-    border-radius: 28px !important;
-
-    background: linear-gradient(
-        145deg,
-        #073e4d 0%,
-        #031923 100%
-    ) !important;
-
-    box-shadow:
-        0 25px 80px rgba(0, 0, 0, 0.65),
-        0 0 30px rgba(186, 255, 69, 0.08) !important;
-
-    animation:
-        bventureVoucherSubir 0.55s
-        cubic-bezier(0.22, 1, 0.36, 1)
-        both !important;
-}
-
-/* Botão X igual à referência */
-
-#recompensaBomCafeModal .recompensa-modal-fechar {
-    position: absolute !important;
-    top: 14px !important;
-    right: 14px !important;
-
-    width: 52px !important;
-    height: 52px !important;
-
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    border: 1px solid #285663 !important;
-    border-radius: 17px !important;
-
-    background: #062b39 !important;
-    color: #d5edf0 !important;
-
-    font-size: 32px !important;
-    font-weight: 300 !important;
-    line-height: 1 !important;
-
-    cursor: pointer !important;
-
-    transform: none !important;
-
-    transition:
-        background 0.25s ease,
-        border-color 0.25s ease,
-        color 0.25s ease !important;
-}
-
-#recompensaBomCafeModal .recompensa-modal-fechar:hover {
-    background: #104251 !important;
-    border-color: #baff45 !important;
-    color: #baff45 !important;
-    transform: none !important;
-}
-
-/* Entrada suave de baixo para cima */
-
-@keyframes bventureVoucherSubir {
-    0% {
-        opacity: 0;
-        transform: translateY(75px) scale(0.96);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* Fundo surgindo suavemente */
-
-#recompensaBomCafeModal:not([hidden])
-.recompensa-modal-fundo {
-    animation: bventureFundoEntrar 0.4s ease both;
-}
-
-@keyframes bventureFundoEntrar {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-/* Respeitar preferência por menos animações */
-
-@media (prefers-reduced-motion: reduce) {
     #recompensaBomCafeModal .recompensa-modal-janela,
     #recompensaBomCafeModal .recompensa-modal-fundo {
         animation: none !important;
     }
 }
 
+/* =========================================================
+16. MODO CLARO (html[data-tema="claro"])
+========================================================= */
 
-/* ==========================================
-   BVENTURE — AJUSTE FINAL DO POP-UP
-   ========================================== */
+html[data-tema="claro"] body:has(.tela-recompensas.tela-ativa),
+html[data-tema="claro"] body:has(#telaRecompensas.tela-ativa) {
+    background-color: var(--azul-quase-preto);
 
-/* Remover a borda interna do voucher */
-
-#recompensaBomCafeModal .recompensa-voucher {
-    border: none !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    padding: 12px 0 0 !important;
+    background-image:
+        linear-gradient(
+            rgba(238, 245, 247, 0.72),
+            rgba(238, 245, 247, 0.82)
+        ),
+        url("../imagens-webp/fundoprincipalclaro.webp");
 }
 
-/* Manter somente a borda externa verde */
-
-#recompensaBomCafeModal .recompensa-modal-janela {
-    border: 2px solid #baff45 !important;
-    border-radius: 28px !important;
-
-    animation: none !important;
+html[data-tema="claro"] .tela-recompensas {
+    color: var(--branco);
 }
 
-/* Animação executada ao abrir o modal */
-
-#recompensaBomCafeModal:not([hidden])
-.recompensa-modal-janela {
-    animation: bventureEntradaVoucher 0.7s
-        cubic-bezier(0.22, 1, 0.36, 1)
-        both !important;
+html[data-tema="claro"] .tela-recompensas .recompensas-etiqueta {
+    color: var(--verde-limao);
 }
 
-/* Movimento suave de baixo para cima */
-
-@keyframes bventureEntradaVoucher {
-    0% {
-        opacity: 0;
-        transform: translateY(110px) scale(0.94);
-    }
-
-    60% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+html[data-tema="claro"] .tela-recompensas .recompensas-cabecalho h1 {
+    color: var(--branco);
 }
 
-/* Fundo escurecendo suavemente */
-
-#recompensaBomCafeModal:not([hidden])
-.recompensa-modal-fundo {
-    animation: bventureEntradaFundo 0.5s ease both !important;
+html[data-tema="claro"] .tela-recompensas .recompensas-descricao {
+    color: var(--branco-azulado);
 }
 
-@keyframes bventureEntradaFundo {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
+html[data-tema="claro"] .recompensa-card {
+    border: 1px solid rgba(7, 38, 51, 0.14);
+    background: #ffffff;
+    box-shadow:
+        0 8px 0 rgba(7, 38, 51, 0.12),
+        0 14px 24px rgba(7, 38, 51, 0.10);
 }
 
-/* Respeitar configuração de movimento reduzido */
-
-@media (prefers-reduced-motion: reduce) {
-    #recompensaBomCafeModal:not([hidden])
-    .recompensa-modal-janela,
-    #recompensaBomCafeModal:not([hidden])
-    .recompensa-modal-fundo {
-        animation: none !important;
-    }
+html[data-tema="claro"] .recompensa-card:hover {
+    border-color: var(--verde);
 }
 
-
-
-/* CENTRALIZAR CABEÇALHO DO VOUCHER */
-
-#recompensaBomCafeModal .recompensa-voucher-topo {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    width: 100% !important;
-    min-height: auto !important;
-
-    margin: 30px 0 20px !important;
-    padding: 0 !important;
-
-    gap: 6px !important;
-    text-align: center !important;
+html[data-tema="claro"] .recompensa-card-destaque {
+    background:
+        radial-gradient(
+            circle at 85% 25%,
+            rgba(75, 158, 0, 0.14),
+            transparent 48%
+        ),
+        linear-gradient(
+            135deg,
+            #e8f3f6,
+            #d7e9ee
+        );
 }
 
-#recompensaBomCafeModal .recompensa-voucher-topo span {
-    color: #b4d0d5 !important;
-    font-size: 11px !important;
-    letter-spacing: 1.5px !important;
-    text-align: center !important;
+html[data-tema="claro"] .recompensa-parceiro {
+    border-color: rgba(75, 158, 0, 0.35);
+    background: rgba(255, 255, 255, 0.75);
+    color: var(--verde-limao);
 }
 
-#recompensaBomCafeModal .recompensa-voucher-topo strong {
-    color: #ffffff !important;
-    font-size: 16px !important;
-    font-weight: 900 !important;
-    letter-spacing: 1px !important;
-    text-align: center !important;
+html[data-tema="claro"] .recompensa-desconto strong {
+    color: var(--verde-limao);
 }
 
-
-/* ==========================================
-   BVENTURE — AJUSTE DO CABEÇALHO
-   ========================================== */
-
-/* Cabeçalho mais próximo do topo */
-
-#recompensaBomCafeModal .recompensa-voucher-topo {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    min-height: 0 !important;
-    width: 100% !important;
-
-    margin: 0 0 8px !important;
-    padding: 0 !important;
-
-    gap: 18px !important;
-    text-align: center !important;
+html[data-tema="claro"] .recompensa-desconto span {
+    color: #072633;
 }
 
-/* SEU VOUCHER BVENTURE */
-
-#recompensaBomCafeModal .recompensa-voucher-topo span {
-    font-size: 11px !important;
-    letter-spacing: 1.5px !important;
-    color: #b4d0d5 !important;
+html[data-tema="claro"] .recompensa-estabelecimento span {
+    color: var(--branco-azulado);
 }
 
-/* BOM CAFÉ */
-
-#recompensaBomCafeModal .recompensa-voucher-topo strong {
-    font-size: 23px !important;
-    font-weight: 900 !important;
-    letter-spacing: 1px !important;
-    color: #ffffff !important;
+html[data-tema="claro"] .recompensa-estabelecimento h2 {
+    color: #072633;
 }
 
-/* Aproximar BOM CAFÉ do desconto */
-
-#recompensaBomCafeModal .recompensa-voucher-desconto {
-    margin-top: 0 !important;
-    margin-bottom: 12px !important;
+html[data-tema="claro"] .recompensa-status {
+    background: #e3eef2;
+    color: #072633;
 }
 
-
-/* ==========================================
-   BVENTURE — VOUCHER
-   TRANSIÇÃO NO ESTILO DO PERFIL
-   ========================================== */
-
-/* Animação da janela */
-
-#recompensaBomCafeModal .recompensa-modal-janela {
-    animation: none !important;
-    transform-origin: center bottom;
+html[data-tema="claro"] .recompensa-status[data-status="disponivel"],
+html[data-tema="claro"] .recompensa-status[data-status="resgatado"] {
+    background: rgba(75, 158, 0, 0.14);
+    color: var(--verde-limao);
 }
 
-/* Animação quando o modal abre */
-
-#recompensaBomCafeModal .recompensa-modal-janela.voucher-entrando {
-    animation: voucherSubirSuave 0.55s
-        cubic-bezier(0.22, 1, 0.36, 1)
-        both !important;
+html[data-tema="claro"] .recompensa-status[data-status="emitido"] {
+    background: rgba(0, 143, 163, 0.14);
+    color: var(--azul-ciano);
 }
 
-@keyframes voucherSubirSuave {
-    from {
-        opacity: 0;
-        transform: translateY(65px) scale(0.97);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+html[data-tema="claro"] .recompensa-categoria {
+    color: var(--branco-azulado);
 }
 
-/* Fundo com aparecimento gradual */
-
-#recompensaBomCafeModal .recompensa-modal-fundo {
-    animation: none !important;
+html[data-tema="claro"] .recompensa-card-conteudo h3 {
+    color: #072633;
 }
 
-#recompensaBomCafeModal:not([hidden]) .recompensa-modal-fundo {
-    animation: voucherFundoSuave 0.35s ease both !important;
+html[data-tema="claro"] .recompensa-texto {
+    color: var(--branco-azulado);
 }
 
-@keyframes voucherFundoSuave {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
+html[data-tema="claro"] .recompensa-requisito {
+    border-color: rgba(7, 38, 51, 0.14);
+    background: #f2f8fa;
 }
 
-/* ==========================================
-   ORGANIZAÇÃO DO CABEÇALHO
-   ========================================== */
-
-#recompensaBomCafeModal .recompensa-voucher-topo {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-
-    gap: 8px !important;
-
-    margin: 0 0 2px !important;
-    padding: 0 !important;
-
-    min-height: 0 !important;
+html[data-tema="claro"] .recompensa-requisito-icone {
+    background: rgba(75, 158, 0, 0.14);
+    color: var(--verde-limao);
 }
 
-/* SEU VOUCHER BVENTURE */
-
-#recompensaBomCafeModal .recompensa-voucher-topo span {
-    margin-bottom: 12px !important;
-
-    font-size: 11px !important;
-    font-weight: 900 !important;
-    letter-spacing: 1.5px !important;
+html[data-tema="claro"] .recompensa-requisito strong {
+    color: #072633;
 }
 
-/* BOM CAFÉ */
-
-#recompensaBomCafeModal .recompensa-voucher-topo strong {
-    font-family: "Baloo 2", sans-serif !important;
-    font-size: 26px !important;
-    font-weight: 800 !important;
-    line-height: 1 !important;
+html[data-tema="claro"] .recompensa-requisito p {
+    color: var(--branco-azulado);
 }
 
-/* 15% OFF */
-
-#recompensaBomCafeModal .recompensa-voucher-desconto {
-    margin: 0 0 16px !important;
-    font-size: 54px !important;
+html[data-tema="claro"] .recompensa-botao {
+    background: var(--gradiente-verde);
+    color: #031923;
+    box-shadow: 0 4px 0 rgba(60, 153, 30, 0.25);
 }
 
-/* Espaço para o botão X */
+html[data-tema="claro"] .recompensa-botao:not(:disabled):hover {
+    filter: brightness(1.04);
+}
 
-#recompensaBomCafeModal .recompensa-modal-janela {
-    padding-top: 30px !important;
+html[data-tema="claro"] .recompensa-botao:disabled {
+    background: #d7e3e7;
+    color: #5c7680;
+}
+
+html[data-tema="claro"] .recompensa-feedback {
+    color: #072633;
+}
+
+html[data-tema="claro"] .recompensa-voucher {
+    border-color: var(--verde);
+    background: #f4f9fb;
+}
+
+html[data-tema="claro"] .recompensa-voucher-topo {
+    color: var(--branco-azulado);
+}
+
+html[data-tema="claro"] .recompensa-voucher-topo strong {
+    color: #072633;
+}
+
+html[data-tema="claro"] .recompensa-voucher-desconto {
+    color: var(--verde-limao);
+}
+
+html[data-tema="claro"] .recompensa-voucher p {
+    color: var(--branco-azulado);
+}
+
+html[data-tema="claro"] .recompensa-voucher-codigo {
+    background: #e3eef2;
+    color: #072633;
+}
+
+html[data-tema="claro"] .recompensas-informacao {
+    border-color: rgba(7, 38, 51, 0.14);
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 5px 0 rgba(7, 38, 51, 0.08);
+}
+
+html[data-tema="claro"] .recompensas-informacao-icone {
+    color: var(--verde-limao);
+}
+
+html[data-tema="claro"] .recompensas-informacao p {
+    color: var(--branco-azulado);
+}
+
+html[data-tema="claro"] #recompensaBomCafeModal .recompensa-modal-fundo {
+    background: rgba(7, 38, 51, 0.48) !important;
+}
+
+html[data-tema="claro"] #recompensaBomCafeModal .recompensa-modal-janela {
+    border: 2px solid var(--verde) !important;
+    background: linear-gradient(
+        145deg,
+        #ffffff 0%,
+        #eaf4f7 100%
+    ) !important;
+    box-shadow:
+        0 20px 50px rgba(7, 38, 51, 0.22) !important;
+}
+
+html[data-tema="claro"] #recompensaBomCafeModal .recompensa-modal-fechar {
+    border: 1px solid rgba(7, 38, 51, 0.16) !important;
+    background: #eef5f7 !important;
+    color: #072633 !important;
+}
+
+html[data-tema="claro"] #recompensaBomCafeModal .recompensa-modal-fechar:hover {
+    background: #dcebf0 !important;
+    border-color: var(--verde) !important;
+    color: var(--verde-limao) !important;
+}
+
+html[data-tema="claro"] #recompensaBomCafeModal .recompensa-voucher-topo span {
+    color: var(--branco-azulado) !important;
+}
+
+html[data-tema="claro"] #recompensaBomCafeModal .recompensa-voucher-topo strong {
+    color: #072633 !important;
+}
+
+html[data-tema="claro"] #recompensaBomCafeModal .recompensa-voucher-desconto {
+    color: var(--verde-limao) !important;
+}
+
+html[data-tema="claro"] #recompensaBomCafeModal .recompensa-voucher p {
+    color: var(--branco-azulado) !important;
+}
+
+html[data-tema="claro"] #recompensaBomCafeModal .recompensa-voucher-codigo {
+    border-color: rgba(7, 38, 51, 0.14) !important;
+    background: #e3eef2 !important;
+    color: #072633 !important;
 }

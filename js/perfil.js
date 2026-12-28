@@ -1338,6 +1338,13 @@ async function carregarPerfil() {
     const jogador =
         obterJogador();
 
+    /* BANNER DO TOPO */
+
+
+    aplicarBannerPerfil(
+        obterBannerSalvo()
+    );
+
 
     /* NOME */
 
@@ -1530,6 +1537,19 @@ function existeModalAberto() {
             ) ||
 
         sobreModal
+            ?.classList
+            .contains(
+                "aberto"
+            ) ||
+
+        sobreModal
+            ?.classList
+            .contains(
+                "aberto"
+            ) ||
+
+
+        modalBannerPerfil
             ?.classList
             .contains(
                 "aberto"
@@ -3402,9 +3422,470 @@ document.addEventListener(
 
         }
 
+        if (
+            modalBannerPerfil
+                ?.classList
+                .contains(
+                    "aberto"
+                )
+        ) {
+
+
+            fecharSeletorBannerPerfil();
+
+
+            return;
+
+
+        }
+
     }
 );
 
+
+/* =========================================================
+   BANNER DO PERFIL (FUNDOPERFIL 1 A 7)
+========================================================= */
+
+const BANNER_STORAGE_KEY =
+    "bventureBannerPerfil";
+
+const TOTAL_BANNERS_PERFIL =
+    7;
+
+const BANNER_PREFIXO_CAMINHO =
+    "../imagens-webp/banners/fundoperfil";
+
+const BANNER_EXTENSAO =
+    ".webp"; // Altere para ".jpg" ou ".png" se as imagens usarem outra extensão
+
+const botaoEditarCapa =
+    document.getElementById(
+        "botaoEditarCapa"
+    );
+
+const modalBannerPerfil =
+    document.getElementById(
+        "modalBannerPerfil"
+    );
+
+const fecharModalBannerPerfil =
+    document.getElementById(
+        "fecharModalBannerPerfil"
+    );
+
+const listaBannersPerfil =
+    document.getElementById(
+        "listaBannersPerfil"
+    );
+
+const perfilCapaBg =
+    document.getElementById(
+        "perfilCapaBg"
+    );
+
+let bannerPendente =
+    null;
+
+function normalizarNumeroBanner(
+    valor
+) {
+
+    const numero =
+        Number(
+            valor
+        );
+
+    if (
+        !Number.isInteger(
+            numero
+        ) ||
+        numero < 1 ||
+        numero > TOTAL_BANNERS_PERFIL
+    ) {
+
+        return 1;
+
+    }
+
+    return numero;
+
+}
+
+function obterCaminhoBannerPerfil(
+    numero
+) {
+
+    const bannerValido =
+        normalizarNumeroBanner(
+            numero
+        );
+
+    return `${BANNER_PREFIXO_CAMINHO}${bannerValido}${BANNER_EXTENSAO}`;
+
+}
+
+function obterBannerSalvo() {
+
+    const jogador =
+        obterJogador();
+
+    const salvoStorage =
+        localStorage.getItem(
+            BANNER_STORAGE_KEY
+        );
+
+    if (
+        salvoStorage !== null
+    ) {
+
+        const numeroValido =
+            normalizarNumeroBanner(
+                salvoStorage
+            );
+
+        localStorage.setItem(
+            BANNER_STORAGE_KEY,
+            String(
+                numeroValido
+            )
+        );
+
+        return numeroValido;
+
+    }
+
+    if (
+        jogador.bannerPerfil !== undefined
+    ) {
+
+        const numeroJogador =
+            normalizarNumeroBanner(
+                jogador.bannerPerfil
+            );
+
+        localStorage.setItem(
+            BANNER_STORAGE_KEY,
+            String(
+                numeroJogador
+            )
+        );
+
+        return numeroJogador;
+
+    }
+
+    // Início padrão do jogo: fundoperfil1
+    localStorage.setItem(
+        BANNER_STORAGE_KEY,
+        "1"
+    );
+
+    return 1;
+
+}
+
+function aplicarBannerPerfil(
+    numero
+) {
+
+    const bannerValido =
+        normalizarNumeroBanner(
+            numero
+        );
+
+    if (
+        perfilCapaBg
+    ) {
+
+        perfilCapaBg.style.setProperty(
+            "--perfil-capa-imagem",
+            `url("${obterCaminhoBannerPerfil(bannerValido)}")`
+        );
+
+    }
+
+}
+
+function salvarBannerPerfil(
+    numero
+) {
+
+    const bannerValido =
+        normalizarNumeroBanner(
+            numero
+        );
+
+    localStorage.setItem(
+        BANNER_STORAGE_KEY,
+        String(
+            bannerValido
+        )
+    );
+
+    const jogador =
+        obterJogador();
+
+    jogador.bannerPerfil =
+        bannerValido;
+
+    salvarJogador(
+        jogador
+    );
+
+    aplicarBannerPerfil(
+        bannerValido
+    );
+
+}
+
+function renderizarOpcoesBannerPerfil(
+    bannerSelecionado
+) {
+
+    if (
+        !listaBannersPerfil
+    ) {
+
+        return;
+
+    }
+
+    const ativo =
+        normalizarNumeroBanner(
+            bannerSelecionado
+        );
+
+    listaBannersPerfil.innerHTML =
+        "";
+
+    for (
+        let i = 1;
+        i <= TOTAL_BANNERS_PERFIL;
+        i++
+    ) {
+
+        const botao =
+            document.createElement(
+                "button"
+            );
+
+        botao.type =
+            "button";
+
+        botao.className =
+            "bv-banner-opcao" +
+            (i === ativo
+                ? " selecionado"
+                : "");
+
+        botao.setAttribute(
+            "aria-label",
+            `Escolher fundoperfil${i}`
+        );
+
+        botao.setAttribute(
+            "aria-pressed",
+            i === ativo
+                ? "true"
+                : "false"
+        );
+
+        const img =
+            document.createElement(
+                "img"
+            );
+
+        img.src =
+            obterCaminhoBannerPerfil(
+                i
+            );
+
+        img.alt =
+            `Banner fundoperfil${i}`;
+
+        const etiqueta =
+            document.createElement(
+                "span"
+            );
+
+        etiqueta.textContent =
+            `Fundo ${i}`;
+
+        botao.appendChild(
+            img
+        );
+
+        botao.appendChild(
+            etiqueta
+        );
+
+        botao.addEventListener(
+            "click",
+            () => {
+
+                bannerPendente =
+                    i;
+
+                salvarBannerPerfil(
+                    bannerPendente
+                );
+
+                renderizarOpcoesBannerPerfil(
+                    bannerPendente
+                );
+
+                fecharSeletorBannerPerfil();
+
+            }
+        );
+
+        listaBannersPerfil.appendChild(
+            botao
+        );
+
+    }
+
+}
+
+function abrirSeletorBannerPerfil() {
+
+    if (
+        !modalBannerPerfil
+    ) {
+
+        console.warn(
+            "Popup de banner do perfil não encontrado."
+        );
+
+        return;
+
+    }
+
+    bannerPendente =
+        obterBannerSalvo();
+
+    renderizarOpcoesBannerPerfil(
+        bannerPendente
+    );
+
+    modalBannerPerfil
+        .classList
+        .add(
+            "aberto"
+        );
+
+    modalBannerPerfil.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    animarEntradaPopup(
+        modalBannerPerfil
+    );
+
+    bloquearScrollApp();
+
+    setTimeout(
+        () => {
+
+            fecharModalBannerPerfil
+                ?.focus();
+
+        },
+        100
+    );
+
+}
+
+function fecharSeletorBannerPerfil() {
+
+    if (
+        !modalBannerPerfil
+    ) {
+
+        return;
+
+    }
+
+    limparAnimacaoPopup(
+        modalBannerPerfil
+    );
+
+    modalBannerPerfil
+        .classList
+        .remove(
+            "aberto"
+        );
+
+    modalBannerPerfil.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    bannerPendente =
+        null;
+
+    atualizarBloqueioApp();
+
+    botaoEditarCapa
+        ?.focus();
+
+}
+
+if (
+    botaoEditarCapa
+) {
+
+    botaoEditarCapa.addEventListener(
+        "click",
+        () => {
+
+            abrirSeletorBannerPerfil();
+
+        }
+    );
+
+}
+
+if (
+    fecharModalBannerPerfil
+) {
+
+    fecharModalBannerPerfil.addEventListener(
+        "click",
+        () => {
+
+            fecharSeletorBannerPerfil();
+
+        }
+    );
+
+}
+
+if (
+    modalBannerPerfil
+) {
+
+    modalBannerPerfil.addEventListener(
+        "click",
+        (
+            evento
+        ) => {
+
+            if (
+                evento.target ===
+                modalBannerPerfil
+            ) {
+
+                fecharSeletorBannerPerfil();
+
+            }
+
+        }
+    );
+
+}
 
 /* =========================================================
    INICIAR PERFIL
@@ -3417,6 +3898,25 @@ document.addEventListener(
         carregarPerfil();
 
         atualizarIdiomaSelecionado();
+
+    }
+);
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+
+        aplicarBannerPerfil(
+            obterBannerSalvo()
+        );
+
+
+        carregarPerfil();
+
+
+        atualizarIdiomaSelecionado();
+
 
     }
 );

@@ -35,10 +35,42 @@
 
 
 /* =========================================================
+   MODO CLARO — VARIÁVEIS
+========================================================= */
+
+html[data-tema="claro"] {
+    --me-fundo: #EEF5F7;
+    --me-fundo-2: #FFFFFF;
+    --me-fundo-3: #DCEAEF;
+
+    --me-verde: #2F7D12;
+    --me-verde-2: #3C991E;
+
+    --me-ciano: #008FA3;
+    --me-turquesa: #157570;
+
+    --me-amarelo: #9A6B00;
+
+    --me-branco: #072633;
+    --me-cinza: #3B5B68;
+
+    --me-vermelho: #C92A3A;
+
+    --me-borda:
+        rgba(7, 38, 51, 0.14);
+
+    --me-sombra:
+        0 18px 46px rgba(7, 38, 51, 0.12);
+}
+
+
+/* =========================================================
    RESET LOCAL
 ========================================================= */
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
@@ -74,6 +106,22 @@ body {
         sans-serif;
 
     overflow-x: hidden;
+}
+
+
+html[data-tema="claro"] body {
+    background:
+        radial-gradient(
+            circle at 50% -10%,
+            rgba(60, 153, 30, 0.12),
+            transparent 42%
+        ),
+        linear-gradient(
+            180deg,
+            #F4F9F7 0%,
+            #EEF5F7 55%,
+            #E5EFEF 100%
+        );
 }
 
 
@@ -157,6 +205,15 @@ button {
 }
 
 
+html[data-tema="claro"] .missao-extra-topo {
+    background:
+        rgba(255, 255, 255, 0.92);
+
+    border-bottom-color:
+        rgba(7, 38, 51, 0.12);
+}
+
+
 /* =========================================================
    VOLTAR
 ========================================================= */
@@ -217,6 +274,24 @@ button {
 }
 
 
+html[data-tema="claro"] .missao-extra-voltar {
+    background:
+        rgba(60, 153, 30, 0.10);
+
+    border-color:
+        rgba(60, 153, 30, 0.28);
+
+    color:
+        #072633;
+}
+
+
+html[data-tema="claro"] .missao-extra-voltar:hover {
+    background:
+        rgba(60, 153, 30, 0.16);
+}
+
+
 /* =========================================================
    TÍTULO DO TOPO
 ========================================================= */
@@ -267,6 +342,12 @@ button {
 
     color:
         var(--me-branco);
+}
+
+
+html[data-tema="claro"] .missao-extra-topo-texto strong {
+    color:
+        #2F7D12;
 }
 
 
@@ -329,6 +410,18 @@ button {
 }
 
 
+html[data-tema="claro"] .missao-extra-xp {
+    background:
+        #EAF7E3;
+
+    border-color:
+        rgba(60, 153, 30, 0.35);
+
+    color:
+        #2F7D12;
+}
+
+
 /* =========================================================
    CONTEÚDO
 ========================================================= */
@@ -388,6 +481,15 @@ button {
 }
 
 
+html[data-tema="claro"] .missao-extra-local-icone {
+    background:
+        linear-gradient(135deg, #6FDC43, #3C991E);
+
+    color:
+        #072633;
+}
+
+
 .missao-extra-local-icone svg {
     width: 24px;
     height: 24px;
@@ -439,6 +541,12 @@ button {
 }
 
 
+html[data-tema="claro"] .missao-extra-local-texto h1 {
+    color:
+        #2F7D12;
+}
+
+
 /* =========================================================
    CARD PRINCIPAL
 ========================================================= */
@@ -472,6 +580,20 @@ button {
 }
 
 
+html[data-tema="claro"] .missao-extra-card {
+    background:
+        linear-gradient(
+            160deg,
+            #FFFFFF,
+            #EEF7F5
+        );
+
+    border:
+        2px solid
+        #3C991E;
+}
+
+
 .missao-extra-card::before {
     content: "";
 
@@ -490,6 +612,12 @@ button {
         rgba(186, 255, 69, 0.07);
 
     pointer-events: none;
+}
+
+
+html[data-tema="claro"] .missao-extra-card::before {
+    background:
+        rgba(60, 153, 30, 0.09);
 }
 
 
@@ -538,6 +666,18 @@ button {
 
     color:
         var(--me-verde);
+}
+
+
+html[data-tema="claro"] .missao-extra-tag {
+    background:
+        #EAF7E3;
+
+    border-color:
+        rgba(60, 153, 30, 0.35);
+
+    color:
+        #2F7D12;
 }
 
 
@@ -591,6 +731,12 @@ button {
 }
 
 
+html[data-tema="claro"] .missao-extra-card > h2 {
+    color:
+        #2F7D12;
+}
+
+
 /* =========================================================
    INSTRUÇÃO
 ========================================================= */
@@ -617,6 +763,12 @@ button {
 
     color:
         var(--me-cinza);
+}
+
+
+html[data-tema="claro"] .missao-extra-instrucao {
+    color:
+        #072633;
 }
 
 
@@ -661,9 +813,24 @@ button {
 }
 
 
+html[data-tema="claro"] .missao-foto-area {
+    background:
+        #F5FAF8;
+
+    border-color:
+        rgba(60, 153, 30, 0.45);
+}
+
+
 .missao-foto-area:hover {
     border-color:
         rgba(186, 255, 69, 0.6);
+}
+
+
+html[data-tema="claro"] .missao-foto-area:hover {
+    border-color:
+        #2F7D12;
 }
 
 
@@ -713,6 +880,15 @@ button {
 }
 
 
+html[data-tema="claro"] .missao-foto-icone {
+    background:
+        rgba(60, 153, 30, 0.14);
+
+    color:
+        #2F7D12;
+}
+
+
 .missao-foto-icone svg {
     width: 32px;
     height: 32px;
@@ -744,6 +920,12 @@ button {
 }
 
 
+html[data-tema="claro"] .missao-foto-vazia strong {
+    color:
+        #2F7D12;
+}
+
+
 .missao-foto-vazia p {
     max-width:
         280px;
@@ -762,6 +944,12 @@ button {
 
     color:
         var(--me-cinza);
+}
+
+
+html[data-tema="claro"] .missao-foto-vazia p {
+    color:
+        #072633;
 }
 
 
@@ -830,6 +1018,12 @@ button {
 }
 
 
+html[data-tema="claro"] .missao-analisando {
+    background:
+        rgba(255, 255, 255, 0.94);
+}
+
+
 .missao-analisando[hidden] {
     display: none !important;
 }
@@ -856,6 +1050,15 @@ button {
         missaoCarregando
         0.8s linear
         infinite;
+}
+
+
+html[data-tema="claro"] .missao-analisando-loader {
+    border-color:
+        rgba(60, 153, 30, 0.18);
+
+    border-top-color:
+        #2F7D12;
 }
 
 
@@ -888,6 +1091,12 @@ button {
 }
 
 
+html[data-tema="claro"] .missao-analisando strong {
+    color:
+        #2F7D12;
+}
+
+
 .missao-analisando p {
     margin: 0;
 
@@ -899,6 +1108,12 @@ button {
 
     color:
         var(--me-cinza);
+}
+
+
+html[data-tema="claro"] .missao-analisando p {
+    color:
+        #072633;
 }
 
 
@@ -1000,6 +1215,15 @@ button {
 }
 
 
+html[data-tema="claro"] .missao-botao-camera {
+    background:
+        linear-gradient(135deg, #6FDC43, #3C991E);
+
+    color:
+        #072633;
+}
+
+
 .missao-botao-camera:hover {
     filter:
         brightness(1.04);
@@ -1023,6 +1247,18 @@ button {
 }
 
 
+html[data-tema="claro"] .missao-botao-secundario {
+    background:
+        #E2EFE9;
+
+    border-color:
+        rgba(7, 38, 51, 0.20);
+
+    color:
+        #072633;
+}
+
+
 /* =========================================================
    ENVIAR
 ========================================================= */
@@ -1036,7 +1272,7 @@ button {
         );
 
     color:
-        var(--me-branco);
+        #FFFFFF;
 }
 
 
@@ -1078,6 +1314,15 @@ button {
 }
 
 
+html[data-tema="claro"] .missao-recompensa {
+    background:
+        #FFF7DF;
+
+    border-color:
+        rgba(154, 107, 0, 0.28);
+}
+
+
 .missao-recompensa-icone {
     width: 43px;
     height: 43px;
@@ -1088,7 +1333,6 @@ button {
     display: flex;
 
     align-items: center;
-
     justify-content: center;
 
     border-radius:
@@ -1099,6 +1343,12 @@ button {
 
     color:
         var(--me-amarelo);
+}
+
+
+html[data-tema="claro"] .missao-recompensa-icone {
+    background:
+        rgba(154, 107, 0, 0.14);
 }
 
 
@@ -1130,6 +1380,12 @@ button {
 
     color:
         var(--me-cinza);
+}
+
+
+html[data-tema="claro"] .missao-recompensa-texto span {
+    color:
+        #072633;
 }
 
 
@@ -1219,6 +1475,12 @@ button {
 }
 
 
+html[data-tema="claro"] .resultado-missao-fundo {
+    background:
+        rgba(7, 38, 51, 0.45);
+}
+
+
 /* =========================================================
    CARD DO RESULTADO
 ========================================================= */
@@ -1264,6 +1526,24 @@ button {
 
     transition:
         transform 0.28s ease;
+}
+
+
+html[data-tema="claro"] .resultado-missao-card {
+    background:
+        linear-gradient(
+            160deg,
+            #FFFFFF,
+            #EEF7F5
+        );
+
+    border:
+        2px solid
+        #3C991E;
+
+    box-shadow:
+        0 24px 60px
+        rgba(7, 38, 51, 0.22);
 }
 
 
@@ -1320,6 +1600,16 @@ button {
 
     color:
         var(--me-fundo);
+}
+
+
+html[data-tema="claro"] .resultado-sucesso
+.resultado-missao-icone {
+    background:
+        linear-gradient(135deg, #6FDC43, #3C991E);
+
+    color:
+        #072633;
 }
 
 
@@ -1430,6 +1720,12 @@ button {
 }
 
 
+html[data-tema="claro"] .resultado-missao-card h2 {
+    color:
+        #2F7D12;
+}
+
+
 .resultado-missao-card p {
     margin:
         0 auto;
@@ -1448,6 +1744,12 @@ button {
 
     color:
         var(--me-cinza);
+}
+
+
+html[data-tema="claro"] .resultado-missao-card p {
+    color:
+        #072633;
 }
 
 
@@ -1487,6 +1789,18 @@ button {
 
     color:
         var(--me-verde);
+}
+
+
+html[data-tema="claro"] .resultado-missao-xp {
+    background:
+        #EAF7E3;
+
+    border-color:
+        rgba(60, 153, 30, 0.35);
+
+    color:
+        #2F7D12;
 }
 
 
@@ -1534,6 +1848,15 @@ button {
     transition:
         transform 0.18s ease,
         filter 0.18s ease;
+}
+
+
+html[data-tema="claro"] .resultado-missao-botao {
+    background:
+        linear-gradient(135deg, #6FDC43, #3C991E);
+
+    color:
+        #072633;
 }
 
 
@@ -1768,5 +2091,3 @@ button {
     }
 
 }
-
-

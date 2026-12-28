@@ -538,3 +538,103 @@
     stroke-width: 2;
 }
 
+
+/* Teste rápido — Recomendação: remove borda verde e mantém sombreado */
+.bv-recomendacao-card,
+.bv-recomendacao-card:hover {
+    border: none;
+    box-shadow:
+        0 8px 0 rgba(3, 25, 35, 0.72),
+        0 14px 22px rgba(0, 0, 0, 0.35);
+}
+
+/* Texto e seta do botão "Ver no mapa" em azul escuro */
+.bv-recomendacao-conteudo .bv-recomendacao-explorar,
+.bv-recomendacao-conteudo .bv-recomendacao-explorar span {
+    color: #031923 !important;
+}
+
+.bv-recomendacao-explorar svg {
+    color: #031923 !important;
+    stroke: #031923 !important;
+}
+
+/* =========================================================
+   MODO CLARO — RECOMENDAÇÕES (EXPLORE PERTO DE VOCÊ)
+========================================================= */
+
+html[data-tema="claro"] .bv-explore-perto {
+    color: var(--branco);
+}
+
+/* Título e ícone da seção */
+html[data-tema="claro"] .bv-recomendacoes-titulo h2 {
+    color: #072633;
+}
+
+html[data-tema="claro"] .bv-recomendacoes-titulo p {
+    color: var(--branco-azulado);
+}
+
+html[data-tema="claro"] .bv-recomendacoes-titulo .bv-heroicon,
+html[data-tema="claro"] .bv-recomendacoes-titulo .bv-heroicon path,
+html[data-tema="claro"] .bv-recomendacoes-titulo .bv-heroicon circle {
+    stroke: var(--verde-limao) !important;
+}
+
+/* Card principal (com a mesma sombra 3D clara dos outros cards) */
+html[data-tema="claro"] .bv-recomendacao-card,
+html[data-tema="claro"] .bv-recomendacao-card:hover {
+    background: linear-gradient(
+        145deg,
+        #ffffff 0%,
+        #eaf4f7 100%
+    );
+    color: #072633;
+    border: none;
+    box-shadow:
+        0 8px 0 rgba(7, 38, 51, 0.14),
+        0 14px 22px rgba(7, 38, 51, 0.10);
+}
+
+/* Borda/fundo da foto do local */
+html[data-tema="claro"] .bv-recomendacao-card img {
+    border-color: rgba(75, 158, 0, 0.28);
+    background: #dcecef;
+    box-shadow: 0 5px 12px rgba(7, 38, 51, 0.12);
+}
+
+/* Nome do local e distância */
+html[data-tema="claro"] .bv-recomendacao-conteudo strong {
+    color: #072633;
+}
+
+html[data-tema="claro"] .bv-recomendacao-conteudo > span {
+    color: var(--verde-limao);
+}
+
+/* Indicadores do carrossel */
+html[data-tema="claro"] .bv-recomendacoes-indicadores span {
+    background: rgba(7, 38, 51, 0.18);
+}
+
+html[data-tema="claro"] .bv-recomendacoes-indicadores span.ativo {
+    background: var(--verde-limao);
+}
+
+/* Mensagem e botão de ativar localização */
+html[data-tema="claro"] .bv-recomendacoes-mensagem {
+    color: var(--branco-azulado);
+}
+
+html[data-tema="claro"] .bv-recomendacoes-botao {
+    border-color: var(--verde-limao);
+    background: rgba(75, 158, 0, 0.10);
+    color: var(--verde-limao);
+}
+
+@media (hover: hover) {
+    html[data-tema="claro"] .bv-recomendacoes-botao:hover {
+        background: rgba(75, 158, 0, 0.18);
+    }
+}
