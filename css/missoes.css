@@ -3,54 +3,43 @@
    MISSÕES
 ========================================================= */
 
-
 /* =========================================================
    FUNDO DA TELA DE MISSÕES
 ========================================================= */
 
 body:has(#telaMissoes.tela-ativa) {
+  background-color: var(--azul-quase-preto);
 
-    background-color: var(--azul-quase-preto);
+  background-image:
+    linear-gradient(rgba(3, 25, 35, 0.85), rgba(3, 25, 35, 0.85)),
+    url("../imagens-webp/fundodetudo.webp");
 
-    background-image:
-        linear-gradient(
-            rgba(3, 25, 35, 0.85),
-            rgba(3, 25, 35, 0.85)
-        ),
-        url("../imagens-webp/fundodetudo.webp");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 html[data-tema="claro"] body:has(#telaMissoes.tela-ativa) {
+  background-color: var(--azul-quase-preto);
 
-    background-color: var(--azul-quase-preto);
-
-    background-image:
-        linear-gradient(
-            rgba(238, 245, 247, 0.72),
-            rgba(238, 245, 247, 0.82)
-        ),
-        url("../imagens-webp/fundoprincipalclaro.webp");
+  background-image:
+    linear-gradient(rgba(238, 245, 247, 0.72), rgba(238, 245, 247, 0.82)),
+    url("../imagens-webp/fundoprincipalclaro.webp");
 }
-
 
 .app:has(#telaMissoes.tela-ativa),
 .app-conteudo:has(#telaMissoes.tela-ativa) {
-    background: transparent;
+  background: transparent;
 }
 
-
 #telaMissoes {
-    width: 100%;
-    min-height: 100vh;
+  width: 100%;
+  min-height: 100vh;
 
-    background: transparent;
+  background: transparent;
 
-    overflow: visible;
+  overflow: visible;
 }
 
 /* =========================================================
@@ -58,114 +47,106 @@ html[data-tema="claro"] body:has(#telaMissoes.tela-ativa) {
 ========================================================= */
 
 .missoes {
-    width: 100%;
-    max-width: 1180px;
+  width: 100%;
+  max-width: 1180px;
 
-    margin: 0 auto;
+  margin: 0 auto;
 }
-
 
 /* =========================================================
    CABEÇALHO
 ========================================================= */
 
 .missoes-topo {
-    margin-bottom: 30px;
+  margin-bottom: 30px;
 }
-
 
 .missoes-etiqueta {
-    display: block;
+  display: block;
 
-    margin-bottom: 4px;
+  margin-bottom: 4px;
 
-    font-family: "Nunito", sans-serif;
+  font-family: "Nunito", sans-serif;
 
-    font-size: 0.78rem;
-    font-weight: 900;
+  font-size: 0.78rem;
+  font-weight: 900;
 
-    letter-spacing: 0.08em;
+  letter-spacing: 0.08em;
 
-    color: var(--verde-limao);
+  color: var(--verde-limao);
 }
 
-
 .missoes-topo h1 {
-    margin: 0;
+  margin: 0;
 
-    font-family: "Baloo 2", sans-serif;
+  font-family: "Baloo 2", sans-serif;
 
-    font-size: clamp(2.8rem, 10vw, 4.5rem);
-    font-weight: 800;
+  font-size: clamp(2.8rem, 10vw, 4.5rem);
+  font-weight: 800;
 
-    line-height: 0.95;
+  line-height: 0.95;
 
-    color: var(--branco);
+  color: var(--branco);
 
-    text-shadow:
-        0 4px 0 rgba(3, 25, 35, 0.35);
+  text-shadow: 0 4px 0 rgba(3, 25, 35, 0.35);
 }
 
 html[data-tema="claro"] .missoes-topo h1 {
-    text-shadow:
-        0 2px 0 rgba(255, 255, 255, 0.85);
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.85);
 }
-
 
 .missoes-topo p {
-    max-width: 720px;
+  max-width: 720px;
 
-    margin: 15px 0 0;
+  margin: 15px 0 0;
 
-    font-family: "Nunito", sans-serif;
+  font-family: "Nunito", sans-serif;
 
-    font-size: 1rem;
-    font-weight: 700;
+  font-size: 1rem;
+  font-weight: 700;
 
-    line-height: 1.5;
+  line-height: 1.5;
 
-    color: var(--branco-azulado);
+  color: var(--branco-azulado);
 }
-
 
 /* =========================================================
    CARD PRINCIPAL — BOA VISTA
 ========================================================= */
 
 .missao-destaque {
-    position: relative;
+  position: relative;
 
-    width: 100%;
-    min-height: 390px;
+  width: 100%;
+  min-height: 390px;
 
-    display: flex;
-    align-items: flex-end;
+  display: flex;
+  align-items: flex-end;
 
-    padding: 0;
+  padding: 0;
 
-    overflow: hidden;
+  overflow: hidden;
 
-    border: 1px solid #6FDC43;
+  border: 1px solid #6fdc43;
 
-    border-radius: 28px;
+  border-radius: 28px;
 
-    background: var(--azul-quase-preto);
+  background: var(--azul-quase-preto);
 
-    box-shadow:
-        0 8px 0 rgba(3, 25, 35, 0.72),
-        0 14px 22px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 8px 0 rgba(3, 25, 35, 0.72),
+    0 14px 22px rgba(0, 0, 0, 0.35);
 
-    isolation: isolate;
+  isolation: isolate;
 }
 
 html[data-tema="claro"] .missao-destaque {
-    background: #ffffff;
+  background: #ffffff;
 
-    box-shadow:
-        0 8px 0 rgba(7, 38, 51, 0.14),
-        0 14px 24px rgba(7, 38, 51, 0.12);
+  box-shadow:
+    0 8px 0 rgba(7, 38, 51, 0.14),
+    0 14px 24px rgba(7, 38, 51, 0.12);
 }
-
 
 /* =========================================================
    FOTO DE BOA VISTA
@@ -174,29 +155,24 @@ html[data-tema="claro"] .missao-destaque {
 ========================================================= */
 
 .missao-destaque-fundo {
-    position: absolute;
+  position: absolute;
 
-    inset: 0;
+  inset: 0;
 
-    z-index: -3;
+  z-index: -3;
 
-    background-image:
-        url("../imagens-webp/fundoboavista.webp");
+  background-image: url("../imagens-webp/fundoboavista.webp");
 
-    background-position: center;
+  background-position: center;
 
-    background-repeat: no-repeat;
+  background-repeat: no-repeat;
 
-    background-size: cover;
+  background-size: cover;
 
-    transform: scale(1.01);
+  transform: scale(1.01);
 
-    transition:
-        transform
-        0.7s
-        cubic-bezier(.22, 1, .36, 1);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 
 /* =========================================================
    ESCURECIMENTO SOBRE A FOTO
@@ -206,209 +182,178 @@ html[data-tema="claro"] .missao-destaque {
 ========================================================= */
 
 .missao-destaque-overlay {
-    position: absolute;
+  position: absolute;
 
-    inset: 0;
+  inset: 0;
 
-    z-index: -2;
+  z-index: -2;
 
-    pointer-events: none;
+  pointer-events: none;
 
-    background:
-        linear-gradient(
-            180deg,
-            rgba(3, 25, 35, 0.08) 0%,
-            rgba(3, 25, 35, 0.22) 28%,
-            rgba(3, 25, 35, 0.52) 52%,
-            rgba(3, 25, 35, 0.90) 72%,
-            rgba(3, 25, 35, 0.98) 100%
-        );
+  background: linear-gradient(
+    180deg,
+    rgba(3, 25, 35, 0.08) 0%,
+    rgba(3, 25, 35, 0.22) 28%,
+    rgba(3, 25, 35, 0.52) 52%,
+    rgba(3, 25, 35, 0.9) 72%,
+    rgba(3, 25, 35, 0.98) 100%
+  );
 }
 
 html[data-tema="claro"] .missao-destaque-overlay {
-    background:
-        linear-gradient(
-            180deg,
-            rgba(255, 255, 255, 0.28) 0%,
-            rgba(255, 255, 255, 0.48) 55%,
-            rgba(255, 255, 255, 0.85) 75%
-        );
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.48) 55%,
+    rgba(255, 255, 255, 0.85) 75%
+  );
 }
-
-
-
 
 /* =========================================================
    CONTEÚDO SOBRE A FOTO
 ========================================================= */
 
 .missao-destaque-conteudo-simples {
-    position: relative;
+  position: relative;
 
-    z-index: 2;
+  z-index: 2;
 
-    width: 100%;
+  width: 100%;
 
-    margin-top: 150px;
+  margin-top: 150px;
 
-    padding: 25px;
+  padding: 25px;
 }
-
 
 /* =========================================================
    NOME DA CIDADE
 ========================================================= */
 
 .missao-nome {
-    margin-bottom: 23px;
+  margin-bottom: 23px;
 }
-
 
 .missao-nome span {
-    display: block;
+  display: block;
 
-    margin-bottom: 1px;
+  margin-bottom: 1px;
 
-    font-family: "Nunito", sans-serif;
+  font-family: "Nunito", sans-serif;
 
-    font-size: 0.7rem;
-    font-weight: 900;
+  font-size: 0.7rem;
+  font-weight: 900;
 
-    letter-spacing: 0.08em;
+  letter-spacing: 0.08em;
 
-    color: #BAFF45;
+  color: #baff45;
 
-    text-shadow:
-        0 2px 5px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
 }
-
 
 .missao-nome h2 {
-    margin: 0;
+  margin: 0;
 
-    font-family: "Baloo 2", sans-serif;
+  font-family: "Baloo 2", sans-serif;
 
-    font-size: clamp(2.3rem, 9vw, 3.5rem);
-    font-weight: 800;
+  font-size: clamp(2.3rem, 9vw, 3.5rem);
+  font-weight: 800;
 
-    line-height: 1;
+  line-height: 1;
 
-    color: #ffffff;
+  color: #ffffff;
 
-    text-shadow:
-        0 3px 8px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
 }
-
 
 /* =========================================================
    PROGRESSO DA EXPLORAÇÃO
 ========================================================= */
 
 .missao-progresso {
-    width: 100%;
+  width: 100%;
 
-    margin-bottom: 22px;
+  margin-bottom: 22px;
 }
-
 
 .missao-progresso-topo {
-    width: 100%;
+  width: 100%;
 
-    display: flex;
+  display: flex;
 
-    align-items: center;
-    justify-content: space-between;
+  align-items: center;
+  justify-content: space-between;
 
-    gap: 15px;
+  gap: 15px;
 
-    margin-bottom: 9px;
+  margin-bottom: 9px;
 
-    font-family: "Nunito", sans-serif;
+  font-family: "Nunito", sans-serif;
 }
-
 
 .missao-progresso-topo span {
-    font-size: 0.88rem;
-    font-weight: 800;
+  font-size: 0.88rem;
+  font-weight: 800;
 
-    color: #ffffff;
+  color: #ffffff;
 
-    text-shadow:
-        0 2px 4px rgba(0, 0, 0, 0.50);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
-
 
 .missao-progresso-topo strong {
-    flex-shrink: 0;
+  flex-shrink: 0;
 
-    font-family: "Oxanium", sans-serif;
+  font-family: "Oxanium", sans-serif;
 
-    font-size: 1rem;
-    font-weight: 800;
+  font-size: 1rem;
+  font-weight: 800;
 
-    color: #BAFF45;
+  color: #baff45;
 
-    text-shadow:
-        0 2px 5px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
 }
-
 
 /* =========================================================
    BARRA DE PROGRESSO
 ========================================================= */
 
 .missao-barra {
-    width: 100%;
-    height: 11px;
+  width: 100%;
+  height: 11px;
 
-    overflow: hidden;
+  overflow: hidden;
 
-    border:
-        1px solid
-        rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 
-    border-radius: 999px;
+  border-radius: 999px;
 
-    background:
-        rgba(3, 25, 35, 0.88);
+  background: rgba(3, 25, 35, 0.88);
 
-    box-shadow:
-        inset 0 2px 5px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
 }
 
-
 .missao-barra-preenchimento {
-    width: 0%;
-    height: 100%;
+  width: 0%;
+  height: 100%;
 
-    border-radius: inherit;
+  border-radius: inherit;
 
-    background:
-        linear-gradient(
-            90deg,
-            #BAFF45,
-            #6FDC43
-        );
+  background: linear-gradient(90deg, #baff45, #6fdc43);
 
-    box-shadow:
-        0 0 12px rgba(186, 255, 69, 0.40);
+  box-shadow: 0 0 12px rgba(186, 255, 69, 0.4);
 
-    transition:
-        width
-        0.7s
-        cubic-bezier(.22, 1, .36, 1);
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Apenas os textos "EXPLORE" e "Progresso da exploração" em azul escuro no modo claro */
 html[data-tema="claro"] .missao-destaque .missao-nome span,
 html[data-tema="claro"] .missao-destaque .missao-progresso-topo span {
-    color: #031923 !important;
-    text-shadow: none !important;
+  color: #031923 !important;
+  text-shadow: none !important;
 }
 
 /* Borda verde mais grossa na caixa de Boa Vista no modo claro */
 html[data-tema="claro"] .missao-destaque {
-    border: 3px solid #6FDC43 !important;
+  border: 3px solid #6fdc43 !important;
 }
 
 /* =========================================================
@@ -416,203 +361,173 @@ html[data-tema="claro"] .missao-destaque {
 ========================================================= */
 
 .botao-explorar {
-    position: relative;
+  position: relative;
 
-    width: 100%;
-    min-height: 62px;
+  width: 100%;
+  min-height: 62px;
 
-    display: flex;
+  display: flex;
 
-    align-items: center;
-    justify-content: center;
+  align-items: center;
+  justify-content: center;
 
-    gap: 13px;
+  gap: 13px;
 
-    padding: 14px 20px;
+  padding: 14px 20px;
 
-    overflow: hidden;
+  overflow: hidden;
 
-    border:
-        1px solid
-        rgba(255, 255, 255, 0.50);
+  border: 1px solid rgba(255, 255, 255, 0.5);
 
-    border-radius: 19px;
+  border-radius: 19px;
 
-    background:
-        linear-gradient(
-            90deg,
-            #BAFF45,
-            #7bec3e
-        );
+  background: linear-gradient(90deg, #baff45, #7bec3e);
 
-    color: #031923;
+  color: #031923;
 
-    font-family: "Nunito", sans-serif;
+  font-family: "Nunito", sans-serif;
 
-    font-size: 1.02rem;
-    font-weight: 900;
+  font-size: 1.02rem;
+  font-weight: 900;
 
-    cursor: pointer;
+  cursor: pointer;
 
-    box-shadow:
-        0 7px 0 rgba(111, 220, 67, 0.42),
-        0 12px 20px rgba(0, 0, 0, 0.20);
+  box-shadow:
+    0 7px 0 rgba(111, 220, 67, 0.42),
+    0 12px 20px rgba(0, 0, 0, 0.2);
 
-    -webkit-tap-highlight-color: transparent;
+  -webkit-tap-highlight-color: transparent;
 
-    transition:
-        transform 0.22s ease,
-        box-shadow 0.22s ease,
-        filter 0.22s ease;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    filter 0.22s ease;
 }
-
 
 /* =========================================================
    FLASH DE LUZ
 ========================================================= */
 
 .botao-explorar::before {
-    content: "";
+  content: "";
 
-    position: absolute;
+  position: absolute;
 
-    top: 0;
-    bottom: 0;
+  top: 0;
+  bottom: 0;
 
-    left: -35%;
+  left: -35%;
 
-    width: 20%;
+  width: 20%;
 
-    background:
-        linear-gradient(
-            90deg,
-            transparent 0%,
-            rgba(255, 255, 255, 0.10) 20%,
-            rgba(255, 255, 255, 0.65) 50%,
-            rgba(255, 255, 255, 0.10) 80%,
-            transparent 100%
-        );
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 20%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0.1) 80%,
+    transparent 100%
+  );
 
-    transform:
-        skewX(-22deg);
+  transform: skewX(-22deg);
 
-    pointer-events: none;
+  pointer-events: none;
 
-    z-index: 1;
+  z-index: 1;
 
-    animation:
-        flashBotaoExplorar
-        4s
-        ease-in-out
-        infinite;
+  animation: flashBotaoExplorar 4s ease-in-out infinite;
 }
-
 
 @keyframes flashBotaoExplorar {
+  0%,
+  68% {
+    left: -35%;
+    opacity: 0;
+  }
 
-    0%,
-    68% {
-        left: -35%;
-        opacity: 0;
-    }
+  72% {
+    opacity: 1;
+  }
 
-    72% {
-        opacity: 1;
-    }
+  88% {
+    left: 115%;
+    opacity: 1;
+  }
 
-    88% {
-        left: 115%;
-        opacity: 1;
-    }
-
-    92%,
-    100% {
-        left: 115%;
-        opacity: 0;
-    }
+  92%,
+  100% {
+    left: 115%;
+    opacity: 0;
+  }
 }
-
 
 /* =========================================================
    CONTEÚDO DO BOTÃO
 ========================================================= */
 
 .botao-explorar span {
-    position: relative;
+  position: relative;
 
-    z-index: 2;
+  z-index: 2;
 
-    pointer-events: none;
+  pointer-events: none;
 }
-
 
 .botao-explorar svg {
-    position: relative;
+  position: relative;
 
-    z-index: 2;
+  z-index: 2;
 
-    width: 22px;
-    height: 22px;
+  width: 22px;
+  height: 22px;
 
-    flex-shrink: 0;
+  flex-shrink: 0;
 
-    pointer-events: none;
+  pointer-events: none;
 
-    transition:
-        transform
-        0.22s
-        cubic-bezier(.22, 1, .36, 1);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 
 /* =========================================================
    BOTÃO PRESSIONADO
 ========================================================= */
 
 .botao-explorar:active {
-    transform: translateY(4px);
+  transform: translateY(4px);
 
-    box-shadow:
-        0 3px 0 rgba(111, 220, 67, 0.42),
-        0 6px 12px rgba(0, 0, 0, 0.18);
+  box-shadow:
+    0 3px 0 rgba(111, 220, 67, 0.42),
+    0 6px 12px rgba(0, 0, 0, 0.18);
 }
-
 
 /* =========================================================
    FOCO
 ========================================================= */
 
 .botao-explorar:focus-visible {
-    outline:
-        3px solid #ffffff;
+  outline: 3px solid #ffffff;
 
-    outline-offset: 3px;
+  outline-offset: 3px;
 }
-
 
 /* =========================================================
    HOVER
 ========================================================= */
 
 @media (hover: hover) {
+  .missao-destaque:hover .missao-destaque-fundo {
+    transform: scale(1.035);
+  }
 
-    .missao-destaque:hover
-    .missao-destaque-fundo {
-        transform: scale(1.035);
-    }
+  .botao-explorar:hover {
+    filter: brightness(1.06);
 
+    transform: translateY(-2px);
+  }
 
-    .botao-explorar:hover {
-        filter: brightness(1.06);
-
-        transform: translateY(-2px);
-    }
-
-
-    .botao-explorar:hover svg {
-        transform: translateX(4px);
-    }
-
+  .botao-explorar:hover svg {
+    transform: translateX(4px);
+  }
 }
 
 /* =========================================================
@@ -620,523 +535,516 @@ html[data-tema="claro"] .missao-destaque {
 ========================================================= */
 
 .missoes-secao-titulo {
-    width: 100%;
+  width: 100%;
 
-    display: flex;
+  display: flex;
 
-    align-items: flex-end;
-    justify-content: space-between;
+  align-items: flex-end;
+  justify-content: space-between;
 
-    gap: 18px;
+  gap: 18px;
 
-    margin:
-        50px
-        0
-        18px;
+  margin: 50px 0 18px;
 }
-
 
 .missoes-secao-titulo > div {
-    min-width: 0;
+  min-width: 0;
 }
-
 
 .missoes-secao-titulo > div > span {
-    display: block;
+  display: block;
 
-    margin-bottom: 3px;
+  margin-bottom: 3px;
 
-    font-family: "Nunito", sans-serif;
+  font-family: "Nunito", sans-serif;
 
-    font-size: 0.72rem;
-    font-weight: 900;
+  font-size: 0.72rem;
+  font-weight: 900;
 
-    letter-spacing: 0.06em;
+  letter-spacing: 0.06em;
 
-    color: var(--verde-limao);
+  color: var(--verde-limao);
 }
 
-
 .missoes-secao-titulo h2 {
-    margin: 0;
+  margin: 0;
 
-    font-family: "Baloo 2", sans-serif;
+  font-family: "Baloo 2", sans-serif;
 
-    font-size: clamp(1.7rem, 7vw, 2.4rem);
-    font-weight: 800;
+  font-size: clamp(1.7rem, 7vw, 2.4rem);
+  font-weight: 800;
 
-    line-height: 1;
+  line-height: 1;
 
-    color: var(--branco);
+  color: var(--branco);
 
-    text-shadow:
-        0 3px 5px rgba(3, 25, 35, 0.35);
+  text-shadow: 0 3px 5px rgba(3, 25, 35, 0.35);
 }
 
 html[data-tema="claro"] .missoes-secao-titulo h2 {
-    text-shadow: none;
+  text-shadow: none;
 }
-
 
 /* =========================================================
    CONTADOR — 14 MUNICÍPIOS
 ========================================================= */
 
 .missoes-secao-titulo > strong {
-    min-width: 42px;
-    height: 42px;
+  min-width: 42px;
+  height: 42px;
 
-    flex-shrink: 0;
+  flex-shrink: 0;
 
-    display: flex;
+  display: flex;
 
-    align-items: center;
-    justify-content: center;
+  align-items: center;
+  justify-content: center;
 
-    padding: 0 10px;
+  padding: 0 10px;
 
-    border:
-        1px solid
-        rgba(186, 255, 69, 0.42);
+  border: 1px solid rgba(186, 255, 69, 0.42);
 
-    border-radius: 14px;
+  border-radius: 14px;
 
-    background:
-        rgba(3, 45, 56, 0.88);
+  background: rgba(3, 45, 56, 0.88);
 
-    font-family: "Oxanium", sans-serif;
+  font-family: "Oxanium", sans-serif;
 
-    font-size: 0.95rem;
-    font-weight: 800;
+  font-size: 0.95rem;
+  font-weight: 800;
 
-    color: var(--verde-limao);
+  color: var(--verde-limao);
 
-    box-shadow:
-        0 4px 0 rgba(3, 25, 35, 0.40);
+  box-shadow: 0 4px 0 rgba(3, 25, 35, 0.4);
 }
 
 html[data-tema="claro"] .missoes-secao-titulo > strong {
-    border-color: rgba(75, 158, 0, 0.35);
-    background: #ffffff;
-    box-shadow:
-        0 4px 0 rgba(7, 38, 51, 0.10),
-        0 6px 14px rgba(7, 38, 51, 0.08);
+  border-color: rgba(75, 158, 0, 0.35);
+  background: #ffffff;
+  box-shadow:
+    0 4px 0 rgba(7, 38, 51, 0.1),
+    0 6px 14px rgba(7, 38, 51, 0.08);
 }
-
 
 /* =========================================================
    GRID DOS MUNICÍPIOS
 ========================================================= */
 
 .municipios-grid {
-    width: 100%;
+  width: 100%;
 
-    display: grid;
+  display: grid;
 
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
-    gap: 12px;
+  gap: 12px;
 }
-
 
 /* =========================================================
    CARD DE MUNICÍPIO
 ========================================================= */
 
 .municipio-card {
-    position: relative;
+  position: relative;
 
-    min-width: 0;
-    min-height: 88px;
+  min-width: 0;
+  min-height: 88px;
 
-    display: flex;
+  display: flex;
 
-    align-items: center;
+  align-items: center;
 
-    gap: 12px;
+  gap: 12px;
 
-    padding: 14px;
+  padding: 14px;
 
-    overflow: hidden;
+  overflow: hidden;
 
-    border:
-        1px solid
-        rgba(199, 221, 221, 0.14);
+  border: 1px solid rgba(199, 221, 221, 0.14);
 
-    border-radius: 18px;
+  border-radius: 18px;
 
-    background:
-        linear-gradient(
-            145deg,
-            rgba(6, 44, 61, 0.96),
-            rgba(3, 35, 47, 0.98)
-        );
+  background: linear-gradient(
+    145deg,
+    rgba(6, 44, 61, 0.96),
+    rgba(3, 35, 47, 0.98)
+  );
 
-    box-shadow:
-        0 5px 0 rgba(3, 25, 35, 0.40),
-        0 9px 18px rgba(0, 0, 0, 0.15);
+  box-shadow:
+    0 5px 0 rgba(3, 25, 35, 0.4),
+    0 9px 18px rgba(0, 0, 0, 0.15);
 
-    transition:
-        transform 0.22s ease,
-        border-color 0.22s ease;
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease;
 }
 
 html[data-tema="claro"] .municipio-card {
-    border-color: rgba(7, 38, 51, 0.12);
-    background:
-        linear-gradient(
-            145deg,
-            #ffffff,
-            #edf5f7
-        );
-    box-shadow:
-        0 5px 0 rgba(7, 38, 51, 0.10),
-        0 9px 18px rgba(7, 38, 51, 0.08);
+  border-color: rgba(7, 38, 51, 0.12);
+  background: linear-gradient(145deg, #ffffff, #edf5f7);
+  box-shadow:
+    0 5px 0 rgba(7, 38, 51, 0.1),
+    0 9px 18px rgba(7, 38, 51, 0.08);
 }
-
 
 /* =========================================================
    MUNICÍPIO BLOQUEADO
 ========================================================= */
 
 .municipio-card.bloqueado {
-    opacity: 0.82;
+  opacity: 0.82;
 }
-
 
 /* =========================================================
    CADEADO
 ========================================================= */
 
 .municipio-cadeado {
-    width: 40px;
-    height: 40px;
+  width: 40px;
+  height: 40px;
 
-    flex-shrink: 0;
+  flex-shrink: 0;
 
-    display: flex;
+  display: flex;
 
-    align-items: center;
-    justify-content: center;
+  align-items: center;
+  justify-content: center;
 
-    border:
-        1px solid
-        rgba(199, 221, 221, 0.18);
+  border: 1px solid rgba(199, 221, 221, 0.18);
 
-    border-radius: 13px;
+  border-radius: 13px;
 
-    background:
-        rgba(3, 25, 35, 0.52);
+  background: rgba(3, 25, 35, 0.52);
 
-    font-size: 1rem;
+  font-size: 1rem;
 
-    filter: grayscale(1);
+  filter: grayscale(1);
 
-    opacity: 0.72;
+  opacity: 0.72;
 }
 
 html[data-tema="claro"] .municipio-cadeado {
-    border-color: rgba(7, 38, 51, 0.14);
-    background: rgba(220, 234, 239, 0.85);
+  border-color: rgba(7, 38, 51, 0.14);
+  background: rgba(220, 234, 239, 0.85);
 }
-
 
 /* =========================================================
    TEXTO DOS MUNICÍPIOS
 ========================================================= */
 
 .municipio-card > div:last-child {
-    min-width: 0;
+  min-width: 0;
 }
-
 
 .municipio-card h3 {
-    margin: 0;
+  margin: 0;
 
-    overflow: hidden;
+  overflow: hidden;
 
-    font-family: "Baloo 2", sans-serif;
+  font-family: "Baloo 2", sans-serif;
 
-    font-size: 1rem;
-    font-weight: 800;
+  font-size: 1rem;
+  font-weight: 800;
 
-    line-height: 1.08;
+  line-height: 1.08;
 
-    color: var(--branco-azulado);
+  color: var(--branco-azulado);
 
-    text-overflow: ellipsis;
+  text-overflow: ellipsis;
 }
 
-
 .municipio-card > div:last-child > span {
-    display: block;
+  display: block;
 
-    margin-top: 4px;
+  margin-top: 4px;
 
-    font-family: "Nunito", sans-serif;
+  font-family: "Nunito", sans-serif;
 
-    font-size: 0.65rem;
-    font-weight: 800;
+  font-size: 0.65rem;
+  font-weight: 800;
 
-    color:
-        rgba(199, 221, 221, 0.48);
+  color: rgba(199, 221, 221, 0.48);
 }
 
 html[data-tema="claro"] .municipio-card > div:last-child > span {
-    color: rgba(7, 38, 51, 0.56);
+  color: rgba(7, 38, 51, 0.56);
 }
-
 
 /* =========================================================
    CELULARES PEQUENOS
 ========================================================= */
 
 @media (max-width: 360px) {
+  .missoes-topo {
+    margin-bottom: 24px;
+  }
 
-    .missoes-topo {
-        margin-bottom: 24px;
-    }
+  .missoes-topo h1 {
+    font-size: 2.6rem;
+  }
 
+  .missoes-topo p {
+    margin-top: 12px;
 
-    .missoes-topo h1 {
-        font-size: 2.6rem;
-    }
+    font-size: 0.88rem;
+  }
 
+  /* Boa Vista */
 
-    .missoes-topo p {
-        margin-top: 12px;
+  .missao-destaque {
+    min-height: 350px;
 
-        font-size: 0.88rem;
-    }
+    border-radius: 23px;
+  }
 
+  .missao-destaque-conteudo-simples {
+    margin-top: 130px;
 
-    /* Boa Vista */
+    padding: 18px;
+  }
 
-    .missao-destaque {
-        min-height: 350px;
+  .missao-nome {
+    margin-bottom: 19px;
+  }
 
-        border-radius: 23px;
-    }
+  .missao-nome h2 {
+    font-size: 2.15rem;
+  }
 
+  .missao-progresso {
+    margin-bottom: 18px;
+  }
 
-    .missao-destaque-conteudo-simples {
-        margin-top: 130px;
+  .missao-progresso-topo span {
+    font-size: 0.78rem;
+  }
 
-        padding: 18px;
-    }
+  .missao-progresso-topo strong {
+    font-size: 0.88rem;
+  }
 
+  .botao-explorar {
+    min-height: 56px;
 
-    .missao-nome {
-        margin-bottom: 19px;
-    }
+    border-radius: 17px;
 
+    font-size: 0.9rem;
+  }
 
-    .missao-nome h2 {
-        font-size: 2.15rem;
-    }
+  /* título */
 
+  .missoes-secao-titulo {
+    margin-top: 43px;
+  }
 
-    .missao-progresso {
-        margin-bottom: 18px;
-    }
+  /* municípios */
 
+  .municipios-grid {
+    gap: 9px;
+  }
 
-    .missao-progresso-topo span {
-        font-size: 0.78rem;
-    }
+  .municipio-card {
+    min-height: 80px;
 
+    gap: 8px;
 
-    .missao-progresso-topo strong {
-        font-size: 0.88rem;
-    }
+    padding: 10px;
+  }
 
+  .municipio-cadeado {
+    width: 34px;
+    height: 34px;
 
-    .botao-explorar {
-        min-height: 56px;
+    border-radius: 11px;
 
-        border-radius: 17px;
+    font-size: 0.85rem;
+  }
 
-        font-size: 0.9rem;
-    }
+  .municipio-card h3 {
+    font-size: 0.87rem;
+  }
 
-
-    /* título */
-
-    .missoes-secao-titulo {
-        margin-top: 43px;
-    }
-
-
-    /* municípios */
-
-    .municipios-grid {
-        gap: 9px;
-    }
-
-
-    .municipio-card {
-        min-height: 80px;
-
-        gap: 8px;
-
-        padding: 10px;
-    }
-
-
-    .municipio-cadeado {
-        width: 34px;
-        height: 34px;
-
-        border-radius: 11px;
-
-        font-size: 0.85rem;
-    }
-
-
-    .municipio-card h3 {
-        font-size: 0.87rem;
-    }
-
-
-    .municipio-card > div:last-child > span {
-        font-size: 0.58rem;
-    }
-
+  .municipio-card > div:last-child > span {
+    font-size: 0.58rem;
+  }
 }
-
 
 /* =========================================================
    TABLET
 ========================================================= */
 
 @media (min-width: 768px) {
+  .missoes-topo {
+    margin-bottom: 38px;
+  }
 
-    .missoes-topo {
-        margin-bottom: 38px;
-    }
+  .missoes-topo p {
+    font-size: 1.08rem;
+  }
 
+  /* Boa Vista */
 
-    .missoes-topo p {
-        font-size: 1.08rem;
-    }
+  .missao-destaque {
+    min-height: 480px;
+  }
 
+  .missao-destaque-conteudo-simples {
+    margin-top: 220px;
 
-    /* Boa Vista */
+    padding: 34px;
+  }
 
-    .missao-destaque {
-        min-height: 480px;
-    }
+  .missao-nome {
+    margin-bottom: 28px;
+  }
 
+  .missao-nome h2 {
+    font-size: 3.4rem;
+  }
 
-    .missao-destaque-conteudo-simples {
-        margin-top: 220px;
+  .missao-progresso {
+    margin-bottom: 26px;
+  }
 
-        padding: 34px;
-    }
+  .missao-progresso-topo span {
+    font-size: 0.98rem;
+  }
 
+  .missao-progresso-topo strong {
+    font-size: 1.05rem;
+  }
 
-    .missao-nome {
-        margin-bottom: 28px;
-    }
+  .botao-explorar {
+    min-height: 66px;
 
+    font-size: 1.08rem;
+  }
 
-    .missao-nome h2 {
-        font-size: 3.4rem;
-    }
+  /* municípios */
 
+  .municipios-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
-    .missao-progresso {
-        margin-bottom: 26px;
-    }
+    gap: 16px;
+  }
 
+  .municipio-card {
+    min-height: 100px;
 
-    .missao-progresso-topo span {
-        font-size: 0.98rem;
-    }
+    padding: 17px;
+  }
 
+  .municipio-cadeado {
+    width: 45px;
+    height: 45px;
+  }
 
-    .missao-progresso-topo strong {
-        font-size: 1.05rem;
-    }
-
-
-    .botao-explorar {
-        min-height: 66px;
-
-        font-size: 1.08rem;
-    }
-
-
-    /* municípios */
-
-    .municipios-grid {
-        grid-template-columns:
-            repeat(3, minmax(0, 1fr));
-
-        gap: 16px;
-    }
-
-
-    .municipio-card {
-        min-height: 100px;
-
-        padding: 17px;
-    }
-
-
-    .municipio-cadeado {
-        width: 45px;
-        height: 45px;
-    }
-
-
-    .municipio-card h3 {
-        font-size: 1.08rem;
-    }
-
+  .municipio-card h3 {
+    font-size: 1.08rem;
+  }
 }
-
 
 /* =========================================================
    DESKTOP
 ========================================================= */
 
 @media (min-width: 1100px) {
+  .missao-destaque {
+    min-height: 520px;
+  }
 
-    .missao-destaque {
-        min-height: 520px;
-    }
+  .missao-destaque-conteudo-simples {
+    margin-top: 260px;
 
+    padding: 38px;
+  }
 
-    .missao-destaque-conteudo-simples {
-        margin-top: 260px;
-
-        padding: 38px;
-    }
-
-
-    .municipios-grid {
-        grid-template-columns:
-            repeat(4, minmax(0, 1fr));
-    }
-
+  .municipios-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
-
 
 /* =========================================================
    ACESSIBILIDADE
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
-    .missao-destaque-fundo,
-    .missao-barra-preenchimento,
-    .botao-explorar,
-    .botao-explorar svg,
-    .municipio-card {
-        transition-duration: 0.01ms !important;
-    }
-
+  .missao-destaque-fundo,
+  .missao-barra-preenchimento,
+  .botao-explorar,
+  .botao-explorar svg,
+  .municipio-card {
+    transition-duration: 0.01ms !important;
+  }
 }
 
+/* =========================================================
+   BORDA + SOMBRA 3D UNIFICADA — MISSÕES (ESCURO + CLARO)
+========================================================= */
+
+#telaMissoes .missao-destaque {
+  border: 2.5px solid rgba(111, 220, 67, 0.85);
+  box-shadow:
+    0 6px 0 rgba(111, 220, 67, 0.34),
+    0 11px 0 rgba(3, 25, 35, 0.78),
+    0 20px 30px rgba(0, 0, 0, 0.36);
+}
+
+#telaMissoes .municipio-card {
+  border: 2px solid rgba(111, 220, 67, 0.45);
+  box-shadow:
+    0 4px 0 rgba(111, 220, 67, 0.2),
+    0 8px 0 rgba(3, 25, 35, 0.72),
+    0 14px 22px rgba(0, 0, 0, 0.32);
+}
+
+#telaMissoes .missoes-secao-titulo > strong {
+  border: 2px solid rgba(111, 220, 67, 0.55);
+  box-shadow:
+    0 4px 0 rgba(111, 220, 67, 0.24),
+    0 8px 16px rgba(0, 0, 0, 0.28);
+}
+
+/* Modo claro: borda verde limpa + degrau 3D sem halo */
+html[data-tema="claro"] #telaMissoes .missao-destaque {
+  border: 3px solid #58c93a !important;
+  box-shadow:
+    0 6px 0 rgba(75, 158, 0, 0.32),
+    0 11px 0 rgba(16, 68, 90, 0.14),
+    0 20px 30px rgba(7, 38, 51, 0.12) !important;
+}
+
+html[data-tema="claro"] #telaMissoes .municipio-card {
+  border: 2px solid rgba(88, 201, 58, 0.75);
+  box-shadow:
+    0 4px 0 rgba(75, 158, 0, 0.22),
+    0 8px 0 rgba(16, 68, 90, 0.12),
+    0 14px 22px rgba(7, 38, 51, 0.1);
+}
+
+html[data-tema="claro"] #telaMissoes .missoes-secao-titulo > strong {
+  border-color: rgba(88, 201, 58, 0.78);
+  box-shadow:
+    0 4px 0 rgba(75, 158, 0, 0.22),
+    0 8px 16px rgba(7, 38, 51, 0.1);
+}
+
+/* =========================================================
+   MODO CLARO — TÍTULOS DE MISSÕES + TAMANHO IGUAL AO INÍCIO
+========================================================= */
+
+html[data-tema="claro"] #telaMissoes .missoes-topo h1,
+html[data-tema="claro"] #telaMissoes .missoes-secao-titulo h2 {
+  color: #10445a !important;
+  text-shadow: none !important;
+}
+
+#telaMissoes .missoes-secao-titulo > div > span {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+#telaMissoes .missoes-secao-titulo h2 {
+  font-size: 1.55rem;
+  line-height: 1.05;
+}

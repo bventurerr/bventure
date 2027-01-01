@@ -1817,6 +1817,8 @@ function obterIndiceGaleriaAtual() {
 
 /* =========================================================
    IR PARA UMA IMAGEM DA GALERIA
+   Usa scrollTo exclusivo no trilho horizontal para não
+   puxar a rolagem vertical de .info-local-conteudo.
 ========================================================= */
 
 function irParaImagemGaleria(indice) {
@@ -1832,10 +1834,9 @@ function irParaImagemGaleria(indice) {
   const indiceSeguro = Math.max(0, Math.min(slides.length - 1, indice));
   const slideDestino = slides[indiceSeguro];
 
-  slideDestino.scrollIntoView({
+  infoGaleria.scrollTo({
+    left: slideDestino.offsetLeft,
     behavior: "smooth",
-    block: "nearest",
-    inline: "start",
   });
 
   atualizarIndicadorGaleria(indiceSeguro);
@@ -1882,6 +1883,30 @@ function reiniciarGaleriaAutomatica() {
 }
 
 /* =========================================================
+   SINCRONIZAR INDICADORES DA GALERIA
+========================================================= */
+
+function sincronizarIndicadoresGaleria(totalSlides) {
+  if (!infoGaleriaIndicadores) {
+    return;
+  }
+
+  infoGaleriaIndicadores.innerHTML = "";
+
+  if (totalSlides <= 1) {
+    return;
+  }
+
+  for (let i = 0; i < totalSlides; i += 1) {
+    const ponto = document.createElement("span");
+    if (i === 0) {
+      ponto.classList.add("ativo");
+    }
+    infoGaleriaIndicadores.appendChild(ponto);
+  }
+}
+
+/* =========================================================
    CRIAR GALERIA DE IMAGENS
 ========================================================= */
 
@@ -1895,6 +1920,8 @@ function criarGaleriaInformacoes(local) {
   const imagens = Array.isArray(local.imagens?.galeria)
     ? local.imagens.galeria
     : [];
+
+  sincronizarIndicadoresGaleria(imagens.length);
 
   imagens.forEach((caminhoImagem, indice) => {
     const slide = document.createElement("div");

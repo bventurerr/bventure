@@ -1,1939 +1,1259 @@
-<!DOCTYPE html>
+<!doctype html>
 
 <html lang="pt-BR">
-
-<head>
-
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
 
     <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-    >
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
 
     <title>BVenture</title>
-
 
     <!-- =============================================
          CSS
     ============================================== -->
 
-    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/global.css" />
 
-    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/app.css" />
 
-    <link rel="stylesheet" href="css/inicio.css">
+    <link rel="stylesheet" href="css/inicio.css" />
 
-    <link rel="stylesheet" href="css/missoes.css">
+    <link rel="stylesheet" href="css/missoes.css" />
 
-    <link rel="stylesheet" href="css/recompensas.css?v=7">
+    <link rel="stylesheet" href="css/recompensas.css?v=7" />
 
-    <link rel="stylesheet" href="css/empresas.css">
+    <link rel="stylesheet" href="css/empresas.css" />
 
-    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="css/perfil.css" />
 
-    <link rel="stylesheet" href="css/loading.css">
+    <link rel="stylesheet" href="css/loading.css" />
 
-    <link rel="stylesheet" href="css/conexao.css">
+    <link rel="stylesheet" href="css/conexao.css" />
 
-    <link rel="stylesheet" href="css/responsivo.css">
+    <link rel="stylesheet" href="css/responsivo.css" />
 
-  <link rel="stylesheet" href="css/recomendacoes.css?v=3">
+    <link rel="stylesheet" href="css/recomendacoes.css?v=3" />
 
     <!-- PWA -->
 
-    <link rel="manifest" href="./manifest.json">
+    <link rel="manifest" href="./manifest.json" />
 
-    <meta name="theme-color" content="#031923">
+    <meta name="theme-color" content="#031923" />
 
-    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+  </head>
 
-</head>
-
-
-<body>
-
-
-<div class="app">
-
-
-    <!-- =====================================================
+  <body>
+    <div class="app">
+      <!-- =====================================================
          CONTEÚDO PRINCIPAL
     ====================================================== -->
 
-    <main class="app-conteudo">
-
-
+      <main class="app-conteudo">
         <!-- =================================================
              INÍCIO
         ================================================== -->
 
-        <section
-            class="tela tela-ativa"
-            id="telaInicio"
-            data-tela="inicio"
-        >
-
-            <div class="inicio">
-
-
-                <!-- =========================================
+        <section class="tela tela-ativa" id="telaInicio" data-tela="inicio">
+          <div class="inicio">
+            <!-- =========================================
                      CABEÇALHO
                 ========================================== -->
 
-                <header class="inicio-topo">
+            <header class="inicio-topo">
+              <div class="inicio-boas-vindas">
+                <span class="inicio-saudacao"> BEM-VINDO(A) </span>
 
+                <h1 id="nomeJogador">Explorador</h1>
+              </div>
+            </header>
 
-                    <div class="inicio-boas-vindas">
-
-                        <span class="inicio-saudacao">
-                            BEM-VINDO(A)
-                        </span>
-
-                        <h1 id="nomeJogador">
-                            Explorador
-                        </h1>
-
-
-                    </div>
-
-
-        
-
-                </header>
-
-
-                <!-- =========================================
+            <!-- =========================================
                      TÍTULO MAPA
                 ========================================== -->
 
-                <div class="inicio-secao-titulo">
+            <div class="inicio-secao-titulo">
+              <div>
+                <span class="inicio-secao-etiqueta"> SUA AVENTURA </span>
 
-                    <div>
+                <h2>Explore Roraima</h2>
+              </div>
 
-                        <span class="inicio-secao-etiqueta">
-                            SUA AVENTURA
-                        </span>
+              <span class="inicio-progresso-geral" id="porcentagemExploracao">
+                0%
+              </span>
+            </div>
 
-                        <h2>
-                            Explore Roraima
-                        </h2>
-
-                    </div>
-
-
-                    <span
-                        class="inicio-progresso-geral"
-                        id="porcentagemExploracao"
-                    >
-                        0%
-                    </span>
-
-                </div>
-
-
-                <!-- =========================================
+            <!-- =========================================
                      MAPA PRINCIPAL
                 ========================================== -->
 
-                <div class="mapa-principal-card">
+            <div class="mapa-principal-card">
+              <div class="mapa-detalhe-superior">
+                <span></span>
 
+                <div class="mapa-detalhe-centro">MAPA DE EXPLORAÇÃO</div>
 
-                    <div class="mapa-detalhe-superior">
+                <span></span>
+              </div>
 
-                        <span></span>
+              <div class="mapa-principal">
+                <div class="mapa-principal">
+                  <svg
+                    id="roraimaMapa3D"
+                    class="mapa-principal-svg"
+                    aria-hidden="true"
+                  ></svg>
 
-                        <div class="mapa-detalhe-centro">
-                            MAPA DE EXPLORAÇÃO
-                        </div>
-
-                        <span></span>
-
-                    </div>
-
-
-                    <div class="mapa-principal">
-
-
-                        <img
-                            src="imagens-webp/mapaprincipal1.webp"
-                            alt="Mapa dos municípios de Roraima"
-                            class="mapa-principal-imagem"
-                        >
-
-
-                        <!-- UIRAMUTÃ -->
-
-                        <button
-                            type="button"
-                            class="municipio-progresso bloqueado municipio-uiramuta"
-                            data-municipio="uiramuta"
-                            aria-label="Uiramutã - 0% explorado"
-                        >
-                            <span>0%</span>
-                        </button>
-
-
-                        <!-- PACARAIMA -->
-
-                        <button
-                            type="button"
-                            class="municipio-progresso bloqueado municipio-pacaraima"
-                            data-municipio="pacaraima"
-                            aria-label="Pacaraima - 0% explorado"
-                        >
-                            <span>0%</span>
-                        </button>
-
-
-                        <!-- NORMANDIA -->
-
-                        <button
-                            type="button"
-                            class="municipio-progresso bloqueado municipio-normandia"
-                            data-municipio="normandia"
-                            aria-label="Normandia - 0% explorado"
-                        >
-                            <span>0%</span>
-                        </button>
-
-
-                        <!-- AMAJARI -->
-
-                        <button
-                            type="button"
-                            class="municipio-progresso bloqueado municipio-amajari"
-                            data-municipio="amajari"
-                            aria-label="Amajari - 0% explorado"
-                        >
-                            <span>0%</span>
-                        </button>
-
-
-                        <!-- BOA VISTA -->
-
-                        <button
-                            type="button"
-                            class="municipio-progresso disponivel municipio-boa-vista"
-                            data-municipio="boa-vista"
-                            aria-label="Boa Vista - 0% explorado"
-                        >
-                            <span>0%</span>
-                        </button>
-
-
-                        <!-- BONFIM -->
-
-                        <button
-                            type="button"
-                            class="municipio-progresso bloqueado municipio-bonfim"
-                            data-municipio="bonfim"
-                            aria-label="Bonfim - 0% explorado"
-                        >
-                            <span>0%</span>
-                        </button>
-
-
-                        <!-- ALTO ALEGRE -->
-
-                        <button
-                            type="button"
-                            class="municipio-progresso bloqueado municipio-alto-alegre"
-                            data-municipio="alto-alegre"
-                            aria-label="Alto Alegre - 0% explorado"
-                        >
-                            <span>0%</span>
-                        </button>
-
-
-                        <!-- MUCAJAÍ -->
-
-                        <button
-                            type="button"
-                            class="municipio-progresso bloqueado municipio-mucajai"
-                            data-municipio="mucajai"
-                            aria-label="Mucajaí - 0% explorado"
-                        >
-                            <span>0%</span>
-                        </button>
-
-
-                        <!-- CANTÁ -->
-
-                        <button
-                            type="button"
-                            class="municipio-progresso bloqueado municipio-canta"
-                            data-municipio="canta"
-                            aria-label="Cantá - 0% explorado"
-                        >
-                            <span>0%</span>
-                        </button>
-
-
-                        <!-- IRACEMA -->
-
-                        <button
-                            type="button"
-                            class="municipio-progresso bloqueado municipio-iracema"
-                            data-municipio="iracema"
-                            aria-label="Iracema - 0% explorado"
-                        >
-                            <span>0%</span>
-                        </button>
-
-
-                        <!-- CARACARAÍ -->
-
-                        <button
-                            type="button"
-                            class="municipio-progresso bloqueado municipio-caracarai"
-                            data-municipio="caracarai"
-                            aria-label="Caracaraí - 0% explorado"
-                        >
-                            <span>0%</span>
-                        </button>
-
-
-                        <!-- SÃO LUIZ -->
-
-                        <button
-                            type="button"
-                            class="municipio-progresso bloqueado municipio-sao-luiz"
-                            data-municipio="sao-luiz"
-                            aria-label="São Luiz - 0% explorado"
-                        >
-                            <span>0%</span>
-                        </button>
-
-
-                        <!-- CAROEBE -->
-
-                        <button
-                            type="button"
-                            class="municipio-progresso bloqueado municipio-caroebe"
-                            data-municipio="caroebe"
-                            aria-label="Caroebe - 0% explorado"
-                        >
-                            <span>0%</span>
-                        </button>
-
-
-                        <!-- RORAINÓPOLIS -->
-
-                        <button
-                            type="button"
-                            class="municipio-progresso bloqueado municipio-rorainopolis"
-                            data-municipio="rorainopolis"
-                            aria-label="Rorainópolis - 0% explorado"
-                        >
-                            <span>0%</span>
-                        </button>
-
-
-                        <!-- SÃO JOÃO DA BALIZA -->
-
-                        <button
-                            type="button"
-                            class="municipio-progresso bloqueado municipio-sao-joao"
-                            data-municipio="sao-joao-da-baliza"
-                            aria-label="São João da Baliza - 0% explorado"
-                        >
-                            <span>0%</span>
-                        </button>
-
-
-                    </div>
-
+                  <!-- Mantenha todos os 15 <button class="municipio-progresso" data-municipio="..."> aqui -->
                 </div>
 
+                <!-- UIRAMUTÃ -->
 
-                <!-- DIVISÓRIA -->
-                <div
-                    class="bventure-divisoria"
-                    aria-hidden="true"
-                ></div>
+                <button
+                  type="button"
+                  class="municipio-progresso bloqueado municipio-uiramuta"
+                  data-municipio="uiramuta"
+                  aria-label="Uiramutã - 0% explorado"
+                >
+                  <span>0%</span>
+                </button>
 
-                <!-- =========================================
+                <!-- PACARAIMA -->
+
+                <button
+                  type="button"
+                  class="municipio-progresso bloqueado municipio-pacaraima"
+                  data-municipio="pacaraima"
+                  aria-label="Pacaraima - 0% explorado"
+                >
+                  <span>0%</span>
+                </button>
+
+                <!-- NORMANDIA -->
+
+                <button
+                  type="button"
+                  class="municipio-progresso bloqueado municipio-normandia"
+                  data-municipio="normandia"
+                  aria-label="Normandia - 0% explorado"
+                >
+                  <span>0%</span>
+                </button>
+
+                <!-- AMAJARI -->
+
+                <button
+                  type="button"
+                  class="municipio-progresso bloqueado municipio-amajari"
+                  data-municipio="amajari"
+                  aria-label="Amajari - 0% explorado"
+                >
+                  <span>0%</span>
+                </button>
+
+                <!-- BOA VISTA -->
+
+                <button
+                  type="button"
+                  class="municipio-progresso disponivel municipio-boa-vista"
+                  data-municipio="boa-vista"
+                  aria-label="Boa Vista - 0% explorado"
+                >
+                  <span>0%</span>
+                </button>
+
+                <!-- BONFIM -->
+
+                <button
+                  type="button"
+                  class="municipio-progresso bloqueado municipio-bonfim"
+                  data-municipio="bonfim"
+                  aria-label="Bonfim - 0% explorado"
+                >
+                  <span>0%</span>
+                </button>
+
+                <!-- ALTO ALEGRE -->
+
+                <button
+                  type="button"
+                  class="municipio-progresso bloqueado municipio-alto-alegre"
+                  data-municipio="alto-alegre"
+                  aria-label="Alto Alegre - 0% explorado"
+                >
+                  <span>0%</span>
+                </button>
+
+                <!-- MUCAJAÍ -->
+
+                <button
+                  type="button"
+                  class="municipio-progresso bloqueado municipio-mucajai"
+                  data-municipio="mucajai"
+                  aria-label="Mucajaí - 0% explorado"
+                >
+                  <span>0%</span>
+                </button>
+
+                <!-- CANTÁ -->
+
+                <button
+                  type="button"
+                  class="municipio-progresso bloqueado municipio-canta"
+                  data-municipio="canta"
+                  aria-label="Cantá - 0% explorado"
+                >
+                  <span>0%</span>
+                </button>
+
+                <!-- IRACEMA -->
+
+                <button
+                  type="button"
+                  class="municipio-progresso bloqueado municipio-iracema"
+                  data-municipio="iracema"
+                  aria-label="Iracema - 0% explorado"
+                >
+                  <span>0%</span>
+                </button>
+
+                <!-- CARACARAÍ -->
+
+                <button
+                  type="button"
+                  class="municipio-progresso bloqueado municipio-caracarai"
+                  data-municipio="caracarai"
+                  aria-label="Caracaraí - 0% explorado"
+                >
+                  <span>0%</span>
+                </button>
+
+                <!-- SÃO LUIZ -->
+
+                <button
+                  type="button"
+                  class="municipio-progresso bloqueado municipio-sao-luiz"
+                  data-municipio="sao-luiz"
+                  aria-label="São Luiz - 0% explorado"
+                >
+                  <span>0%</span>
+                </button>
+
+                <!-- CAROEBE -->
+
+                <button
+                  type="button"
+                  class="municipio-progresso bloqueado municipio-caroebe"
+                  data-municipio="caroebe"
+                  aria-label="Caroebe - 0% explorado"
+                >
+                  <span>0%</span>
+                </button>
+
+                <!-- RORAINÓPOLIS -->
+
+                <button
+                  type="button"
+                  class="municipio-progresso bloqueado municipio-rorainopolis"
+                  data-municipio="rorainopolis"
+                  aria-label="Rorainópolis - 0% explorado"
+                >
+                  <span>0%</span>
+                </button>
+
+                <!-- SÃO JOÃO DA BALIZA -->
+
+                <button
+                  type="button"
+                  class="municipio-progresso bloqueado municipio-sao-joao"
+                  data-municipio="sao-joao-da-baliza"
+                  aria-label="São João da Baliza - 0% explorado"
+                >
+                  <span>0%</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- DIVISÓRIA -->
+            <div class="bventure-divisoria" aria-hidden="true"></div>
+
+            <!-- =========================================
                      SEU PROGRESSO
                 ========================================== -->
 
-                <div class="inicio-secao-titulo progresso-titulo">
+            <div class="inicio-secao-titulo progresso-titulo">
+              <div>
+                <span class="inicio-secao-etiqueta"> JORNADA </span>
 
-                    <div>
+                <h2>Seu progresso</h2>
+              </div>
+            </div>
 
-                        <span class="inicio-secao-etiqueta">
-                            JORNADA
-                        </span>
+            <div class="progresso-grid">
+              <!-- EXPLORAÇÃO -->
 
-                        <h2>
-                            Seu progresso
-                        </h2>
+              <article class="progresso-card">
+                <div class="progresso-card-brilho"></div>
 
-                    </div>
-
+                <div class="progresso-icone">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.191.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934a1.125 1.125 0 0 1-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689A1.125 1.125 0 0 0 3 6.695V20.18c0 .836.88 1.38 1.628 1.006l3.869-1.934a1.125 1.125 0 0 1 1.006 0l4.994 2.497a1.125 1.125 0 0 0 1.006 0Z"
+                    />
+                  </svg>
                 </div>
 
+                <div class="progresso-info">
+                  <span class="progresso-mini"> EXPLORAÇÃO </span>
 
-                <div class="progresso-grid">
+                  <strong id="estatisticaExploracao"> 0% </strong>
 
-
-                    <!-- EXPLORAÇÃO -->
-
-                    <article class="progresso-card">
-
-                        <div class="progresso-card-brilho"></div>
-
-                        <div class="progresso-icone">
-
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.191.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934a1.125 1.125 0 0 1-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689A1.125 1.125 0 0 0 3 6.695V20.18c0 .836.88 1.38 1.628 1.006l3.869-1.934a1.125 1.125 0 0 1 1.006 0l4.994 2.497a1.125 1.125 0 0 0 1.006 0Z"
-                                />
-                            </svg>
-
-                        </div>
-
-
-                        <div class="progresso-info">
-
-                            <span class="progresso-mini">
-                                EXPLORAÇÃO
-                            </span>
-
-                            <strong id="estatisticaExploracao">
-                                0%
-                            </strong>
-
-                            <span class="progresso-descricao">
-                                de Roraima explorado
-                            </span>
-
-                        </div>
-
-
-                        <span class="progresso-canto">
-                            %
-                        </span>
-
-                    </article>
-
-
-                    <!-- LOCAIS -->
-
-                    <article class="progresso-card">
-
-                        <div class="progresso-card-brilho"></div>
-
-                        <div class="progresso-icone">
-
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M12 21s6-5.686 6-12A6 6 0 1 0 6 9c0 6.314 6 12 6 12Z"
-                                />
-
-                                <circle
-                                    cx="12"
-                                    cy="9"
-                                    r="2.2"
-                                />
-                            </svg>
-
-                        </div>
-
-
-                        <div class="progresso-info">
-
-                            <span class="progresso-mini">
-                                DESCOBERTAS
-                            </span>
-
-                            <strong id="estatisticaLocais">
-                                0
-                            </strong>
-
-                            <span class="progresso-descricao">
-                                locais desbloqueados
-                            </span>
-
-                        </div>
-
-
-                        <span class="progresso-canto">
-                            +
-                        </span>
-
-                    </article>
-
-
-                    <!-- MISSÕES -->
-
-                    <article class="progresso-card">
-
-                        <div class="progresso-card-brilho"></div>
-
-                        <div class="progresso-icone">
-
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                aria-hidden="true"
-                            >
-                                <circle
-                                    cx="12"
-                                    cy="12"
-                                    r="8"
-                                />
-
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="m8.8 12 2.1 2.1 4.4-4.5"
-                                />
-                            </svg>
-
-                        </div>
-
-
-                        <div class="progresso-info">
-
-                            <span class="progresso-mini">
-                                MISSÕES
-                            </span>
-
-                            <strong id="estatisticaMissoes">
-                                0
-                            </strong>
-
-                            <span class="progresso-descricao">
-                                extras concluídas
-                            </span>
-
-                        </div>
-
-
-                        <span class="progresso-canto">
-                            ✓
-                        </span>
-
-                    </article>
-
-
-                    <!-- RECOMPENSAS -->
-
-                    <article class="progresso-card">
-
-                        <div class="progresso-card-brilho"></div>
-
-                        <div class="progresso-icone">
-
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M21 11.25v8.25A2.25 2.25 0 0 1 18.75 21H5.25A2.25 2.25 0 0 1 3 18.75v-8.25M12 4.875A2.625 2.625 0 1 0 6.75 4.875C6.75 8.25 12 9.75 12 9.75s5.25-1.5 5.25-4.875a2.625 2.625 0 1 0-5.25 0ZM2.25 9.75h19.5v4.5H2.25v-4.5ZM12 9.75V21"
-                                />
-                            </svg>
-
-                        </div>
-
-
-                        <div class="progresso-info">
-
-                            <span class="progresso-mini">
-                                PRÊMIOS
-                            </span>
-
-                            <strong id="estatisticaRecompensas">
-                                0
-                            </strong>
-
-                            <span class="progresso-descricao">
-                                recompensas obtidas
-                            </span>
-
-                        </div>
-
-
-                        <span class="progresso-canto">
-                            ★
-                        </span>
-
-                    </article>
-
-
+                  <span class="progresso-descricao">
+                    de Roraima explorado
+                  </span>
                 </div>
 
-          
+                <span class="progresso-canto"> % </span>
+              </article>
 
-                <section class="bv-explore-perto">
-                <div class="bv-recomendacoes-titulo">
-                    
-                    <h2>
-                        <svg
-                            class="bv-heroicon"
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                        >
-                            <path
-                                d="M12 21s7-5.25 7-12a7 7 0 1 0-14 0c0 6.75 7 12 7 12Z"
-                            />
-                            <circle cx="12" cy="9" r="2.5" />
-                        </svg>
+              <!-- LOCAIS -->
 
-                        Explore perto de você
-                    </h2>
+              <article class="progresso-card">
+                <div class="progresso-card-brilho"></div>
 
-                    
+                <div class="progresso-icone">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 21s6-5.686 6-12A6 6 0 1 0 6 9c0 6.314 6 12 6 12Z"
+                    />
+
+                    <circle cx="12" cy="9" r="2.2" />
+                  </svg>
                 </div>
 
-                <div
-                    id="recomendacoesProximas"
-                    class="bv-recomendacoes-lista"
-                ></div>
+                <div class="progresso-info">
+                  <span class="progresso-mini"> DESCOBERTAS </span>
+
+                  <strong id="estatisticaLocais"> 0 </strong>
+
+                  <span class="progresso-descricao">
+                    locais desbloqueados
+                  </span>
+                </div>
+
+                <span class="progresso-canto"> + </span>
+              </article>
+
+              <!-- MISSÕES -->
+
+              <article class="progresso-card">
+                <div class="progresso-card-brilho"></div>
+
+                <div class="progresso-icone">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="8" />
+
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="m8.8 12 2.1 2.1 4.4-4.5"
+                    />
+                  </svg>
+                </div>
+
+                <div class="progresso-info">
+                  <span class="progresso-mini"> MISSÕES </span>
+
+                  <strong id="estatisticaMissoes"> 0 </strong>
+
+                  <span class="progresso-descricao"> extras concluídas </span>
+                </div>
+
+                <span class="progresso-canto"> ✓ </span>
+              </article>
+
+              <!-- RECOMPENSAS -->
+
+              <article class="progresso-card">
+                <div class="progresso-card-brilho"></div>
+
+                <div class="progresso-icone">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M21 11.25v8.25A2.25 2.25 0 0 1 18.75 21H5.25A2.25 2.25 0 0 1 3 18.75v-8.25M12 4.875A2.625 2.625 0 1 0 6.75 4.875C6.75 8.25 12 9.75 12 9.75s5.25-1.5 5.25-4.875a2.625 2.625 0 1 0-5.25 0ZM2.25 9.75h19.5v4.5H2.25v-4.5ZM12 9.75V21"
+                    />
+                  </svg>
+                </div>
+
+                <div class="progresso-info">
+                  <span class="progresso-mini"> PRÊMIOS </span>
+
+                  <strong id="estatisticaRecompensas"> 0 </strong>
+
+                  <span class="progresso-descricao"> recompensas obtidas </span>
+                </div>
+
+                <span class="progresso-canto"> ★ </span>
+              </article>
+            </div>
+
+            <section class="bv-explore-perto">
+              <div class="inicio-secao-titulo bv-recomendacoes-titulo">
+                <div>
+                  <span class="inicio-secao-etiqueta">RECOMENDAÇÕES</span>
+
+                  <h2>Explore perto de você</h2>
+                </div>
+              </div>
+
+              <div
+                id="recomendacoesProximas"
+                class="bv-recomendacoes-lista"
+              ></div>
             </section>
-
-             </div> <!-- Fecha .inicio -->
-
+          </div>
+          <!-- Fecha .inicio -->
         </section>
-
-
-       
-
-
 
         <!-- =================================================
              MISSÕES
         ================================================== -->
 
-        <section
-            class="tela"
-            id="telaMissoes"
-            data-tela="missoes"
-        >
-
-            <div class="missoes">
-
-
-                <!-- =========================================
+        <section class="tela" id="telaMissoes" data-tela="missoes">
+          <div class="missoes">
+            <!-- =========================================
                      CABEÇALHO
                 ========================================== -->
 
-                <header class="missoes-topo">
+            <header class="missoes-topo">
+              <span class="missoes-etiqueta"> EXPLORE RORAIMA </span>
 
-                    <span class="missoes-etiqueta">
-                        EXPLORE RORAIMA
-                    </span>
+              <h1>Missões</h1>
+            </header>
 
-                    <h1>
-                        Missões
-                    </h1>
-
-                </header>
-
-
-                <!-- =========================================
+            <!-- =========================================
                      BOA VISTA
                 ========================================== -->
 
-                <section class="missao-destaque">
+            <section class="missao-destaque">
+              <div class="missao-destaque-fundo"></div>
 
-                    <div class="missao-destaque-fundo"></div>
+              <div class="missao-destaque-overlay"></div>
 
-                    <div class="missao-destaque-overlay"></div>
+              <div class="missao-destaque-conteudo-simples">
+                <div class="missao-nome">
+                  <span> EXPLORE </span>
 
-                    <div class="missao-destaque-conteudo-simples">
+                  <h2>Boa Vista</h2>
+                </div>
 
-                        <div class="missao-nome">
+                <div class="missao-progresso">
+                  <div class="missao-progresso-topo">
+                    <span> Progresso da exploração </span>
 
-                            <span>
-                                EXPLORE
-                            </span>
+                    <strong id="progressoBoaVista"> 0% </strong>
+                  </div>
 
-                            <h2>
-                                Boa Vista
-                            </h2>
+                  <div class="missao-barra">
+                    <div
+                      class="missao-barra-preenchimento"
+                      id="barraBoaVista"
+                    ></div>
+                  </div>
+                </div>
 
-                        </div>
+                <button
+                  type="button"
+                  class="botao-explorar"
+                  id="explorarBoaVista"
+                >
+                  <span> Explorar Boa Vista </span>
 
-
-                        <div class="missao-progresso">
-
-                            <div class="missao-progresso-topo">
-
-                                <span>
-                                    Progresso da exploração
-                                </span>
-
-                                <strong id="progressoBoaVista">
-                                    0%
-                                </strong>
-
-                            </div>
-
-
-                            <div class="missao-barra">
-
-                                <div
-                                    class="missao-barra-preenchimento"
-                                    id="barraBoaVista"
-                                ></div>
-
-                            </div>
-
-                        </div>
-
-
-                        <button
-                            type="button"
-                            class="botao-explorar"
-                            id="explorarBoaVista"
-                        >
-
-                            <span>
-                                Explorar Boa Vista
-                            </span>
-
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2.2"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="m9 18 6-6-6-6"
-                                />
-                            </svg>
-
-                        </button>
-
-                    </div>
-
-                </section>
-
-                
-                
-                <!-- DIVISÓRIA -->
-                <div
-                    class="bventure-divisoria"
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
                     aria-hidden="true"
-                ></div>
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="m9 18 6-6-6-6"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </section>
 
-                <!-- =========================================
+            <!-- DIVISÓRIA -->
+            <div class="bventure-divisoria" aria-hidden="true"></div>
+
+            <!-- =========================================
                      OUTROS MUNICÍPIOS
                 ========================================== -->
 
-                <div class="missoes-secao-titulo">
+            <div class="missoes-secao-titulo">
+              <div>
+                <span> PRÓXIMOS DESTINOS </span>
 
-                    <div>
+                <h2>Outros municípios</h2>
+              </div>
 
-                        <span>
-                            PRÓXIMOS DESTINOS
-                        </span>
+              <strong> 14 </strong>
+            </div>
 
-                        <h2>
-                            Outros municípios
-                        </h2>
-
-                    </div>
-
-                    <strong>
-                        14
-                    </strong>
-
-                </div>
-
-
-                <!-- =========================================
+            <!-- =========================================
                      GRID DOS MUNICÍPIOS
                 ========================================== -->
 
-                <div class="municipios-grid">
+            <div class="municipios-grid">
+              <!-- ALTO ALEGRE -->
 
+              <article class="municipio-card bloqueado">
+                <div class="municipio-cadeado">🔒</div>
 
-                    <!-- ALTO ALEGRE -->
+                <div>
+                  <h3>Alto Alegre</h3>
 
-                    <article class="municipio-card bloqueado">
+                  <span> Bloqueado </span>
+                </div>
+              </article>
 
-                        <div class="municipio-cadeado">
-                            🔒
-                        </div>
+              <!-- AMAJARI -->
 
-                        <div>
+              <article class="municipio-card bloqueado">
+                <div class="municipio-cadeado">🔒</div>
 
-                            <h3>
-                                Alto Alegre
-                            </h3>
+                <div>
+                  <h3>Amajari</h3>
 
-                            <span>
-                                Bloqueado
-                            </span>
+                  <span> Bloqueado </span>
+                </div>
+              </article>
 
-                        </div>
+              <!-- BONFIM -->
 
-                    </article>
+              <article class="municipio-card bloqueado">
+                <div class="municipio-cadeado">🔒</div>
 
+                <div>
+                  <h3>Bonfim</h3>
 
-                    <!-- AMAJARI -->
+                  <span> Bloqueado </span>
+                </div>
+              </article>
 
-                    <article class="municipio-card bloqueado">
+              <!-- CANTÁ -->
 
-                        <div class="municipio-cadeado">
-                            🔒
-                        </div>
+              <article class="municipio-card bloqueado">
+                <div class="municipio-cadeado">🔒</div>
 
-                        <div>
+                <div>
+                  <h3>Cantá</h3>
 
-                            <h3>
-                                Amajari
-                            </h3>
+                  <span> Bloqueado </span>
+                </div>
+              </article>
 
-                            <span>
-                                Bloqueado
-                            </span>
+              <!-- CARACARAÍ -->
 
-                        </div>
+              <article class="municipio-card bloqueado">
+                <div class="municipio-cadeado">🔒</div>
 
-                    </article>
+                <div>
+                  <h3>Caracaraí</h3>
 
+                  <span> Bloqueado </span>
+                </div>
+              </article>
 
-                    <!-- BONFIM -->
+              <!-- CAROEBE -->
 
-                    <article class="municipio-card bloqueado">
+              <article class="municipio-card bloqueado">
+                <div class="municipio-cadeado">🔒</div>
 
-                        <div class="municipio-cadeado">
-                            🔒
-                        </div>
+                <div>
+                  <h3>Caroebe</h3>
 
-                        <div>
+                  <span> Bloqueado </span>
+                </div>
+              </article>
 
-                            <h3>
-                                Bonfim
-                            </h3>
+              <!-- IRACEMA -->
 
-                            <span>
-                                Bloqueado
-                            </span>
+              <article class="municipio-card bloqueado">
+                <div class="municipio-cadeado">🔒</div>
 
-                        </div>
+                <div>
+                  <h3>Iracema</h3>
 
-                    </article>
+                  <span> Bloqueado </span>
+                </div>
+              </article>
 
+              <!-- MUCAJAÍ -->
 
-                    <!-- CANTÁ -->
+              <article class="municipio-card bloqueado">
+                <div class="municipio-cadeado">🔒</div>
 
-                    <article class="municipio-card bloqueado">
+                <div>
+                  <h3>Mucajaí</h3>
 
-                        <div class="municipio-cadeado">
-                            🔒
-                        </div>
+                  <span> Bloqueado </span>
+                </div>
+              </article>
 
-                        <div>
+              <!-- NORMANDIA -->
 
-                            <h3>
-                                Cantá
-                            </h3>
+              <article class="municipio-card bloqueado">
+                <div class="municipio-cadeado">🔒</div>
 
-                            <span>
-                                Bloqueado
-                            </span>
+                <div>
+                  <h3>Normandia</h3>
 
-                        </div>
+                  <span> Bloqueado </span>
+                </div>
+              </article>
 
-                    </article>
+              <!-- PACARAIMA -->
 
+              <article class="municipio-card bloqueado">
+                <div class="municipio-cadeado">🔒</div>
 
-                    <!-- CARACARAÍ -->
+                <div>
+                  <h3>Pacaraima</h3>
 
-                    <article class="municipio-card bloqueado">
+                  <span> Bloqueado </span>
+                </div>
+              </article>
 
-                        <div class="municipio-cadeado">
-                            🔒
-                        </div>
+              <!-- RORAINÓPOLIS -->
 
-                        <div>
+              <article class="municipio-card bloqueado">
+                <div class="municipio-cadeado">🔒</div>
 
-                            <h3>
-                                Caracaraí
-                            </h3>
+                <div>
+                  <h3>Rorainópolis</h3>
 
-                            <span>
-                                Bloqueado
-                            </span>
+                  <span> Bloqueado </span>
+                </div>
+              </article>
 
-                        </div>
+              <!-- SÃO JOÃO DA BALIZA -->
 
-                    </article>
+              <article class="municipio-card bloqueado">
+                <div class="municipio-cadeado">🔒</div>
 
+                <div>
+                  <h3>São João da Baliza</h3>
 
-                    <!-- CAROEBE -->
+                  <span> Bloqueado </span>
+                </div>
+              </article>
 
-                    <article class="municipio-card bloqueado">
+              <!-- SÃO LUIZ -->
 
-                        <div class="municipio-cadeado">
-                            🔒
-                        </div>
+              <article class="municipio-card bloqueado">
+                <div class="municipio-cadeado">🔒</div>
 
-                        <div>
+                <div>
+                  <h3>São Luiz</h3>
 
-                            <h3>
-                                Caroebe
-                            </h3>
+                  <span> Bloqueado </span>
+                </div>
+              </article>
 
-                            <span>
-                                Bloqueado
-                            </span>
+              <!-- UIRAMUTÃ -->
 
-                        </div>
+              <article class="municipio-card bloqueado">
+                <div class="municipio-cadeado">🔒</div>
 
-                    </article>
+                <div>
+                  <h3>Uiramutã</h3>
 
+                  <span> Bloqueado </span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
 
-                    <!-- IRACEMA -->
+        <!-- =====================================================
+     BVENTURE — TELA DE RECOMPENSAS
+===================================================== -->
 
-                    <article class="municipio-card bloqueado">
+        <section class="tela tela-recompensas" data-tela="recompensas">
+          <div class="recompensas-container">
+            <!-- CABEÇALHO -->
+            <header class="recompensas-cabecalho">
+              <span class="recompensas-etiqueta">BENEFÍCIOS EXCLUSIVOS</span>
+              <h1>Recompensas</h1>
+              <p class="recompensas-descricao">
+                Explore Boa Vista, desbloqueie pontos turísticos e aproveite
+                benefícios especiais dos nossos parceiros.
+              </p>
+            </header>
 
-                        <div class="municipio-cadeado">
-                            🔒
-                        </div>
+            <!-- GRADE DE TICKETS -->
+            <div class="recompensas-grid">
+              <!-- RECOMPENSA BOM CAFÉ -->
+              <article class="recompensa-card">
+                <!-- ESQUERDA: APENAS DESCONTO -->
+                <div class="recompensa-card-destaque">
+                  <span class="recompensa-parceiro">PARCEIRO BVENTURE</span>
 
-                        <div>
+                  <div class="recompensa-desconto">
+                    <strong>15%</strong>
+                    <span>DE DESCONTO</span>
+                  </div>
 
-                            <h3>
-                                Iracema
-                            </h3>
-
-                            <span>
-                                Bloqueado
-                            </span>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- MUCAJAÍ -->
-
-                    <article class="municipio-card bloqueado">
-
-                        <div class="municipio-cadeado">
-                            🔒
-                        </div>
-
-                        <div>
-
-                            <h3>
-                                Mucajaí
-                            </h3>
-
-                            <span>
-                                Bloqueado
-                            </span>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- NORMANDIA -->
-
-                    <article class="municipio-card bloqueado">
-
-                        <div class="municipio-cadeado">
-                            🔒
-                        </div>
-
-                        <div>
-
-                            <h3>
-                                Normandia
-                            </h3>
-
-                            <span>
-                                Bloqueado
-                            </span>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- PACARAIMA -->
-
-                    <article class="municipio-card bloqueado">
-
-                        <div class="municipio-cadeado">
-                            🔒
-                        </div>
-
-                        <div>
-
-                            <h3>
-                                Pacaraima
-                            </h3>
-
-                            <span>
-                                Bloqueado
-                            </span>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- RORAINÓPOLIS -->
-
-                    <article class="municipio-card bloqueado">
-
-                        <div class="municipio-cadeado">
-                            🔒
-                        </div>
-
-                        <div>
-
-                            <h3>
-                                Rorainópolis
-                            </h3>
-
-                            <span>
-                                Bloqueado
-                            </span>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- SÃO JOÃO DA BALIZA -->
-
-                    <article class="municipio-card bloqueado">
-
-                        <div class="municipio-cadeado">
-                            🔒
-                        </div>
-
-                        <div>
-
-                            <h3>
-                                São João da Baliza
-                            </h3>
-
-                            <span>
-                                Bloqueado
-                            </span>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- SÃO LUIZ -->
-
-                    <article class="municipio-card bloqueado">
-
-                        <div class="municipio-cadeado">
-                            🔒
-                        </div>
-
-                        <div>
-
-                            <h3>
-                                São Luiz
-                            </h3>
-
-                            <span>
-                                Bloqueado
-                            </span>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- UIRAMUTÃ -->
-
-                    <article class="municipio-card bloqueado">
-
-                        <div class="municipio-cadeado">
-                            🔒
-                        </div>
-
-                        <div>
-
-                            <h3>
-                                Uiramutã
-                            </h3>
-
-                            <span>
-                                Bloqueado
-                            </span>
-
-                        </div>
-
-                    </article>
-
-
+                  <div class="recompensa-estabelecimento">
+                    <span>BENEFÍCIO EXCLUSIVO</span>
+                  </div>
                 </div>
 
-            </div>
-
-        </section>
-
-                <!-- =====================================================
-            RECOMPENSAS
-        ====================================================== -->
-
-        
-        <!-- =====================================================
-            BVENTURE — TELA DE RECOMPENSAS
-        ===================================================== -->
-
-        <section
-            class="tela tela-recompensas"
-            data-tela="recompensas"
-        >
-
-            <div class="recompensas-container">
-
-                <!-- CABEÇALHO -->
-
-                <header class="recompensas-cabecalho">
-
-                    <span class="recompensas-etiqueta">
-                        BENEFÍCIOS EXCLUSIVOS
+                <!-- DIREITA: STATUS, CATEGORIA, EMPRESA, FRASE E AÇÃO -->
+                <div class="recompensa-card-conteudo">
+                  <div class="recompensa-card-topo">
+                    <span
+                      class="recompensa-status"
+                      id="recompensaBomCafeStatus"
+                      data-status="carregando"
+                    >
+                      Verificando...
                     </span>
 
-                    <h1>Recompensas</h1>
+                    <span class="recompensa-categoria">Gastronomia</span>
+                  </div>
 
-                    <p class="recompensas-descricao">
-                        Explore Boa Vista, desbloqueie pontos
-                        turísticos e aproveite benefícios
-                        especiais dos nossos parceiros.
-                    </p>
+                  <div class="recompensa-estabelecimento">
+                    <h2>Bom Café</h2>
+                  </div>
 
-                </header>
+                  <h3>Uma pausa especial na sua aventura!</h3>
 
-
-                <!-- RECOMPENSA BOM CAFÉ -->
-
-                <article class="recompensa-card">
-
-                    <!-- IMAGEM / DESTAQUE -->
-
-                    <div class="recompensa-card-destaque">
-
-                        <span class="recompensa-parceiro">
-                            PARCEIRO BVENTURE
-                        </span>
-
-                        <div class="recompensa-desconto">
-
-                            <strong>15%</strong>
-
-                            <span>DE DESCONTO</span>
-
-                        </div>
-
-                        <div class="recompensa-estabelecimento">
-
-                            <span>BENEFÍCIO EXCLUSIVO</span>
-
-                            <h2>Bom Café</h2>
-
-                        </div>
-
+                  <!-- Mantido fora da visão no ticket via CSS; útil para acessibilidade/JS -->
+                  <div class="recompensa-requisito">
+                    <span class="recompensa-requisito-icone">★</span>
+                    <div>
+                      <strong>Como liberar</strong>
+                      <p id="recompensaBomCafeRequisito">
+                        Explore 1 ponto turístico para liberar.
+                      </p>
                     </div>
+                  </div>
 
+                  <button
+                    type="button"
+                    class="recompensa-botao"
+                    id="recompensaBomCafeBotao"
+                    disabled
+                  >
+                    Verificando recompensa...
+                  </button>
 
-                    <!-- INFORMAÇÕES -->
-
-                    <div class="recompensa-card-conteudo">
-
-                        <div class="recompensa-card-topo">
-
-                            <span
-                                class="recompensa-status"
-                                id="recompensaBomCafeStatus"
-                                data-status="carregando"
-                            >
-                                Verificando...
-                            </span>
-
-                            <span class="recompensa-categoria">
-                                Gastronomia
-                            </span>
-
-                        </div>
-
-
-                        <h3>
-                            Uma pausa especial na sua aventura!
-                        </h3>
-
-                    
-
-
-                        <!-- REQUISITO -->
-
-                                                
-                        <div class="recompensa-requisito">
-
-                            <span class="recompensa-requisito-icone">
-                                ★
-                            </span>
-
-                            <div>
-                                <strong>
-                                    Como liberar
-                                </strong>
-
-                                <p id="recompensaBomCafeRequisito">
-                                    Explore 1 ponto turístico para liberar.
-                                </p>
-                            </div>
-
-                        </div>
-
-
-                        <!-- BOTÃO -->
-
-                        <button
-                            type="button"
-                            class="recompensa-botao"
-                            id="recompensaBomCafeBotao"
-                            disabled
-                        >
-                            Verificando recompensa...
-                        </button>
-
-
-                        <!-- FEEDBACK -->
-
-                        <p
-                            class="recompensa-feedback"
-                            id="recompensaBomCafeFeedback"
-                            role="status"
-                            aria-live="polite"
-                        ></p>
-
-
-
-                    </div>
-
-                </article>
-
-
+                  <p
+                    class="recompensa-feedback"
+                    id="recompensaBomCafeFeedback"
+                    role="status"
+                    aria-live="polite"
+                  ></p>
+                </div>
+              </article>
             </div>
-
+          </div>
         </section>
-
-
         <!-- =====================================================
              EMPRESAS
         ====================================================== -->
 
-        <section
-            class="tela tela-empresas"
-            data-tela="empresas"
-        >
+        <section class="tela tela-empresas" data-tela="empresas">
+          <div class="empresas-container">
+            <!-- CABEÇALHO -->
 
-            <div class="empresas-container">
+            <header class="empresas-cabecalho">
+              <span class="empresas-etiqueta" data-i18n="empresas-etiqueta">
+                PARCEIROS
+              </span>
 
+              <h1 data-i18n="empresas-nome">Empresas</h1>
+            </header>
 
-                <!-- CABEÇALHO -->
+            <!-- ESTADO VAZIO -->
 
-                <header class="empresas-cabecalho">
-                <span
-                    class="empresas-etiqueta"
-                    data-i18n="empresas-etiqueta"
-                >
-                    PARCEIROS
+            <div class="empresas-vazio">
+              <!-- ELEMENTO DA LUPA -->
+
+              <div class="busca-parceiros">
+                <div class="busca-brilho busca-brilho-1"></div>
+
+                <div class="busca-brilho busca-brilho-2"></div>
+
+                <div class="busca-brilho busca-brilho-3"></div>
+
+                <div class="busca-circulo-externo">
+                  <div class="busca-circulo">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      aria-hidden="true"
+                    >
+                      <circle cx="11" cy="11" r="6.5"></circle>
+
+                      <path d="m16 16 4.2 4.2" stroke-linecap="round"></path>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TEXTO -->
+
+              <div class="empresas-vazio-texto">
+                <span class="empresas-status" data-i18n="empresas-em-breve">
+                  EM BREVE
                 </span>
 
-                <h1 data-i18n="empresas-nome">
-                    Empresas
-                </h1>
+                <h2 data-i18n="empresas-titulo">Novos parceiros a caminho</h2>
 
-                </header>
+                <p data-i18n="empresas-descricao">
+                  Estamos buscando empresas parceiras para trazer novas
+                  recompensas para suas aventuras.
+                </p>
 
+                <div class="empresas-aviso">
+                  <span class="empresas-aviso-ponto"></span>
 
-                <!-- ESTADO VAZIO -->
-
-                <div class="empresas-vazio">
-
-
-                    <!-- ELEMENTO DA LUPA -->
-
-                    <div class="busca-parceiros">
-
-                        <div class="busca-brilho busca-brilho-1"></div>
-
-                        <div class="busca-brilho busca-brilho-2"></div>
-
-                        <div class="busca-brilho busca-brilho-3"></div>
-
-
-                        <div class="busca-circulo-externo">
-
-                            <div class="busca-circulo">
-
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.8"
-                                    aria-hidden="true"
-                                >
-
-                                    <circle
-                                        cx="11"
-                                        cy="11"
-                                        r="6.5"
-                                    ></circle>
-
-                                    <path
-                                        d="m16 16 4.2 4.2"
-                                        stroke-linecap="round"
-                                    ></path>
-
-                                </svg>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- TEXTO -->
-
-                <div class="empresas-vazio-texto">
-
-                    <span
-                        class="empresas-status"
-                        data-i18n="empresas-em-breve"
-                    >
-                        EM BREVE
-                    </span>
-
-                    <h2 data-i18n="empresas-titulo">
-                        Novos parceiros a caminho
-                    </h2>
-
-                    <p data-i18n="empresas-descricao">
-                        Estamos buscando empresas parceiras para trazer novas recompensas para suas aventuras.
-                    </p>
-
-                    <div class="empresas-aviso">
-
-                        <span class="empresas-aviso-ponto"></span>
-
-                        <span data-i18n="empresas-aviso">
-                            Em breve, você encontrará nossos parceiros por aqui.
-                        </span>
-
-                    </div>
-
+                  <span data-i18n="empresas-aviso">
+                    Em breve, você encontrará nossos parceiros por aqui.
+                  </span>
                 </div>
-
-                   
-
-                </div>
-
+              </div>
             </div>
-
+          </div>
         </section>
-
 
         <!-- =====================================================
              PERFIL
         ====================================================== -->
 
-        <section
-            class="tela tela-perfil"
-            id="telaPerfil"
-            data-tela="perfil"
-        >
-
-            <div class="perfil-container">
-
-
-                <!-- =============================================
+        <section class="tela tela-perfil" id="telaPerfil" data-tela="perfil">
+          <div class="perfil-container">
+            <!-- =============================================
                      CABEÇALHO
                 ============================================== -->
 
-              
+            <section class="perfil-jogador perfil-banner-topo">
+              <!-- Foto de fundo apenas do topo + degradê para o fundo do jogo -->
+              <div
+                class="perfil-capa-bg"
+                id="perfilCapaBg"
+                aria-hidden="true"
+              ></div>
+              <div class="perfil-capa-overlay" aria-hidden="true"></div>
 
-
-                <section class="perfil-jogador perfil-banner-topo">
-    <!-- Foto de fundo apenas do topo + degradê para o fundo do jogo -->
-    <div class="perfil-capa-bg" id="perfilCapaBg" aria-hidden="true"></div>
-    <div class="perfil-capa-overlay" aria-hidden="true"></div>
-
-    <!-- Linha horizontal: Avatar | Barra vertical + Nome/Nick | Botão Editar -->
-    <div class="perfil-topo-linha">
-        <div
-            class="perfil-avatar-area perfil-avatar-clicavel"
-            id="botaoEditarAvatar"
-            role="button"
-            tabindex="0"
-            aria-label="Alterar avatar"
-        >
-            <div class="perfil-avatar-borda">
-                <div class="perfil-avatar">
-                    <img id="perfilAvatar" src="" alt="Avatar do jogador">
-                    <div class="perfil-avatar-placeholder" id="perfilAvatarPlaceholder" aria-hidden="true">
-                        J
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="perfil-identidade">
-            <h2 id="perfilNome">Jogador</h2>
-            <span id="perfilNick">@jogador</span>
-        </div>
-
-        <button
-            type="button"
-            class="perfil-botao-editar-capa"
-            id="botaoEditarCapa"
-            aria-label="Alterar foto de fundo do perfil"
-        >
-            <span>Editar</span>
-        </button>
-    </div>
-</section>
-
-                <!-- DIVISÓRIA -->
+              <!-- Linha horizontal: Avatar | Barra vertical + Nome/Nick | Botão Editar -->
+              <div class="perfil-topo-linha">
                 <div
-                    class="bventure-divisoria"
-                    aria-hidden="true"
-                ></div>
+                  class="perfil-avatar-area perfil-avatar-clicavel"
+                  id="botaoEditarAvatar"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Alterar avatar"
+                >
+                  <div class="perfil-avatar-borda">
+                    <div class="perfil-avatar">
+                      <img id="perfilAvatar" src="" alt="Avatar do jogador" />
+                      <div
+                        class="perfil-avatar-placeholder"
+                        id="perfilAvatarPlaceholder"
+                        aria-hidden="true"
+                      >
+                        J
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-                <!-- =============================================
+                <div class="perfil-identidade">
+                  <h2 id="perfilNome">Jogador</h2>
+                  <span id="perfilNick">@jogador</span>
+                </div>
+
+                <button
+                  type="button"
+                  class="perfil-botao-editar-capa"
+                  id="botaoEditarCapa"
+                  aria-label="Alterar foto de fundo do perfil"
+                >
+                  <span>Editar</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- DIVISÓRIA -->
+            <div class="bventure-divisoria" aria-hidden="true"></div>
+
+            <!-- =============================================
                      ESTATÍSTICAS
                 ============================================== -->
 
-                <section class="perfil-estatisticas">
+            <section class="perfil-estatisticas">
+              <div class="perfil-secao-titulo">
+                <span> SUA JORNADA </span>
+
+                <h2>Estatísticas</h2>
+              </div>
+
+              <div class="perfil-estatisticas-grid">
+                <!-- LOCAIS -->
+
+                <article class="perfil-estatistica">
+                  <div class="perfil-estatistica-icone verde">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11Z"
+                      />
+
+                      <circle cx="12" cy="10" r="2" />
+                    </svg>
+                  </div>
+
+                  <strong id="perfilLocais"> 0 </strong>
+
+                  <span> Locais desbloqueados </span>
+                </article>
+
+                <!-- RECOMPENSAS -->
+
+                <article class="perfil-estatistica">
+                  <div class="perfil-estatistica-icone ciano">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="8" width="18" height="13" rx="2" />
+
+                      <path d="M12 8v13" />
+
+                      <path d="M3 12h18" />
+
+                      <path d="M12 8H8.5A2.5 2.5 0 1 1 11 5.5L12 8Z" />
+
+                      <path d="M12 8h3.5A2.5 2.5 0 1 0 13 5.5L12 8Z" />
+                    </svg>
+                  </div>
+
+                  <strong id="perfilRecompensas"> 0 </strong>
+
+                  <span> Recompensas obtidas </span>
+                </article>
+
+                <!-- MISSÕES EXTRAS -->
+
+                <article class="perfil-estatistica">
+                  <div class="perfil-estatistica-icone amarelo">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="8" />
+
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="m9 12 2 2 4-4"
+                      />
+                    </svg>
+                  </div>
+
+                  <strong id="perfilMissoesExtras"> 0 </strong>
+
+                  <span> Missões extras </span>
+                </article>
+
+                <!-- EXPLORAÇÃO -->
+
+                <article class="perfil-estatistica">
+                  <div class="perfil-estatistica-icone ciano">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M9 18 3.5 20.5V6L9 3.5l6 2.5L20.5 3v14.5L15 20l-6-2Z"
+                      />
 
-                    <div class="perfil-secao-titulo">
+                      <path d="M9 3.5V18" />
 
-                        <span>
-                            SUA JORNADA
-                        </span>
+                      <path d="M15 6v14" />
+                    </svg>
+                  </div>
 
-                        <h2>
-                            Estatísticas
-                        </h2>
+                  <strong id="perfilExploracao"> 0% </strong>
 
-                    </div>
+                  <span> Exploração de Boa vista </span>
+                </article>
+              </div>
+            </section>
 
+            <!-- DIVISÓRIA -->
+            <div class="bventure-divisoria" aria-hidden="true"></div>
 
-                    <div class="perfil-estatisticas-grid">
-
-
-                        <!-- LOCAIS -->
-
-                        <article class="perfil-estatistica">
-
-                            <div class="perfil-estatistica-icone verde">
-
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    aria-hidden="true"
-                                >
-
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11Z"
-                                    />
-
-                                    <circle
-                                        cx="12"
-                                        cy="10"
-                                        r="2"
-                                    />
-
-                                </svg>
-
-                            </div>
-
-
-                            <strong id="perfilLocais">
-                                0
-                            </strong>
-
-                            <span>
-                                Locais desbloqueados
-                            </span>
-
-                        </article>
-
-
-                        <!-- RECOMPENSAS -->
-
-                        <article class="perfil-estatistica">
-
-                            <div class="perfil-estatistica-icone ciano">
-
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    aria-hidden="true"
-                                >
-
-                                    <rect
-                                        x="3"
-                                        y="8"
-                                        width="18"
-                                        height="13"
-                                        rx="2"
-                                    />
-
-                                    <path d="M12 8v13" />
-
-                                    <path d="M3 12h18" />
-
-                                    <path
-                                        d="M12 8H8.5A2.5 2.5 0 1 1 11 5.5L12 8Z"
-                                    />
-
-                                    <path
-                                        d="M12 8h3.5A2.5 2.5 0 1 0 13 5.5L12 8Z"
-                                    />
-
-                                </svg>
-
-                            </div>
-
-
-                            <strong id="perfilRecompensas">
-                                0
-                            </strong>
-
-                            <span>
-                                Recompensas obtidas
-                            </span>
-
-                        </article>
-
-
-                        <!-- MISSÕES EXTRAS -->
-
-                        <article class="perfil-estatistica">
-
-                            <div class="perfil-estatistica-icone amarelo">
-
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    aria-hidden="true"
-                                >
-
-                                    <circle
-                                        cx="12"
-                                        cy="12"
-                                        r="8"
-                                    />
-
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        d="m9 12 2 2 4-4"
-                                    />
-
-                                </svg>
-
-                            </div>
-
-
-                            <strong id="perfilMissoesExtras">
-                                0
-                            </strong>
-
-                            <span>
-                                Missões extras
-                            </span>
-
-                        </article>
-
-
-                        <!-- EXPLORAÇÃO -->
-
-                        <article class="perfil-estatistica">
-
-                            <div class="perfil-estatistica-icone ciano">
-
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2"
-                                    aria-hidden="true"
-                                >
-
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        d="M9 18 3.5 20.5V6L9 3.5l6 2.5L20.5 3v14.5L15 20l-6-2Z"
-                                    />
-
-                                    <path d="M9 3.5V18" />
-
-                                    <path d="M15 6v14" />
-
-                                </svg>
-
-                            </div>
-
-
-                            <strong id="perfilExploracao">
-                                0%
-                            </strong>
-
-                            <span>
-                                Exploração de Boa vista
-                            </span>
-
-                        </article>
-
-
-                    </div>
-
-                </section>
-
-                <!-- DIVISÓRIA -->
-                <div
-                    class="bventure-divisoria"
-                    aria-hidden="true"
-                ></div>
-
-                <!-- =============================================
+            <!-- =============================================
                      MINHA CONTA
                 ============================================== -->
 
-                <section class="perfil-menu">
+            <section class="perfil-menu">
+              <div class="perfil-secao-titulo">
+                <span> CONTA </span>
+
+                <h2>Minha conta</h2>
+              </div>
+
+              <!-- MEUS DADOS -->
+
+              <button type="button" class="perfil-opcao" id="botaoMeusDados">
+                <div class="perfil-opcao-icone">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="8" r="4" />
+
+                    <path stroke-linecap="round" d="M4 21a8 8 0 0 1 16 0" />
+                  </svg>
+                </div>
+
+                <div class="perfil-opcao-texto">
+                  <strong> Meus dados </strong>
+
+                  <span> Veja suas informações pessoais </span>
+                </div>
 
-                    <div class="perfil-secao-titulo">
-
-                        <span>
-                            CONTA
-                        </span>
-
-                        <h2>
-                            Minha conta
-                        </h2>
-
-                    </div>
-
-
-                    <!-- MEUS DADOS -->
-
-                    <button
-                        type="button"
-                        class="perfil-opcao"
-                        id="botaoMeusDados"
-                    >
-
-                        <div class="perfil-opcao-icone">
-
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                aria-hidden="true"
-                            >
-
-                                <circle
-                                    cx="12"
-                                    cy="8"
-                                    r="4"
-                                />
-
-                                <path
-                                    stroke-linecap="round"
-                                    d="M4 21a8 8 0 0 1 16 0"
-                                />
-
-                            </svg>
-
-                        </div>
-
-
-                        <div class="perfil-opcao-texto">
-
-                            <strong>
-                                Meus dados
-                            </strong>
-
-                            <span>
-                                Veja suas informações pessoais
-                            </span>
-
-                        </div>
-
-
-                        <svg
-                            class="perfil-opcao-seta"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            aria-hidden="true"
-                        >
-
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="m9 18 6-6-6-6"
-                            />
-
-                        </svg>
-
-                    </button>
-
-
-                    <!-- IDIOMA -->
-
-<div class="perfil-idioma-bloco">
-
-    <div class="perfil-opcao perfil-opcao-idioma">
-
-        <div class="perfil-opcao-icone">
-
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
-            >
-                <circle cx="12" cy="12" r="9"></circle>
-                <path d="M3 12h18"></path>
-                <path d="M12 3a15 15 0 0 1 0 18"></path>
-                <path d="M12 3a15 15 0 0 0 0 18"></path>
-            </svg>
-
-        </div>
-
-        <div class="perfil-opcao-texto">
-
-            <strong>
-                Idioma
-            </strong>
-
-            <span>
-                Escolha o idioma do BVenture
-            </span>
-
-        </div>
-
-    </div>
-
-
-    <div class="perfil-idiomas">
-
-        <button
-            type="button"
-            class="perfil-idioma ativo"
-            data-idioma="pt"
-        >
-            Português
-        </button>
-
-        <button
-            type="button"
-            class="perfil-idioma"
-            data-idioma="en"
-        >
-            English
-        </button>
-
-        <button
-            type="button"
-            class="perfil-idioma"
-            data-idioma="es"
-        >
-            Español
-        </button>
-
-    </div>
-
-</div>
-
-
-<div class="perfil-tema-box">
-
-    <div class="perfil-tema-topo">
-
-        <div class="perfil-tema-icone" aria-hidden="true">
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-            >
-                <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2"></path>
-                <path d="M12 20v2"></path>
-                <path d="m4.93 4.93 1.41 1.41"></path>
-                <path d="m17.66 17.66 1.41 1.41"></path>
-                <path d="M2 12h2"></path>
-                <path d="M20 12h2"></path>
-                <path d="m6.34 17.66-1.41 1.41"></path>
-                <path d="m19.07 4.93-1.41 1.41"></path>
-            </svg>
-        </div>
-
-        <div class="perfil-tema-textos">
-            <span class="perfil-tema-titulo">Tema do jogo</span>
-            <p class="perfil-tema-subtitulo">Escolha o tema do BVenture</p>
-        </div>
-
-    </div>
-
-    <div class="perfil-tema-opcoes" role="group" aria-label="Escolher tema">
-
-        <button
-            type="button"
-            class="perfil-tema-botao"
-            data-tema-opcao="escuro"
-        >
-            Escuro
-        </button>
-
-        <button
-            type="button"
-            class="perfil-tema-botao"
-            data-tema-opcao="claro"
-        >
-            Claro
-        </button>
-
-    </div>
-
-</div>
-
-                    <!-- SOBRE O BVENTURE -->
-
-                    <button
-                        type="button"
-                        class="perfil-opcao"
-                        id="botaoSobre"
-                    >
-
-                        <div class="perfil-opcao-icone">
-
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                aria-hidden="true"
-                            >
-
-                                <circle
-                                    cx="12"
-                                    cy="12"
-                                    r="9"
-                                />
-
-                                <path
-                                    stroke-linecap="round"
-                                    d="M12 11v6"
-                                />
-
-                                <path
-                                    stroke-linecap="round"
-                                    d="M12 7h.01"
-                                />
-
-                            </svg>
-
-                        </div>
-
-
-                        <div class="perfil-opcao-texto">
-
-                            <strong>
-                                Sobre o BVenture
-                            </strong>
-
-                            <span>
-                                Conheça mais sobre o projeto
-                            </span>
-
-                        </div>
-
-
-                        <svg
-                            class="perfil-opcao-seta"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            aria-hidden="true"
-                        >
-
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="m9 18 6-6-6-6"
-                            />
-
-                        </svg>
-
-                    </button>
-
-
-        <!-- AVALIAR O BVENTURE -->
-
-        <button
-            type="button"
-            class="perfil-opcao"
-            id="botaoAvaliarBventure"
-        >
-            <div class="perfil-opcao-icone">
                 <svg
+                  class="perfil-opcao-seta"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m9 18 6-6-6-6"
+                  />
+                </svg>
+              </button>
+
+              <!-- IDIOMA -->
+
+              <div class="perfil-idioma-bloco">
+                <div class="perfil-opcao perfil-opcao-idioma">
+                  <div class="perfil-opcao-icone">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M3 12h18"></path>
+                      <path d="M12 3a15 15 0 0 1 0 18"></path>
+                      <path d="M12 3a15 15 0 0 0 0 18"></path>
+                    </svg>
+                  </div>
+
+                  <div class="perfil-opcao-texto">
+                    <strong> Idioma </strong>
+
+                    <span> Escolha o idioma do BVenture </span>
+                  </div>
+                </div>
+
+                <div class="perfil-idiomas">
+                  <button
+                    type="button"
+                    class="perfil-idioma ativo"
+                    data-idioma="pt"
+                  >
+                    Português
+                  </button>
+
+                  <button type="button" class="perfil-idioma" data-idioma="en">
+                    English
+                  </button>
+
+                  <button type="button" class="perfil-idioma" data-idioma="es">
+                    Español
+                  </button>
+                </div>
+              </div>
+
+              <div class="perfil-tema-box">
+                <div class="perfil-tema-topo">
+                  <div class="perfil-tema-icone" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="4"></circle>
+                      <path d="M12 2v2"></path>
+                      <path d="M12 20v2"></path>
+                      <path d="m4.93 4.93 1.41 1.41"></path>
+                      <path d="m17.66 17.66 1.41 1.41"></path>
+                      <path d="M2 12h2"></path>
+                      <path d="M20 12h2"></path>
+                      <path d="m6.34 17.66-1.41 1.41"></path>
+                      <path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                  </div>
+
+                  <div class="perfil-tema-textos">
+                    <span class="perfil-tema-titulo">Tema do jogo</span>
+                    <p class="perfil-tema-subtitulo">
+                      Escolha o tema do BVenture
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  class="perfil-tema-opcoes"
+                  role="group"
+                  aria-label="Escolher tema"
+                >
+                  <button
+                    type="button"
+                    class="perfil-tema-botao"
+                    data-tema-opcao="escuro"
+                  >
+                    Escuro
+                  </button>
+
+                  <button
+                    type="button"
+                    class="perfil-tema-botao"
+                    data-tema-opcao="claro"
+                  >
+                    Claro
+                  </button>
+                </div>
+              </div>
+
+              <!-- SOBRE O BVENTURE -->
+
+              <button type="button" class="perfil-opcao" id="botaoSobre">
+                <div class="perfil-opcao-icone">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+
+                    <path stroke-linecap="round" d="M12 11v6" />
+
+                    <path stroke-linecap="round" d="M12 7h.01" />
+                  </svg>
+                </div>
+
+                <div class="perfil-opcao-texto">
+                  <strong> Sobre o BVenture </strong>
+
+                  <span> Conheça mais sobre o projeto </span>
+                </div>
+
+                <svg
+                  class="perfil-opcao-seta"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m9 18 6-6-6-6"
+                  />
+                </svg>
+              </button>
+
+              <!-- AVALIAR O BVENTURE -->
+
+              <button
+                type="button"
+                class="perfil-opcao"
+                id="botaoAvaliarBventure"
+              >
+                <div class="perfil-opcao-icone">
+                  <svg
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="#BAFF45"
@@ -1941,731 +1261,573 @@
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
+                  >
+                    <path
+                      d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"
+                    />
+                  </svg>
+                </div>
+
+                <div class="perfil-opcao-texto">
+                  <strong>Deixe uma avaliação</strong>
+                  <span>Compartilhe sua experiência com o BVenture</span>
+                </div>
+
+                <svg
+                  class="perfil-opcao-seta"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
                 >
-                    <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>
-                </svg>
-            </div>
-
-            <div class="perfil-opcao-texto">
-                <strong>Deixe uma avaliação</strong>
-                <span>Compartilhe sua experiência com o BVenture</span>
-            </div>
-
-            <svg
-                class="perfil-opcao-seta"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
-            >
-                <path
+                  <path
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     d="m9 18 6-6-6-6"
-                />
-            </svg>
-        </button>
+                  />
+                </svg>
+              </button>
 
+              <!-- SAIR -->
 
-                    <!-- SAIR -->
+              <button
+                type="button"
+                class="perfil-opcao perfil-opcao-sair"
+                id="botaoSair"
+              >
+                <div class="perfil-opcao-icone">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M10 17l5-5-5-5"
+                    />
 
-                    <button
-                        type="button"
-                        class="perfil-opcao perfil-opcao-sair"
-                        id="botaoSair"
-                    >
+                    <path stroke-linecap="round" d="M15 12H3" />
 
-                        <div class="perfil-opcao-icone">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"
+                    />
+                  </svg>
+                </div>
 
-                            <svg
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                aria-hidden="true"
-                            >
+                <div class="perfil-opcao-texto">
+                  <strong> Sair da conta </strong>
 
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M10 17l5-5-5-5"
-                                />
+                  <span> Encerrar sua sessão no BVenture </span>
+                </div>
+              </button>
+            </section>
+          </div>
 
-                                <path
-                                    stroke-linecap="round"
-                                    d="M15 12H3"
-                                />
-
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"
-                                />
-
-                            </svg>
-
-                        </div>
-
-
-                        <div class="perfil-opcao-texto">
-
-                            <strong>
-                                Sair da conta
-                            </strong>
-
-                            <span>
-                                Encerrar sua sessão no BVenture
-                            </span>
-
-                        </div>
-
-                    </button>
-
-
-                </section>
-
-
-            </div>
-
-
-            <!-- ======================================================
+          <!-- ======================================================
      POPUP — ALTERAR AVATAR
 ======================================================= -->
 
-<div
-    class="perfil-modal"
-    id="avatarModal"
-    aria-hidden="true"
->
+          <div class="perfil-modal" id="avatarModal" aria-hidden="true">
+            <div class="perfil-modal-fundo" id="avatarModalFundo"></div>
 
-    <div
-        class="perfil-modal-fundo"
-        id="avatarModalFundo"
-    ></div>
-
-
-    <div
-        class="perfil-modal-card perfil-modal-card-avatar"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="avatarModalTitulo"
-    >
-
-        <button
-            type="button"
-            class="perfil-modal-fechar"
-            id="avatarModalFechar"
-            aria-label="Fechar"
-        >
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+            <div
+              class="perfil-modal-card perfil-modal-card-avatar"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="avatarModalTitulo"
             >
-                <path d="M18 6 6 18"></path>
-                <path d="m6 6 12 12"></path>
-            </svg>
-        </button>
-
-
-        <span class="perfil-modal-etiqueta">
-            SEU PERSONAGEM
-        </span>
-
-        <h2 id="avatarModalTitulo">
-            Escolha seu avatar
-        </h2>
-
-        <p class="perfil-modal-descricao">
-            Escolha o ícone que vai representar você no BVenture.
-        </p>
-
-
-        <div
-            class="perfil-avatar-opcoes"
-            id="avatarOpcoes"
-        >
-
-            <button
+              <button
                 type="button"
-                class="perfil-avatar-opcao"
-                data-avatar="icones-webp/icon1.webp"
-            >
-                <img
-                    src="icones-webp/icon1.webp"
-                    alt="Avatar 1"
+                class="perfil-modal-fechar"
+                id="avatarModalFechar"
+                aria-label="Fechar"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
                 >
-            </button>
+                  <path d="M18 6 6 18"></path>
+                  <path d="m6 6 12 12"></path>
+                </svg>
+              </button>
 
-            <button
-                type="button"
-                class="perfil-avatar-opcao"
-                data-avatar="icones-webp/icon2.webp"
-            >
-                <img
-                    src="icones-webp/icon2.webp"
-                    alt="Avatar 2"
+              <span class="perfil-modal-etiqueta"> SEU PERSONAGEM </span>
+
+              <h2 id="avatarModalTitulo">Escolha seu avatar</h2>
+
+              <p class="perfil-modal-descricao">
+                Escolha o ícone que vai representar você no BVenture.
+              </p>
+
+              <div class="perfil-avatar-opcoes" id="avatarOpcoes">
+                <button
+                  type="button"
+                  class="perfil-avatar-opcao"
+                  data-avatar="icones-webp/icon1.webp"
                 >
-            </button>
+                  <img src="icones-webp/icon1.webp" alt="Avatar 1" />
+                </button>
 
-            <button
-                type="button"
-                class="perfil-avatar-opcao"
-                data-avatar="icones-webp/icon3.webp"
-            >
-                <img
-                    src="icones-webp/icon3.webp"
-                    alt="Avatar 3"
+                <button
+                  type="button"
+                  class="perfil-avatar-opcao"
+                  data-avatar="icones-webp/icon2.webp"
                 >
-            </button>
+                  <img src="icones-webp/icon2.webp" alt="Avatar 2" />
+                </button>
 
-            <button
-                type="button"
-                class="perfil-avatar-opcao"
-                data-avatar="icones-webp/icon4.webp"
-            >
-                <img
-                    src="icones-webp/icon4.webp"
-                    alt="Avatar 4"
+                <button
+                  type="button"
+                  class="perfil-avatar-opcao"
+                  data-avatar="icones-webp/icon3.webp"
                 >
-            </button>
+                  <img src="icones-webp/icon3.webp" alt="Avatar 3" />
+                </button>
 
-            <button
-                type="button"
-                class="perfil-avatar-opcao"
-                data-avatar="icones-webp/icon5.webp"
-            >
-                <img
-                    src="icones-webp/icon5.webp"
-                    alt="Avatar 5"
+                <button
+                  type="button"
+                  class="perfil-avatar-opcao"
+                  data-avatar="icones-webp/icon4.webp"
                 >
-            </button>
+                  <img src="icones-webp/icon4.webp" alt="Avatar 4" />
+                </button>
 
-            <button
-                type="button"
-                class="perfil-avatar-opcao"
-                data-avatar="icones-webp/icon6.webp"
-            >
-                <img
-                    src="icones-webp/icon6.webp"
-                    alt="Avatar 6"
+                <button
+                  type="button"
+                  class="perfil-avatar-opcao"
+                  data-avatar="icones-webp/icon5.webp"
                 >
-            </button>
+                  <img src="icones-webp/icon5.webp" alt="Avatar 5" />
+                </button>
 
-            <button
-                type="button"
-                class="perfil-avatar-opcao"
-                data-avatar="icones-webp/icon7.webp"
-            >
-                <img
-                    src="icones-webp/icon7.webp"
-                    alt="Avatar 7"
+                <button
+                  type="button"
+                  class="perfil-avatar-opcao"
+                  data-avatar="icones-webp/icon6.webp"
                 >
-            </button>
+                  <img src="icones-webp/icon6.webp" alt="Avatar 6" />
+                </button>
 
-            <button
-                type="button"
-                class="perfil-avatar-opcao"
-                data-avatar="icones-webp/icon8.webp"
-            >
-                <img
-                    src="icones-webp/icon8.webp"
-                    alt="Avatar 8"
+                <button
+                  type="button"
+                  class="perfil-avatar-opcao"
+                  data-avatar="icones-webp/icon7.webp"
                 >
-            </button>
+                  <img src="icones-webp/icon7.webp" alt="Avatar 7" />
+                </button>
 
-            <button
-                type="button"
-                class="perfil-avatar-opcao"
-                data-avatar="icones-webp/icon9.webp"
-            >
-                <img
-                    src="icones-webp/icon9.webp"
-                    alt="Avatar 9"
+                <button
+                  type="button"
+                  class="perfil-avatar-opcao"
+                  data-avatar="icones-webp/icon8.webp"
                 >
-            </button>
+                  <img src="icones-webp/icon8.webp" alt="Avatar 8" />
+                </button>
 
-            <button
-                type="button"
-                class="perfil-avatar-opcao"
-                data-avatar="icones-webp/icon10.webp"
-            >
-                <img
-                    src="icones-webp/icon10.webp"
-                    alt="Avatar 10"
+                <button
+                  type="button"
+                  class="perfil-avatar-opcao"
+                  data-avatar="icones-webp/icon9.webp"
                 >
-            </button>
+                  <img src="icones-webp/icon9.webp" alt="Avatar 9" />
+                </button>
 
-        </div>
+                <button
+                  type="button"
+                  class="perfil-avatar-opcao"
+                  data-avatar="icones-webp/icon10.webp"
+                >
+                  <img src="icones-webp/icon10.webp" alt="Avatar 10" />
+                </button>
+              </div>
 
-        <div class="perfil-avatar-acoes">
+              <div class="perfil-avatar-acoes">
+                <button
+                  type="button"
+                  class="perfil-modal-botao secundario"
+                  id="avatarCancelar"
+                >
+                  Cancelar
+                </button>
 
-            <button
-                type="button"
-                class="perfil-modal-botao secundario"
-                id="avatarCancelar"
-            >
-                Cancelar
-            </button>
-
-            <button
-                type="button"
-                class="perfil-modal-botao principal"
-                id="avatarConfirmar"
-                disabled
-            >
-                Confirmar
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-            <!-- ======================================================
+                <button
+                  type="button"
+                  class="perfil-modal-botao principal"
+                  id="avatarConfirmar"
+                  disabled
+                >
+                  Confirmar
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- ======================================================
      POPUP — MEUS DADOS
 ======================================================= -->
 
-<div
-    class="perfil-modal"
-    id="dadosModal"
-    aria-hidden="true"
->
+          <div class="perfil-modal" id="dadosModal" aria-hidden="true">
+            <div class="perfil-modal-fundo" id="dadosModalFundo"></div>
 
-    <div
-        class="perfil-modal-fundo"
-        id="dadosModalFundo"
-    ></div>
-
-
-    <div
-        class="perfil-modal-card perfil-modal-card-dados"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="dadosModalTitulo"
-    >
-
-        <button
-            type="button"
-            class="perfil-modal-fechar"
-            id="dadosModalFechar"
-            aria-label="Fechar"
-        >
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+            <div
+              class="perfil-modal-card perfil-modal-card-dados"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="dadosModalTitulo"
             >
-                <path d="M18 6 6 18"></path>
-                <path d="m6 6 12 12"></path>
-            </svg>
-        </button>
+              <button
+                type="button"
+                class="perfil-modal-fechar"
+                id="dadosModalFechar"
+                aria-label="Fechar"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M18 6 6 18"></path>
+                  <path d="m6 6 12 12"></path>
+                </svg>
+              </button>
 
+              <span class="perfil-modal-etiqueta"> SUA CONTA </span>
 
-        <span class="perfil-modal-etiqueta">
-            SUA CONTA
-        </span>
+              <h2 id="dadosModalTitulo">Meus dados</h2>
 
-        <h2 id="dadosModalTitulo">
-            Meus dados
-        </h2>
+              <p class="perfil-modal-descricao">
+                Atualize suas informações pessoais.
+              </p>
 
-        <p class="perfil-modal-descricao">
-            Atualize suas informações pessoais.
-        </p>
+              <form id="formMeusDados">
+                <div class="perfil-campo">
+                  <label for="editarNome"> Nome </label>
 
-
-        <form id="formMeusDados">
-
-            <div class="perfil-campo">
-
-                <label for="editarNome">
-                    Nome
-                </label>
-
-                <input
+                  <input
                     type="text"
                     id="editarNome"
                     autocomplete="name"
                     required
-                >
+                  />
+                </div>
 
-            </div>
+                <div class="perfil-campo">
+                  <label for="editarNick"> Nick </label>
 
-
-            <div class="perfil-campo">
-
-                <label for="editarNick">
-                    Nick
-                </label>
-
-                <input
+                  <input
                     type="text"
                     id="editarNick"
                     autocomplete="username"
                     required
-                >
+                  />
+                </div>
 
-            </div>
+                <div class="perfil-campo" id="campoAlterarSenha">
+                  <label for="editarSenha"> Nova senha </label>
 
-
-            <div class="perfil-campo" id="campoAlterarSenha">
-
-                <label for="editarSenha">
-                    Nova senha
-                </label>
-            
-                <input
+                  <input
                     type="password"
                     id="editarSenha"
                     autocomplete="new-password"
                     placeholder="Digite uma nova senha"
                     minlength="8"
                     disabled
-                >
-            
-                <small id="editarSenhaAjuda">
+                  />
+
+                  <small id="editarSenhaAjuda">
                     Carregando informações da conta...
-                </small>
-            
+                  </small>
+                </div>
+
+                <button type="submit" class="perfil-modal-salvar">
+                  Salvar alterações
+                </button>
+              </form>
             </div>
+          </div>
 
-
-            <button
-                type="submit"
-                class="perfil-modal-salvar"
-            >
-                Salvar alterações
-            </button>
-
-        </form>
-
-    </div>
-
-</div>
-
-
-<!-- ======================================================
+          <!-- ======================================================
      POPUP — CONFIRMAR IDIOMA
 ======================================================= -->
 
-<div
-    class="perfil-modal perfil-modal-confirmacao"
-    id="idiomaModal"
-    aria-hidden="true"
->
+          <div
+            class="perfil-modal perfil-modal-confirmacao"
+            id="idiomaModal"
+            aria-hidden="true"
+          >
+            <div class="perfil-modal-fundo" id="idiomaModalFundo"></div>
 
-    <div
-        class="perfil-modal-fundo"
-        id="idiomaModalFundo"
-    ></div>
-
-
-    <div
-        class="perfil-modal-card perfil-modal-card-pequeno"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="idiomaModalTitulo"
-    >
-
-        <div class="perfil-modal-icone-confirmacao">
-
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
+            <div
+              class="perfil-modal-card perfil-modal-card-pequeno"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="idiomaModalTitulo"
             >
-                <circle cx="12" cy="12" r="9"></circle>
-                <path d="M3 12h18"></path>
-                <path d="M12 3a15 15 0 0 1 0 18"></path>
-                <path d="M12 3a15 15 0 0 0 0 18"></path>
-            </svg>
+              <div class="perfil-modal-icone-confirmacao">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M3 12h18"></path>
+                  <path d="M12 3a15 15 0 0 1 0 18"></path>
+                  <path d="M12 3a15 15 0 0 0 0 18"></path>
+                </svg>
+              </div>
 
-        </div>
+              <h2 id="idiomaModalTitulo">Deseja mudar de idioma?</h2>
 
+              <p id="idiomaModalTexto">
+                O idioma selecionado será aplicado ao BVenture.
+              </p>
 
-        <h2 id="idiomaModalTitulo">
-            Deseja mudar de idioma?
-        </h2>
+              <div class="perfil-modal-acoes">
+                <button
+                  type="button"
+                  class="perfil-modal-botao secundario"
+                  id="idiomaNao"
+                >
+                  Não
+                </button>
 
-        <p id="idiomaModalTexto">
-            O idioma selecionado será aplicado ao BVenture.
-        </p>
+                <button
+                  type="button"
+                  class="perfil-modal-botao principal"
+                  id="idiomaSim"
+                >
+                  Sim
+                </button>
+              </div>
+            </div>
+          </div>
 
-
-        <div class="perfil-modal-acoes">
-
-            <button
-                type="button"
-                class="perfil-modal-botao secundario"
-                id="idiomaNao"
-            >
-                Não
-            </button>
-
-            <button
-                type="button"
-                class="perfil-modal-botao principal"
-                id="idiomaSim"
-            >
-                Sim
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- ======================================================
+          <!-- ======================================================
      POPUP — CONFIRMAR SAÍDA
 ======================================================= -->
 
-<div
-    class="perfil-modal perfil-modal-confirmacao"
-    id="sairModal"
-    aria-hidden="true"
->
+          <div
+            class="perfil-modal perfil-modal-confirmacao"
+            id="sairModal"
+            aria-hidden="true"
+          >
+            <div class="perfil-modal-fundo" id="sairModalFundo"></div>
 
-    <div
-        class="perfil-modal-fundo"
-        id="sairModalFundo"
-    ></div>
-
-
-    <div
-        class="perfil-modal-card perfil-modal-card-pequeno"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="sairModalTitulo"
-    >
-
-        <div class="perfil-modal-icone-confirmacao sair">
-
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
+            <div
+              class="perfil-modal-card perfil-modal-card-pequeno"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="sairModalTitulo"
             >
-                <path
+              <div class="perfil-modal-icone-confirmacao sair">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     d="M10 17l5-5-5-5"
-                ></path>
+                  ></path>
 
-                <path
-                    stroke-linecap="round"
-                    d="M15 12H3"
-                ></path>
+                  <path stroke-linecap="round" d="M15 12H3"></path>
 
-                <path
+                  <path
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     d="M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"
-                ></path>
-            </svg>
+                  ></path>
+                </svg>
+              </div>
 
-        </div>
+              <h2 id="sairModalTitulo">Deseja mesmo sair?</h2>
 
+              <p>Você será direcionado para a tela de login.</p>
 
-        <h2 id="sairModalTitulo">
-            Deseja mesmo sair?
-        </h2>
+              <div class="perfil-modal-acoes">
+                <button
+                  type="button"
+                  class="perfil-modal-botao secundario"
+                  id="sairNao"
+                >
+                  Não
+                </button>
 
-        <p>
-            Você será direcionado para a tela de login.
-        </p>
+                <button
+                  type="button"
+                  class="perfil-modal-botao perigo"
+                  id="sairSim"
+                >
+                  Sim
+                </button>
+              </div>
+            </div>
+          </div>
 
-
-        <div class="perfil-modal-acoes">
-
-            <button
-                type="button"
-                class="perfil-modal-botao secundario"
-                id="sairNao"
-            >
-                Não
-            </button>
-
-            <button
-                type="button"
-                class="perfil-modal-botao perigo"
-                id="sairSim"
-            >
-                Sim
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- ==========================================
+          <!-- ==========================================
      BVENTURE — POPUP DE AVALIAÇÃO
 ========================================== -->
 
-<div
-    class="bv-avaliacao-overlay"
-    id="avaliacaoModal"
-    aria-hidden="true"
->
-    <div
-        class="bv-avaliacao-card"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="avaliacaoTitulo"
-    >
-        <button
-            type="button"
-            class="bv-avaliacao-fechar"
-            id="fecharAvaliacao"
-            aria-label="Fechar avaliação"
-        >×</button>
-
-        <span class="bv-avaliacao-etiqueta">
-            SUA OPINIÃO IMPORTA
-        </span>
-
-        <h2 id="avaliacaoTitulo">
-            Avalie sua aventura!
-        </h2>
-
-        <p class="bv-avaliacao-descricao">
-            Como está sendo sua experiência com o BVenture?
-        </p>
-
-        <form id="formAvaliacaoBventure">
-
+          <div
+            class="bv-avaliacao-overlay"
+            id="avaliacaoModal"
+            aria-hidden="true"
+          >
             <div
-                class="bv-avaliacao-estrelas"
-                id="avaliacaoEstrelas"
-                role="group"
-                aria-label="Avaliação de 1 a 5 estrelas"
+              class="bv-avaliacao-card"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="avaliacaoTitulo"
             >
-                <button type="button" data-nota="1" aria-label="1 estrela">★</button>
-                <button type="button" data-nota="2" aria-label="2 estrelas">★</button>
-                <button type="button" data-nota="3" aria-label="3 estrelas">★</button>
-                <button type="button" data-nota="4" aria-label="4 estrelas">★</button>
-                <button type="button" data-nota="5" aria-label="5 estrelas">★</button>
+              <button
+                type="button"
+                class="bv-avaliacao-fechar"
+                id="fecharAvaliacao"
+                aria-label="Fechar avaliação"
+              >
+                ×
+              </button>
+
+              <span class="bv-avaliacao-etiqueta"> SUA OPINIÃO IMPORTA </span>
+
+              <h2 id="avaliacaoTitulo">Avalie sua aventura!</h2>
+
+              <p class="bv-avaliacao-descricao">
+                Como está sendo sua experiência com o BVenture?
+              </p>
+
+              <form id="formAvaliacaoBventure">
+                <div
+                  class="bv-avaliacao-estrelas"
+                  id="avaliacaoEstrelas"
+                  role="group"
+                  aria-label="Avaliação de 1 a 5 estrelas"
+                >
+                  <button type="button" data-nota="1" aria-label="1 estrela">
+                    ★
+                  </button>
+                  <button type="button" data-nota="2" aria-label="2 estrelas">
+                    ★
+                  </button>
+                  <button type="button" data-nota="3" aria-label="3 estrelas">
+                    ★
+                  </button>
+                  <button type="button" data-nota="4" aria-label="4 estrelas">
+                    ★
+                  </button>
+                  <button type="button" data-nota="5" aria-label="5 estrelas">
+                    ★
+                  </button>
+                </div>
+
+                <p class="bv-avaliacao-nota" id="avaliacaoNotaTexto">
+                  Selecione uma nota
+                </p>
+
+                <label for="avaliacaoComentario"> Conte sua experiência </label>
+
+                <textarea
+                  id="avaliacaoComentario"
+                  maxlength="1000"
+                  rows="5"
+                  placeholder="O que você gostou? O que podemos melhorar?"
+                ></textarea>
+
+                <p
+                  class="bv-avaliacao-erro"
+                  id="avaliacaoErro"
+                  role="alert"
+                ></p>
+
+                <button
+                  type="submit"
+                  class="bv-avaliacao-enviar"
+                  id="enviarAvaliacao"
+                >
+                  Enviar avaliação
+                </button>
+              </form>
             </div>
+          </div>
 
-            <p class="bv-avaliacao-nota" id="avaliacaoNotaTexto">
-                Selecione uma nota
-            </p>
-
-            <label for="avaliacaoComentario">
-                Conte sua experiência
-            </label>
-
-            <textarea
-                id="avaliacaoComentario"
-                maxlength="1000"
-                rows="5"
-                placeholder="O que você gostou? O que podemos melhorar?"
-            ></textarea>
-
-            <p class="bv-avaliacao-erro" id="avaliacaoErro" role="alert"></p>
-
-            <button
-                type="submit"
-                class="bv-avaliacao-enviar"
-                id="enviarAvaliacao"
-            >
-                Enviar avaliação
-            </button>
-        </form>
-    </div>
-</div>
-
-<!-- ==========================================
+          <!-- ==========================================
      BVENTURE — AGRADECIMENTO
 ========================================== -->
 
-<div
-    class="bv-avaliacao-overlay"
-    id="agradecimentoModal"
-    aria-hidden="true"
->
-    <div
-        class="bv-avaliacao-card bv-avaliacao-agradecimento"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="agradecimentoTitulo"
-    >
-        <div class="bv-avaliacao-sucesso-icone">✓</div>
+          <div
+            class="bv-avaliacao-overlay"
+            id="agradecimentoModal"
+            aria-hidden="true"
+          >
+            <div
+              class="bv-avaliacao-card bv-avaliacao-agradecimento"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="agradecimentoTitulo"
+            >
+              <div class="bv-avaliacao-sucesso-icone">✓</div>
 
-        <h2 id="agradecimentoTitulo">
-            Obrigado pela sua avaliação!
-        </h2>
+              <h2 id="agradecimentoTitulo">Obrigado pela sua avaliação!</h2>
 
-        <p>
-            Sua opinião nos ajuda a transformar cada
-            descoberta em uma aventura ainda melhor.
-            Obrigado por explorar e crescer com o BVenture!
-        </p>
+              <p>
+                Sua opinião nos ajuda a transformar cada descoberta em uma
+                aventura ainda melhor. Obrigado por explorar e crescer com o
+                BVenture!
+              </p>
 
-        <button
-            type="button"
-            class="bv-avaliacao-enviar"
-            id="fecharAgradecimento"
-        >
-            Continuar explorando
-        </button>
-    </div>
-</div>
+              <button
+                type="button"
+                class="bv-avaliacao-enviar"
+                id="fecharAgradecimento"
+              >
+                Continuar explorando
+              </button>
+            </div>
+          </div>
 
-
-           <!-- ======================================================
+          <!-- ======================================================
      POPUP — SOBRE O BVENTURE
 ======================================================= -->
 
+          <div class="sobre-modal" id="sobreModal" aria-hidden="true">
+            <div class="sobre-modal-fundo" id="sobreModalFundo"></div>
 
-
-<div class="sobre-modal" id="sobreModal" aria-hidden="true">
-
-    <div
-        class="sobre-modal-fundo"
-        id="sobreModalFundo"
-    ></div>
-
-
-    <!-- WRAPPER FIXO -->
-    <div class="sobre-modal-wrapper">
-
-
-        <!-- =============================================
+            <!-- WRAPPER FIXO -->
+            <div class="sobre-modal-wrapper">
+              <!-- =============================================
              CARD — ESTA É A PARTE QUE ROLA
         ============================================== -->
 
-        <div
-            class="sobre-modal-card"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="sobreModalTitulo"
-        >
+              <div
+                class="sobre-modal-card"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="sobreModalTitulo"
+              >
+                <!-- FECHAR -->
 
-            <!-- FECHAR -->
-
-            <button
-                class="sobre-modal-fechar"
-                id="sobreModalFechar"
-                type="button"
-                aria-label="Fechar"
-            >
-
-                <svg
+                <button
+                  class="sobre-modal-fechar"
+                  id="sobreModalFechar"
+                  type="button"
+                  aria-label="Fechar"
+                >
+                  <svg
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -2673,550 +1835,411 @@
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
-                >
+                  >
                     <path d="M18 6 6 18"></path>
                     <path d="m6 6 12 12"></path>
-                </svg>
+                  </svg>
+                </button>
 
-            </button>
+                <!-- CABEÇALHO -->
 
+                <div class="sobre-modal-cabecalho">
+                  <span class="sobre-modal-label"> NOSSA HISTÓRIA </span>
 
-            <!-- CABEÇALHO -->
+                  <h2 id="sobreModalTitulo">Sobre o BVenture</h2>
 
-            <div class="sobre-modal-cabecalho">
+                  <div class="sobre-modal-linha"></div>
+                </div>
 
-                <span class="sobre-modal-label">
-                    NOSSA HISTÓRIA
-                </span>
+                <!-- TEXTO -->
 
-                <h2 id="sobreModalTitulo">
-                    Sobre o BVenture
-                </h2>
-
-                <div class="sobre-modal-linha"></div>
-
-            </div>
-
-
-            <!-- TEXTO -->
-
-            <div class="sobre-modal-conteudo">
-
-                <p data-i18n-html="sobre-bventure-paragrafo-1">
+                <div class="sobre-modal-conteudo">
+                  <p data-i18n-html="sobre-bventure-paragrafo-1">
                     Somos a
-                    <strong class="sobre-verde">
-                        BVenture
-                    </strong>,
-                    uma equipe formada por cinco jovens unidos
-                    pelo desejo de inovar e criar experiências únicas.
-                    Nossa ideia nasceu com o propósito de desenvolver algo 
-                    criativo, interessante e divertido, capaz de aproximar as 
-                    pessoas da história, da cultura e das belezas dos municípios 
-                    de Roraima, começando pela capital, Boa Vista.
+                    <strong class="sobre-verde"> BVenture </strong>, uma equipe
+                    formada por cinco jovens unidos pelo desejo de inovar e
+                    criar experiências únicas. Nossa ideia nasceu com o
+                    propósito de desenvolver algo criativo, interessante e
+                    divertido, capaz de aproximar as pessoas da história, da
+                    cultura e das belezas dos municípios de Roraima, começando
+                    pela capital, Boa Vista.
+                  </p>
 
-                </p>
+                  <p>
+                    Foi assim que surgiu a ideia de um jogo que transforma a
+                    exploração de destinos turísticos em uma verdadeira
+                    aventura. Por meio de desafios e descobertas, buscamos
+                    incentivar as pessoas a conhecer novos lugares, explorar
+                    pontos turísticos e aprender mais sobre as riquezas
+                    históricas, culturais e naturais da nossa região.
+                  </p>
 
+                  <p>
+                    Nosso objetivo é levar Boa Vista para o mundo. Seja você de
+                    Roraima, de outro estado do Brasil ou de outro país,
+                    queremos que o BVenture desperte a curiosidade de explorar a
+                    cidade e a vontade de conhecê-la de perto.
+                  </p>
 
-                <p>
-                    Foi assim que surgiu a ideia de um jogo que transforma a 
-                    exploração de destinos turísticos em uma verdadeira aventura. 
-                    Por meio de desafios e descobertas, buscamos incentivar as
-                    pessoas a conhecer novos lugares, explorar pontos turísticos 
-                    e aprender mais sobre as riquezas históricas, culturais e naturais da nossa região.
-
-                </p>
-
-
-                <p>
-                    Nosso objetivo é levar Boa Vista para o mundo.
-                    Seja você de Roraima, de outro estado do Brasil
-                    ou de outro país, queremos que o BVenture desperte
-                    a curiosidade de explorar a cidade e a vontade de
-                    conhecê-la de perto.
-                </p>
-
-
-                <p data-i18n-html="sobre-bventure-paragrafo-4">
+                  <p data-i18n-html="sobre-bventure-paragrafo-4">
                     Mais do que um jogo, o
-                    <strong class="sobre-verde">
-                        BVenture
-                    </strong>
-                    é uma nova forma de descobrir Boa Vista:
-                    explorando, aprendendo, completando desafios e
-                    vivendo novas experiências.
-                </p>
+                    <strong class="sobre-verde"> BVenture </strong>
+                    é uma nova forma de descobrir Boa Vista: explorando,
+                    aprendendo, completando desafios e vivendo novas
+                    experiências.
+                  </p>
 
-
-                <p class="sobre-frase-final">
+                  <p class="sobre-frase-final">
                     Explore. Descubra. Viva além do mapa.
-                </p>
+                  </p>
+                </div>
+              </div>
 
-            </div>
-
-        </div>
-
-
-        <!-- =============================================
+              <!-- =============================================
              SCROLL — FORA DO CARD QUE ROLA
         ============================================== -->
 
-        <div
-            class="sobre-scroll"
-            aria-hidden="true"
-        >
-
-            <div
-                class="sobre-scroll-thumb"
-                id="sobreScrollThumb"
-            ></div>
-
-        </div>
-
-
-    </div>
-
-</div>
+              <div class="sobre-scroll" aria-hidden="true">
+                <div class="sobre-scroll-thumb" id="sobreScrollThumb"></div>
+              </div>
+            </div>
+          </div>
         </section>
+      </main>
 
-
-    </main>
-
-
-    <!-- =====================================================
+      <!-- =====================================================
          NAVEGAÇÃO INFERIOR
     ====================================================== -->
 
-    <nav
-        class="navegacao"
-        aria-label="Navegação principal"
-    >
-
-
+      <nav class="navegacao" aria-label="Navegação principal">
         <!--
             Indicador antigo.
             Mantido para não gerar conflito com códigos existentes.
         -->
 
-        <span
-            class="nav-indicador"
-            aria-hidden="true"
-        ></span>
-
+        <span class="nav-indicador" aria-hidden="true"></span>
 
         <!-- =================================================
              INÍCIO
         ================================================== -->
 
         <button
-            type="button"
-            class="nav-item ativo"
-            data-destino="inicio"
-            aria-label="Início"
+          type="button"
+          class="nav-item ativo"
+          data-destino="inicio"
+          aria-label="Início"
         >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="m2.25 12 8.954-8.955a1.126 1.126 0 0 1 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"
+            />
+          </svg>
 
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-            >
-
-                <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="m2.25 12 8.954-8.955a1.126 1.126 0 0 1 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"
-                />
-
-            </svg>
-
-            <span>
-                Início
-            </span>
-
+          <span> Início </span>
         </button>
-
 
         <!-- =================================================
              MISSÕES
         ================================================== -->
 
         <button
-            type="button"
-            class="nav-item"
-            data-destino="missoes"
-            aria-label="Missões"
+          type="button"
+          class="nav-item"
+          data-destino="missoes"
+          aria-label="Missões"
         >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.191.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934a1.125 1.125 0 0 1-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689A1.125 1.125 0 0 0 3 6.695V20.18c0 .836.88 1.38 1.628 1.006l3.869-1.934a1.125 1.125 0 0 1 1.006 0l4.994 2.497a1.125 1.125 0 0 0 1.006 0Z"
+            />
+          </svg>
 
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-            >
-
-                <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.191.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934a1.125 1.125 0 0 1-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689A1.125 1.125 0 0 0 3 6.695V20.18c0 .836.88 1.38 1.628 1.006l3.869-1.934a1.125 1.125 0 0 1 1.006 0l4.994 2.497a1.125 1.125 0 0 0 1.006 0Z"
-                />
-
-            </svg>
-
-            <span>
-                Missões
-            </span>
-
+          <span> Missões </span>
         </button>
-
 
         <!-- =================================================
              RECOMPENSAS
         ================================================== -->
 
         <button
-            type="button"
-            class="nav-item"
-            data-destino="recompensas"
-            aria-label="Recompensas"
+          type="button"
+          class="nav-item"
+          data-destino="recompensas"
+          aria-label="Recompensas"
         >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 11.25v8.25A2.25 2.25 0 0 1 18.75 21H5.25A2.25 2.25 0 0 1 3 18.75v-8.25M12 4.875A2.625 2.625 0 1 0 6.75 4.875C6.75 8.25 12 9.75 12 9.75s5.25-1.5 5.25-4.875a2.625 2.625 0 1 0-5.25 0ZM2.25 9.75h19.5v4.5H2.25v-4.5ZM12 9.75V21"
+            />
+          </svg>
 
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-            >
-
-                <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M21 11.25v8.25A2.25 2.25 0 0 1 18.75 21H5.25A2.25 2.25 0 0 1 3 18.75v-8.25M12 4.875A2.625 2.625 0 1 0 6.75 4.875C6.75 8.25 12 9.75 12 9.75s5.25-1.5 5.25-4.875a2.625 2.625 0 1 0-5.25 0ZM2.25 9.75h19.5v4.5H2.25v-4.5ZM12 9.75V21"
-                />
-
-            </svg>
-
-            <span>
-                Recompensas
-            </span>
-
+          <span> Recompensas </span>
         </button>
-
 
         <!-- =================================================
              EMPRESAS
         ================================================== -->
 
         <button
-            type="button"
-            class="nav-item"
-            data-destino="empresas"
-            aria-label="Empresas"
+          type="button"
+          class="nav-item"
+          data-destino="empresas"
+          aria-label="Empresas"
         >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M13.5 21v-7.5A1.5 1.5 0 0 0 12 12h-1.5A1.5 1.5 0 0 0 9 13.5V21m-6.75-9h19.5M3.75 21h16.5M4.5 3h15l1.5 6a3 3 0 0 1-5.25 2.25A3 3 0 0 1 10.5 11.25 3 3 0 0 1-5.25 0A3 3 0 0 1 3 9l1.5-6Z"
+            />
+          </svg>
 
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-            >
-
-                <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M13.5 21v-7.5A1.5 1.5 0 0 0 12 12h-1.5A1.5 1.5 0 0 0 9 13.5V21m-6.75-9h19.5M3.75 21h16.5M4.5 3h15l1.5 6a3 3 0 0 1-5.25 2.25A3 3 0 0 1 10.5 11.25 3 3 0 0 1-5.25 0A3 3 0 0 1 3 9l1.5-6Z"
-                />
-
-            </svg>
-
-            <span>
-                Empresas
-            </span>
-
+          <span> Empresas </span>
         </button>
-
 
         <!-- =================================================
              PERFIL
         ================================================== -->
 
         <button
-            type="button"
-            class="nav-item"
-            data-destino="perfil"
-            aria-label="Perfil"
+          type="button"
+          class="nav-item"
+          data-destino="perfil"
+          aria-label="Perfil"
         >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"
+            />
+          </svg>
 
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-            >
-
-                <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"
-                />
-
-            </svg>
-
-            <span>
-                Perfil
-            </span>
-
+          <span> Perfil </span>
         </button>
+      </nav>
 
-
-    </nav>
-
-    <!-- =================================================
+      <!-- =================================================
          PERMISSÃO DE LOCALIZAÇÃO
     ================================================== -->
 
-    <div
-        class="localizacao-modal"
-        id="localizacaoModal"
-        aria-hidden="true"
-    >
-
+      <div class="localizacao-modal" id="localizacaoModal" aria-hidden="true">
         <!-- FUNDO -->
 
-        <div
-            class="localizacao-modal-fundo"
-            id="localizacaoModalFundo"
-        ></div>
-
+        <div class="localizacao-modal-fundo" id="localizacaoModalFundo"></div>
 
         <!-- CARD -->
 
         <section
-            class="localizacao-modal-card"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="localizacaoTitulo"
+          class="localizacao-modal-card"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="localizacaoTitulo"
         >
-
-
-            <!-- =========================================
+          <!-- =========================================
                  ÍCONE
             ========================================== -->
 
-            <div class="localizacao-modal-icone">
+          <div class="localizacao-modal-icone">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 21s6-5.686 6-12A6 6 0 1 0 6 9c0 6.314 6 12 6 12Z"
+              />
 
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                >
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M12 21s6-5.686 6-12A6 6 0 1 0 6 9c0 6.314 6 12 6 12Z"
-                    />
+              <circle cx="12" cy="9" r="2" />
+            </svg>
+          </div>
 
-                    <circle
-                        cx="12"
-                        cy="9"
-                        r="2"
-                    />
-                </svg>
-
-            </div>
-
-
-            <!-- =========================================
+          <!-- =========================================
                  TEXTO
             ========================================== -->
 
-            <span class="localizacao-modal-etiqueta">
-                EXPLORAÇÃO
-            </span>
+          <span class="localizacao-modal-etiqueta"> EXPLORAÇÃO </span>
 
+          <h2 id="localizacaoTitulo">Ative sua localização</h2>
 
-            <h2 id="localizacaoTitulo">
-                Ative sua localização
-            </h2>
+          <p class="localizacao-modal-texto">
+            Para explorar Boa Vista e desbloquear locais próximos, o BVenture
+            precisa acessar sua localização durante a exploração.
+          </p>
 
-
-            <p class="localizacao-modal-texto">
-                Para explorar Boa Vista e desbloquear
-                locais próximos, o BVenture precisa
-                acessar sua localização durante a exploração.
-            </p>
-
-
-            <!-- =========================================
+          <!-- =========================================
                  AÇÕES
             ========================================== -->
 
-            <div class="localizacao-modal-acoes">
+          <div class="localizacao-modal-acoes">
+            <!-- AGORA NÃO -->
 
+            <button
+              type="button"
+              class="localizacao-botao-secundario"
+              id="negarLocalizacao"
+            >
+              Agora não
+            </button>
 
-                <!-- AGORA NÃO -->
+            <!-- PERMITIR -->
 
-                <button
-                    type="button"
-                    class="localizacao-botao-secundario"
-                    id="negarLocalizacao"
-                >
-                    Agora não
-                </button>
+            <button
+              type="button"
+              class="localizacao-botao-principal"
+              id="permitirLocalizacao"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 21s6-5.686 6-12A6 6 0 1 0 6 9c0 6.314 6 12 6 12Z"
+                />
 
+                <circle cx="12" cy="9" r="2" />
+              </svg>
 
-                <!-- PERMITIR -->
+              <span> Permitir localização </span>
+            </button>
+          </div>
 
-                <button
-                    type="button"
-                    class="localizacao-botao-principal"
-                    id="permitirLocalizacao"
-                >
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        aria-hidden="true"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M12 21s6-5.686 6-12A6 6 0 1 0 6 9c0 6.314 6 12 6 12Z"
-                        />
-
-                        <circle
-                            cx="12"
-                            cy="9"
-                            r="2"
-                        />
-                    </svg>
-
-                    <span>
-                        Permitir localização
-                    </span>
-
-                </button>
-
-
-            </div>
-
-
-            <!-- =========================================
+          <!-- =========================================
                  AVISO
             ========================================== -->
 
-            <small class="localizacao-modal-aviso">
-                Sua localização será usada apenas para
-                verificar sua proximidade dos pontos de exploração.
-            </small>
-
-
+          <small class="localizacao-modal-aviso">
+            Sua localização será usada apenas para verificar sua proximidade dos
+            pontos de exploração.
+          </small>
         </section>
-
+      </div>
     </div>
 
-</div>
+    <!-- VOUCHER EMITIDO — POP-UP -->
 
-<!-- VOUCHER EMITIDO — POP-UP -->
-
-<div
-    class="recompensa-modal"
-    id="recompensaBomCafeModal"
-    hidden
-    aria-hidden="true"
->
     <div
+      class="recompensa-modal"
+      id="recompensaBomCafeModal"
+      hidden
+      aria-hidden="true"
+    >
+      <div
         class="recompensa-modal-fundo"
         id="recompensaBomCafeModalFundo"
-    ></div>
+      ></div>
 
-    <div
+      <div
         class="recompensa-modal-janela"
         role="dialog"
         aria-modal="true"
         aria-labelledby="recompensaBomCafeModalTitulo"
         tabindex="-1"
-    >
+      >
         <button
-            type="button"
-            class="recompensa-modal-fechar"
-            id="recompensaBomCafeModalFechar"
-            aria-label="Fechar voucher"
+          type="button"
+          class="recompensa-modal-fechar"
+          id="recompensaBomCafeModalFechar"
+          aria-label="Fechar voucher"
         >
-            &times;
+          &times;
         </button>
 
-        <div
-            class="recompensa-voucher"
-            id="recompensaBomCafeVoucher"
-        >
-            <div class="recompensa-voucher-topo">
-                <span>SEU VOUCHER BVENTURE</span>
-                <strong id="recompensaBomCafeModalTitulo">
-                    BOM CAFÉ
-                </strong>
-            </div>
+        <div class="recompensa-voucher" id="recompensaBomCafeVoucher">
+          <div class="recompensa-voucher-topo">
+            <span>SEU VOUCHER BVENTURE</span>
+            <strong id="recompensaBomCafeModalTitulo"> BOM CAFÉ </strong>
+          </div>
 
-            <div class="recompensa-voucher-desconto">
-                15% OFF
-            </div>
+          <div class="recompensa-voucher-desconto">15% OFF</div>
 
-            <p id="recompensaBomCafeVoucherTexto">
-                Apresente este QR Code ao estabelecimento
-                para utilizar sua recompensa.
-            </p>
+          <p id="recompensaBomCafeVoucherTexto">
+            Apresente este QR Code ao estabelecimento para utilizar sua
+            recompensa.
+          </p>
 
-            <div
-                class="recompensa-voucher-codigo"
-                id="recompensaBomCafeCodigo"
-            >
-                Voucher vinculado à sua conta
-            </div>
+          <div class="recompensa-voucher-codigo" id="recompensaBomCafeCodigo">
+            Voucher vinculado à sua conta
+          </div>
         </div>
+      </div>
     </div>
-</div>
 
-<!-- =============================================
+    <!-- =============================================
      POP-UP — ESCOLHER BANNER DO PERFIL (1 A 7)
 ============================================== -->
-<div
-    class="bv-modal-banner-backdrop"
-    id="modalBannerPerfil"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="tituloModalBannerPerfil"
->
-    <div class="bv-modal-banner">
+    <div
+      class="bv-modal-banner-backdrop"
+      id="modalBannerPerfil"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tituloModalBannerPerfil"
+    >
+      <div class="bv-modal-banner">
         <div class="bv-modal-banner-topo">
-            <h3 id="tituloModalBannerPerfil">Escolher banner do perfil</h3>
-            <button
-                type="button"
-                class="bv-modal-banner-fechar"
-                id="fecharModalBannerPerfil"
-                aria-label="Fechar janela de banners"
-            >
-                ✕
-            </button>
+          <h3 id="tituloModalBannerPerfil">Escolher banner do perfil</h3>
+          <button
+            type="button"
+            class="bv-modal-banner-fechar"
+            id="fecharModalBannerPerfil"
+            aria-label="Fechar janela de banners"
+          >
+            ✕
+          </button>
         </div>
 
         <div class="bv-banner-opcoes" id="listaBannersPerfil"></div>
+      </div>
     </div>
-</div>
 
     <!-- =========================================================
         JAVASCRIPT
     ========================================================= -->
-
-        
-   
 
     <script src="js/navegacao.js"></script>
 
@@ -3247,9 +2270,5 @@
     <script src="./js/pwa.js"></script>
 
     <script type="module" src="js/tema.js"></script>
-
-
-
-</body>
-
+  </body>
 </html>

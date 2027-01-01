@@ -3,66 +3,61 @@
    MISSÃO EXTRA
 ========================================================= */
 
-
 /* =========================================================
    VARIÁVEIS
 ========================================================= */
 
 :root {
-    --me-fundo: #031923;
-    --me-fundo-2: #062C3D;
-    --me-fundo-3: #074B5B;
+  --me-fundo: #031923;
+  --me-fundo-2: #062c3d;
+  --me-fundo-3: #074b5b;
+  --me-azul-escuro: #10445a;
 
-    --me-verde: #BAFF45;
-    --me-verde-2: #6FDC43;
+  --me-verde: #a6ff3b;
+  --me-verde-2: #6fdc43;
 
-    --me-ciano: #00BFD8;
-    --me-turquesa: #1E8B86;
+  --me-ciano: #00bfd8;
+  --me-turquesa: #1e8b86;
 
-    --me-amarelo: #FFD84D;
+  --me-amarelo: #ffd84d;
 
-    --me-branco: #FFFFFF;
-    --me-cinza: #C7DDDD;
+  --me-branco: #ffffff;
+  --me-cinza: #c7dddd;
 
-    --me-vermelho: #FF5C5C;
+  --me-vermelho: #ff5c5c;
 
-    --me-borda:
-        rgba(199, 221, 221, 0.15);
+  --me-borda: rgba(199, 221, 221, 0.15);
 
-    --me-sombra:
-        0 24px 70px rgba(0, 0, 0, 0.34);
+  --me-sombra: 0 24px 70px rgba(0, 0, 0, 0.34);
 }
-
 
 /* =========================================================
    MODO CLARO — VARIÁVEIS
 ========================================================= */
 
 html[data-tema="claro"] {
-    --me-fundo: #EEF5F7;
-    --me-fundo-2: #FFFFFF;
-    --me-fundo-3: #DCEAEF;
+  --me-fundo: #eef5f7;
+  --me-fundo-2: #ffffff;
+  --me-fundo-3: #dceaef;
+  --me-azul-escuro: #10445a;
 
-    --me-verde: #2F7D12;
-    --me-verde-2: #3C991E;
+  --me-verde: #6fdc43;
+  --me-verde-2: #a6ff3b;
 
-    --me-ciano: #008FA3;
-    --me-turquesa: #157570;
+  --me-ciano: #008fa3;
+  --me-turquesa: #157570;
 
-    --me-amarelo: #9A6B00;
+  --me-amarelo: #9a6b00;
 
-    --me-branco: #072633;
-    --me-cinza: #3B5B68;
+  --me-branco: #072633;
+  --me-cinza: #3b5b68;
 
-    --me-vermelho: #C92A3A;
+  --me-vermelho: #c92a3a;
 
-    --me-borda:
-        rgba(7, 38, 51, 0.14);
+  --me-borda: rgba(7, 38, 51, 0.14);
 
-    --me-sombra:
-        0 18px 46px rgba(7, 38, 51, 0.12);
+  --me-sombra: 0 18px 46px rgba(7, 38, 51, 0.12);
 }
-
 
 /* =========================================================
    RESET LOCAL
@@ -71,2023 +66,1504 @@ html[data-tema="claro"] {
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
-
 
 html,
 body {
-    width: 100%;
-    min-height: 100%;
+  width: 100%;
+  min-height: 100%;
 }
-
 
 body {
-    margin: 0;
+  margin: 0;
 
-    background:
-        radial-gradient(
-            circle at 50% -10%,
-            rgba(0, 191, 216, 0.13),
-            transparent 38%
-        ),
-        linear-gradient(
-            180deg,
-            #062C3D 0%,
-            #031923 42%,
-            #031923 100%
-        );
+  background:
+    radial-gradient(
+      circle at 50% -10%,
+      rgba(0, 191, 216, 0.13),
+      transparent 38%
+    ),
+    linear-gradient(180deg, #062c3d 0%, #031923 42%, #031923 100%);
 
-    color:
-        var(--me-branco);
+  color: var(--me-branco);
 
-    font-family:
-        "Nunito",
-        sans-serif;
+  font-family: "Nunito", sans-serif;
 
-    overflow-x: hidden;
+  overflow-x: hidden;
 }
-
 
 html[data-tema="claro"] body {
-    background:
-        radial-gradient(
-            circle at 50% -10%,
-            rgba(60, 153, 30, 0.12),
-            transparent 42%
-        ),
-        linear-gradient(
-            180deg,
-            #F4F9F7 0%,
-            #EEF5F7 55%,
-            #E5EFEF 100%
-        );
+  background:
+    radial-gradient(
+      circle at 50% -10%,
+      rgba(166, 255, 59, 0.16),
+      transparent 42%
+    ),
+    linear-gradient(180deg, #f4f9f7 0%, #eef5f7 55%, #e5efef 100%);
 }
-
 
 button,
 input {
-    font: inherit;
+  font: inherit;
 }
-
 
 button {
-    -webkit-tap-highlight-color:
-        transparent;
+  -webkit-tap-highlight-color: transparent;
 }
-
 
 /* =========================================================
    PÁGINA
 ========================================================= */
 
 .missao-extra-pagina {
-    width: 100%;
+  width: 100%;
 
-    min-height:
-        100vh;
+  min-height: 100vh;
 
-    min-height:
-        100dvh;
+  min-height: 100dvh;
 
-    padding-bottom:
-        calc(
-            34px +
-            env(safe-area-inset-bottom)
-        );
+  padding-bottom: calc(34px + env(safe-area-inset-bottom));
 }
-
 
 /* =========================================================
    TOPO
 ========================================================= */
 
 .missao-extra-topo {
-    position: sticky;
+  position: sticky;
 
-    top: 0;
+  top: 0;
 
-    z-index: 30;
+  z-index: 30;
 
-    width: 100%;
+  width: 100%;
 
-    min-height: 76px;
+  min-height: 76px;
 
-    display: grid;
+  display: grid;
 
-    grid-template-columns:
-        46px minmax(0, 1fr) auto;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
 
-    align-items: center;
+  align-items: center;
 
-    gap: 13px;
+  gap: 13px;
 
-    padding:
-        calc(
-            12px +
-            env(safe-area-inset-top)
-        )
-        18px
-        12px;
+  padding: calc(12px + env(safe-area-inset-top)) 18px 12px;
 
-    background:
-        rgba(3, 25, 35, 0.88);
+  background: rgba(3, 25, 35, 0.88);
 
-    border-bottom:
-        1px solid
-        rgba(199, 221, 221, 0.1);
+  border-bottom: 1px solid rgba(199, 221, 221, 0.1);
 
-    backdrop-filter:
-        blur(18px);
+  backdrop-filter: blur(18px);
 
-    -webkit-backdrop-filter:
-        blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
-
 
 html[data-tema="claro"] .missao-extra-topo {
-    background:
-        rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.92);
 
-    border-bottom-color:
-        rgba(7, 38, 51, 0.12);
+  border-bottom-color: rgba(7, 38, 51, 0.12);
 }
-
 
 /* =========================================================
    VOLTAR
 ========================================================= */
 
 .missao-extra-voltar {
-    width: 44px;
-    height: 44px;
+  width: 44px;
+  height: 44px;
 
-    display: flex;
+  display: flex;
 
-    align-items: center;
-    justify-content: center;
+  align-items: center;
+  justify-content: center;
 
-    padding: 0;
+  padding: 0;
 
-    border:
-        1px solid
-        rgba(199, 221, 221, 0.16);
+  border: 1px solid rgba(199, 221, 221, 0.16);
 
-    border-radius:
-        14px;
+  border-radius: 14px;
 
-    background:
-        rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.06);
 
-    color:
-        var(--me-branco);
+  color: var(--me-branco);
 
-    cursor: pointer;
+  cursor: pointer;
 
-    transition:
-        background 0.2s ease,
-        transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
-
 
 .missao-extra-voltar svg {
-    width: 22px;
-    height: 22px;
+  width: 22px;
+  height: 22px;
 
-    min-width: 22px;
-    min-height: 22px;
+  min-width: 22px;
+  min-height: 22px;
 
-    max-width: 22px;
-    max-height: 22px;
+  max-width: 22px;
+  max-height: 22px;
 }
-
 
 .missao-extra-voltar:hover {
-    background:
-        rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.1);
 }
-
 
 .missao-extra-voltar:active {
-    transform:
-        scale(0.94);
+  transform: scale(0.94);
 }
-
 
 html[data-tema="claro"] .missao-extra-voltar {
-    background:
-        rgba(60, 153, 30, 0.10);
+  background: rgba(166, 255, 59, 0.16);
 
-    border-color:
-        rgba(60, 153, 30, 0.28);
+  border-color: rgba(111, 220, 67, 0.55);
 
-    color:
-        #072633;
+  color: var(--me-azul-escuro);
 }
-
 
 html[data-tema="claro"] .missao-extra-voltar:hover {
-    background:
-        rgba(60, 153, 30, 0.16);
+  background: rgba(166, 255, 59, 0.26);
 }
-
 
 /* =========================================================
    TÍTULO DO TOPO
 ========================================================= */
 
 .missao-extra-topo-texto {
-    min-width: 0;
+  min-width: 0;
 
-    display: flex;
+  display: flex;
 
-    flex-direction: column;
+  flex-direction: column;
 
-    justify-content: center;
+  justify-content: center;
 }
-
 
 .missao-extra-topo-texto span {
-    font-family:
-        "Nunito",
-        sans-serif;
+  font-family: "Nunito", sans-serif;
 
-    font-size: 10px;
+  font-size: 10px;
 
-    line-height: 1;
+  line-height: 1;
 
-    font-weight: 900;
+  font-weight: 900;
 
-    letter-spacing: 0.15em;
+  letter-spacing: 0.15em;
 
-    text-transform: uppercase;
+  text-transform: uppercase;
 
-    color:
-        var(--me-verde);
+  color: var(--me-verde);
 }
-
 
 .missao-extra-topo-texto strong {
-    margin-top: 3px;
+  margin-top: 3px;
 
-    font-family:
-        "Baloo 2",
-        sans-serif;
+  font-family: "Baloo 2", sans-serif;
 
-    font-size: 21px;
+  font-size: 21px;
 
-    line-height: 1;
+  line-height: 1;
 
-    font-weight: 800;
+  font-weight: 800;
 
-    color:
-        var(--me-branco);
+  color: var(--me-branco);
 }
 
-
+html[data-tema="claro"] .missao-extra-topo-texto span,
 html[data-tema="claro"] .missao-extra-topo-texto strong {
-    color:
-        #2F7D12;
+  color: #5cb809;
 }
-
 
 /* =========================================================
    XP DO TOPO
 ========================================================= */
 
 .missao-extra-xp {
-    display: flex;
+  display: flex;
 
-    align-items: baseline;
+  align-items: baseline;
 
-    gap: 2px;
+  gap: 2px;
 
-    padding:
-        8px 11px;
+  padding: 8px 11px;
 
-    border:
-        1px solid
-        rgba(186, 255, 69, 0.24);
+  border: 1px solid rgba(166, 255, 59, 0.35);
 
-    border-radius:
-        13px;
+  border-radius: 13px;
 
-    background:
-        rgba(186, 255, 69, 0.08);
+  background: rgba(166, 255, 59, 0.12);
 
-    color:
-        var(--me-verde);
+  color: var(--me-verde);
 
-    white-space: nowrap;
+  white-space: nowrap;
 }
-
 
 .missao-extra-xp span,
 .missao-extra-xp strong {
-    font-family:
-        "Oxanium",
-        sans-serif;
+  font-family: "Oxanium", sans-serif;
 
-    font-weight: 700;
+  font-weight: 700;
 }
-
 
 .missao-extra-xp strong {
-    font-size: 16px;
+  font-size: 16px;
 }
-
 
 .missao-extra-xp small {
-    margin-left: 2px;
+  margin-left: 2px;
 
-    font-family:
-        "Oxanium",
-        sans-serif;
+  font-family: "Oxanium", sans-serif;
 
-    font-size: 9px;
+  font-size: 9px;
 
-    font-weight: 700;
+  font-weight: 700;
 }
-
 
 html[data-tema="claro"] .missao-extra-xp {
-    background:
-        #EAF7E3;
+  background: linear-gradient(
+    135deg,
+    rgba(166, 255, 59, 0.24),
+    rgba(111, 220, 67, 0.18)
+  );
 
-    border-color:
-        rgba(60, 153, 30, 0.35);
+  border-color: rgba(111, 220, 67, 0.6);
 
-    color:
-        #2F7D12;
+  color: var(--me-azul-escuro);
 }
-
 
 /* =========================================================
    CONTEÚDO
 ========================================================= */
 
 .missao-extra-conteudo {
-    width:
-        min(
-            100%,
-            620px
-        );
+  width: min(100%, 620px);
 
-    margin:
-        0 auto;
+  margin: 0 auto;
 
-    padding:
-        24px 18px 0;
+  padding: 24px 18px 0;
 }
-
 
 /* =========================================================
    IDENTIFICAÇÃO DO LOCAL
 ========================================================= */
 
 .missao-extra-local {
-    width: 100%;
+  width: 100%;
 
-    display: flex;
+  display: flex;
 
-    align-items: center;
+  align-items: center;
 
-    gap: 13px;
+  gap: 13px;
 
-    margin-bottom:
-        18px;
+  margin-bottom: 18px;
 }
-
 
 .missao-extra-local-icone {
-    width: 46px;
-    height: 46px;
+  width: 46px;
+  height: 46px;
 
-    min-width: 46px;
+  min-width: 46px;
 
-    display: flex;
+  display: flex;
 
-    align-items: center;
-    justify-content: center;
+  align-items: center;
+  justify-content: center;
 
-    border-radius:
-        15px;
+  border-radius: 15px;
 
-    background:
-        var(--me-verde);
+  background: linear-gradient(135deg, #a6ff3b, #6fdc43);
 
-    color:
-        var(--me-fundo);
+  color: var(--me-fundo);
 }
-
 
 html[data-tema="claro"] .missao-extra-local-icone {
-    background:
-        linear-gradient(135deg, #6FDC43, #3C991E);
+  background: linear-gradient(135deg, #a6ff3b, #6fdc43);
 
-    color:
-        #072633;
+  border: 2px solid var(--me-azul-escuro);
+
+  color: var(--me-azul-escuro);
 }
-
 
 .missao-extra-local-icone svg {
-    width: 24px;
-    height: 24px;
+  width: 24px;
+  height: 24px;
 
-    min-width: 24px;
-    min-height: 24px;
+  min-width: 24px;
+  min-height: 24px;
 
-    max-width: 24px;
-    max-height: 24px;
+  max-width: 24px;
+  max-height: 24px;
 }
-
 
 .missao-extra-local-texto {
-    min-width: 0;
+  min-width: 0;
 }
-
 
 .missao-extra-local-texto span {
-    display: block;
+  display: block;
 
-    margin-bottom: 2px;
+  margin-bottom: 2px;
 
-    font-size: 12px;
+  font-size: 12px;
 
-    line-height: 1.2;
+  line-height: 1.2;
 
-    font-weight: 800;
+  font-weight: 800;
 
-    color:
-        var(--me-cinza);
+  color: var(--me-cinza);
 }
-
 
 .missao-extra-local-texto h1 {
-    margin: 0;
+  margin: 0;
 
-    font-family:
-        "Baloo 2",
-        sans-serif;
+  font-family: "Baloo 2", sans-serif;
 
-    font-size: 25px;
+  font-size: 25px;
 
-    line-height: 1.05;
+  line-height: 1.05;
 
-    font-weight: 800;
+  font-weight: 800;
 
-    color:
-        var(--me-branco);
+  color: var(--me-branco);
 }
-
 
 html[data-tema="claro"] .missao-extra-local-texto h1 {
-    color:
-        #2F7D12;
+  color: #5cb809;
 }
-
 
 /* =========================================================
    CARD PRINCIPAL
 ========================================================= */
 
 .missao-extra-card {
-    position: relative;
+  position: relative;
 
-    width: 100%;
+  width: 100%;
 
-    padding:
-        22px;
+  padding: 22px;
 
-    border:
-        1px solid
-        var(--me-borda);
+  border: 1px solid var(--me-borda);
 
-    border-radius:
-        26px;
+  border-radius: 26px;
 
-    background:
-        linear-gradient(
-            145deg,
-            rgba(6, 44, 61, 0.97),
-            rgba(3, 25, 35, 0.98)
-        );
+  background: linear-gradient(
+    145deg,
+    rgba(6, 44, 61, 0.97),
+    rgba(3, 25, 35, 0.98)
+  );
 
-    box-shadow:
-        var(--me-sombra);
+  box-shadow: var(--me-sombra);
 
-    overflow: hidden;
+  overflow: hidden;
 }
-
 
 html[data-tema="claro"] .missao-extra-card {
-    background:
-        linear-gradient(
-            160deg,
-            #FFFFFF,
-            #EEF7F5
-        );
+  background: linear-gradient(160deg, #ffffff, #eef7f5);
 
-    border:
-        2px solid
-        #3C991E;
+  border: 2px solid #6fdc43;
 }
-
 
 .missao-extra-card::before {
-    content: "";
+  content: "";
 
-    position: absolute;
+  position: absolute;
 
-    width: 190px;
-    height: 190px;
+  width: 190px;
+  height: 190px;
 
-    top: -110px;
-    right: -90px;
+  top: -110px;
+  right: -90px;
 
-    border-radius:
-        50%;
+  border-radius: 50%;
 
-    background:
-        rgba(186, 255, 69, 0.07);
+  background: rgba(166, 255, 59, 0.08);
 
-    pointer-events: none;
+  pointer-events: none;
 }
-
 
 html[data-tema="claro"] .missao-extra-card::before {
-    background:
-        rgba(60, 153, 30, 0.09);
+  background: rgba(166, 255, 59, 0.22);
 }
-
 
 /* =========================================================
    TAG
 ========================================================= */
 
 .missao-extra-tag {
-    position: relative;
+  position: relative;
 
-    z-index: 1;
+  z-index: 1;
 
-    width:
-        fit-content;
+  width: fit-content;
 
-    display: inline-flex;
+  display: inline-flex;
 
-    align-items: center;
+  align-items: center;
 
-    gap: 7px;
+  gap: 7px;
 
-    margin-bottom:
-        13px;
+  margin-bottom: 13px;
 
-    padding:
-        7px 11px;
+  padding: 7px 11px;
 
-    border:
-        1px solid
-        rgba(186, 255, 69, 0.25);
+  border: 1px solid rgba(166, 255, 59, 0.35);
 
-    border-radius:
-        999px;
+  border-radius: 999px;
 
-    background:
-        rgba(186, 255, 69, 0.08);
+  background: rgba(166, 255, 59, 0.12);
 
-    font-size:
-        11px;
+  font-size: 11px;
 
-    font-weight:
-        900;
+  font-weight: 900;
 
-    letter-spacing:
-        0.04em;
+  letter-spacing: 0.04em;
 
-    color:
-        var(--me-verde);
+  color: var(--me-verde);
 }
-
 
 html[data-tema="claro"] .missao-extra-tag {
-    background:
-        #EAF7E3;
+  background: linear-gradient(
+    135deg,
+    rgba(166, 255, 59, 0.26),
+    rgba(111, 220, 67, 0.18)
+  );
 
-    border-color:
-        rgba(60, 153, 30, 0.35);
+  border-color: rgba(111, 220, 67, 0.65);
 
-    color:
-        #2F7D12;
+  color: var(--me-azul-escuro);
 }
-
 
 .missao-extra-tag-icone {
-    display: flex;
+  display: flex;
 
-    align-items: center;
-    justify-content: center;
+  align-items: center;
+  justify-content: center;
 }
-
 
 .missao-extra-tag svg {
-    width: 16px;
-    height: 16px;
+  width: 16px;
+  height: 16px;
 
-    min-width: 16px;
-    min-height: 16px;
+  min-width: 16px;
+  min-height: 16px;
 
-    max-width: 16px;
-    max-height: 16px;
+  max-width: 16px;
+  max-height: 16px;
 }
-
 
 /* =========================================================
    TÍTULO
 ========================================================= */
 
 .missao-extra-card > h2 {
-    position: relative;
+  position: relative;
 
-    z-index: 1;
+  z-index: 1;
 
-    margin:
-        0 0 9px;
+  margin: 0 0 9px;
 
-    font-family:
-        "Baloo 2",
-        sans-serif;
+  font-family: "Baloo 2", sans-serif;
 
-    font-size:
-        30px;
+  font-size: 30px;
 
-    line-height:
-        1.05;
+  line-height: 1.05;
 
-    font-weight:
-        800;
+  font-weight: 800;
 
-    color:
-        var(--me-branco);
+  color: var(--me-branco);
 }
-
 
 html[data-tema="claro"] .missao-extra-card > h2 {
-    color:
-        #2F7D12;
+  color: #5cb809;
 }
-
 
 /* =========================================================
    INSTRUÇÃO
 ========================================================= */
 
 .missao-extra-instrucao {
-    position: relative;
+  position: relative;
 
-    z-index: 1;
+  z-index: 1;
 
-    margin:
-        0 0 20px;
+  margin: 0 0 20px;
 
-    max-width:
-        540px;
+  max-width: 540px;
 
-    font-size:
-        15px;
+  font-size: 15px;
 
-    line-height:
-        1.55;
+  line-height: 1.55;
 
-    font-weight:
-        600;
+  font-weight: 600;
 
-    color:
-        var(--me-cinza);
+  color: var(--me-cinza);
 }
-
 
 html[data-tema="claro"] .missao-extra-instrucao {
-    color:
-        #072633;
+  color: #072633;
 }
-
 
 /* =========================================================
    ÁREA DA FOTO
 ========================================================= */
 
 .missao-foto-area {
-    position: relative;
+  position: relative;
 
-    width: 100%;
+  width: 100%;
 
-    aspect-ratio:
-        4 / 3;
+  aspect-ratio: 4 / 3;
 
-    min-height:
-        260px;
+  min-height: 260px;
 
-    display: flex;
+  display: flex;
 
-    align-items: center;
-    justify-content: center;
+  align-items: center;
+  justify-content: center;
 
-    margin-top:
-        8px;
+  margin-top: 8px;
 
-    border:
-        1.5px dashed
-        rgba(186, 255, 69, 0.38);
+  border: 1.5px dashed rgba(166, 255, 59, 0.5);
 
-    border-radius:
-        22px;
+  border-radius: 22px;
 
-    background:
-        rgba(0, 0, 0, 0.17);
+  background: rgba(0, 0, 0, 0.17);
 
-    overflow: hidden;
+  overflow: hidden;
 
-    transition:
-        border-color 0.25s ease,
-        background 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
 }
-
 
 html[data-tema="claro"] .missao-foto-area {
-    background:
-        #F5FAF8;
+  background: #f5faf8;
 
-    border-color:
-        rgba(60, 153, 30, 0.45);
+  border-color: #6fdc43;
 }
-
 
 .missao-foto-area:hover {
-    border-color:
-        rgba(186, 255, 69, 0.6);
+  border-color: #a6ff3b;
 }
-
 
 html[data-tema="claro"] .missao-foto-area:hover {
-    border-color:
-        #2F7D12;
+  border-color: var(--me-azul-escuro);
 }
-
 
 /* =========================================================
    SEM FOTO
 ========================================================= */
 
 .missao-foto-vazia {
-    width: 100%;
+  width: 100%;
 
-    display: flex;
+  display: flex;
 
-    flex-direction: column;
+  flex-direction: column;
 
-    align-items: center;
+  align-items: center;
 
-    justify-content: center;
+  justify-content: center;
 
-    padding:
-        26px;
+  padding: 26px;
 
-    text-align:
-        center;
+  text-align: center;
 }
-
 
 .missao-foto-icone {
-    width: 66px;
-    height: 66px;
+  width: 66px;
+  height: 66px;
 
-    display: flex;
+  display: flex;
 
-    align-items: center;
-    justify-content: center;
+  align-items: center;
+  justify-content: center;
 
-    margin-bottom:
-        13px;
+  margin-bottom: 13px;
 
-    border-radius:
-        20px;
+  border-radius: 20px;
 
-    background:
-        rgba(186, 255, 69, 0.1);
+  background: rgba(166, 255, 59, 0.14);
 
-    color:
-        var(--me-verde);
+  color: var(--me-verde);
 }
-
 
 html[data-tema="claro"] .missao-foto-icone {
-    background:
-        rgba(60, 153, 30, 0.14);
+  background: linear-gradient(
+    135deg,
+    rgba(166, 255, 59, 0.28),
+    rgba(111, 220, 67, 0.2)
+  );
 
-    color:
-        #2F7D12;
+  color: var(--me-azul-escuro);
 }
-
 
 .missao-foto-icone svg {
-    width: 32px;
-    height: 32px;
+  width: 32px;
+  height: 32px;
 
-    min-width: 32px;
-    min-height: 32px;
+  min-width: 32px;
+  min-height: 32px;
 
-    max-width: 32px;
-    max-height: 32px;
+  max-width: 32px;
+  max-height: 32px;
 }
-
 
 .missao-foto-vazia strong {
-    font-family:
-        "Baloo 2",
-        sans-serif;
+  font-family: "Baloo 2", sans-serif;
 
-    font-size:
-        21px;
+  font-size: 21px;
 
-    line-height:
-        1.1;
+  line-height: 1.1;
 
-    font-weight:
-        800;
+  font-weight: 800;
 
-    color:
-        var(--me-branco);
+  color: var(--me-branco);
 }
-
 
 html[data-tema="claro"] .missao-foto-vazia strong {
-    color:
-        #2F7D12;
+  color: #5cb809;
 }
-
 
 .missao-foto-vazia p {
-    max-width:
-        280px;
+  max-width: 280px;
 
-    margin:
-        7px 0 0;
+  margin: 7px 0 0;
 
-    font-size:
-        13px;
+  font-size: 13px;
 
-    line-height:
-        1.45;
+  line-height: 1.45;
 
-    font-weight:
-        600;
+  font-weight: 600;
 
-    color:
-        var(--me-cinza);
+  color: var(--me-cinza);
 }
-
 
 html[data-tema="claro"] .missao-foto-vazia p {
-    color:
-        #072633;
+  color: #072633;
 }
-
 
 /* =========================================================
    PRÉVIA DA FOTO
 ========================================================= */
 
 .missao-foto-preview {
-    position: absolute;
+  position: absolute;
 
-    inset: 0;
+  inset: 0;
 
-    display: block;
+  display: block;
 
-    width: 100%;
-    height: 100%;
+  width: 100%;
+  height: 100%;
 
-    object-fit:
-        cover;
+  object-fit: cover;
 
-    object-position:
-        center;
+  object-position: center;
 }
-
 
 .missao-foto-preview[hidden] {
-    display: none !important;
+  display: none !important;
 }
-
 
 /* =========================================================
    ANALISANDO
 ========================================================= */
 
 .missao-analisando {
-    position: absolute;
+  position: absolute;
 
-    inset: 0;
+  inset: 0;
 
-    z-index: 5;
+  z-index: 5;
 
-    display: flex;
+  display: flex;
 
-    flex-direction: column;
+  flex-direction: column;
 
-    align-items: center;
+  align-items: center;
 
-    justify-content: center;
+  justify-content: center;
 
-    gap: 9px;
+  gap: 9px;
 
-    padding:
-        24px;
+  padding: 24px;
 
-    background:
-        rgba(3, 25, 35, 0.91);
+  background: rgba(3, 25, 35, 0.91);
 
-    backdrop-filter:
-        blur(7px);
+  backdrop-filter: blur(7px);
 
-    -webkit-backdrop-filter:
-        blur(7px);
+  -webkit-backdrop-filter: blur(7px);
 
-    text-align:
-        center;
+  text-align: center;
 }
-
 
 html[data-tema="claro"] .missao-analisando {
-    background:
-        rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.94);
 }
-
 
 .missao-analisando[hidden] {
-    display: none !important;
+  display: none !important;
 }
-
 
 .missao-analisando-loader {
-    width: 46px;
-    height: 46px;
+  width: 46px;
+  height: 46px;
 
-    margin-bottom:
-        5px;
+  margin-bottom: 5px;
 
-    border:
-        4px solid
-        rgba(186, 255, 69, 0.18);
+  border: 4px solid rgba(166, 255, 59, 0.22);
 
-    border-top-color:
-        var(--me-verde);
+  border-top-color: var(--me-verde);
 
-    border-radius:
-        50%;
+  border-radius: 50%;
 
-    animation:
-        missaoCarregando
-        0.8s linear
-        infinite;
+  animation: missaoCarregando 0.8s linear infinite;
 }
-
 
 html[data-tema="claro"] .missao-analisando-loader {
-    border-color:
-        rgba(60, 153, 30, 0.18);
+  border-color: rgba(111, 220, 67, 0.26);
 
-    border-top-color:
-        #2F7D12;
+  border-top-color: #6fdc43;
 }
-
 
 @keyframes missaoCarregando {
-
-    to {
-        transform:
-            rotate(360deg);
-    }
-
+  to {
+    transform: rotate(360deg);
+  }
 }
-
 
 .missao-analisando strong {
-    font-family:
-        "Baloo 2",
-        sans-serif;
+  font-family: "Baloo 2", sans-serif;
 
-    font-size:
-        21px;
+  font-size: 21px;
 
-    line-height:
-        1.1;
+  line-height: 1.1;
 
-    font-weight:
-        800;
+  font-weight: 800;
 
-    color:
-        var(--me-branco);
+  color: var(--me-branco);
 }
-
 
 html[data-tema="claro"] .missao-analisando strong {
-    color:
-        #2F7D12;
+  color: #5cb809;
 }
-
 
 .missao-analisando p {
-    margin: 0;
+  margin: 0;
 
-    font-size:
-        13px;
+  font-size: 13px;
 
-    font-weight:
-        600;
+  font-weight: 600;
 
-    color:
-        var(--me-cinza);
+  color: var(--me-cinza);
 }
-
 
 html[data-tema="claro"] .missao-analisando p {
-    color:
-        #072633;
+  color: #072633;
 }
-
 
 /* =========================================================
    AÇÕES DA FOTO
 ========================================================= */
 
 .missao-foto-acoes {
-    width: 100%;
+  width: 100%;
 
-    display: grid;
+  display: grid;
 
-    grid-template-columns:
-        1fr;
+  grid-template-columns: 1fr;
 
-    gap:
-        10px;
+  gap: 10px;
 
-    margin-top:
-        14px;
+  margin-top: 14px;
 }
-
 
 /* =========================================================
    BOTÕES
 ========================================================= */
 
 .missao-botao {
-    width: 100%;
+  width: 100%;
 
-    min-height:
-        52px;
+  min-height: 52px;
 
-    display: flex;
+  display: flex;
 
-    align-items: center;
+  align-items: center;
 
-    justify-content: center;
+  justify-content: center;
 
-    gap:
-        9px;
+  gap: 9px;
 
-    padding:
-        12px 16px;
+  padding: 12px 16px;
 
-    border:
-        none;
+  border: none;
 
-    border-radius:
-        16px;
+  border-radius: 16px;
 
-    cursor:
-        pointer;
+  cursor: pointer;
 
-    font-family:
-        "Nunito",
-        sans-serif;
+  font-family: "Nunito", sans-serif;
 
-    font-size:
-        14px;
+  font-size: 14px;
 
-    font-weight:
-        900;
+  font-weight: 900;
 
-    transition:
-        transform 0.18s ease,
-        filter 0.18s ease,
-        background 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease,
+    background 0.18s ease;
 }
-
 
 .missao-botao svg {
-    width: 21px;
-    height: 21px;
+  width: 21px;
+  height: 21px;
 
-    min-width: 21px;
-    min-height: 21px;
+  min-width: 21px;
+  min-height: 21px;
 
-    max-width: 21px;
-    max-height: 21px;
+  max-width: 21px;
+  max-height: 21px;
 }
-
 
 .missao-botao[hidden] {
-    display: none !important;
+  display: none !important;
 }
-
 
 /* =========================================================
    TIRAR FOTO
 ========================================================= */
 
 .missao-botao-camera {
-    background:
-        var(--me-verde);
+  background: linear-gradient(135deg, #a6ff3b, #6fdc43);
 
-    color:
-        var(--me-fundo);
+  border: 2px solid var(--me-azul-escuro);
+
+  box-shadow: 0 5px 0 rgba(16, 68, 90, 0.45);
+
+  color: var(--me-azul-escuro);
 }
-
 
 html[data-tema="claro"] .missao-botao-camera {
-    background:
-        linear-gradient(135deg, #6FDC43, #3C991E);
+  background: linear-gradient(135deg, #a6ff3b, #6fdc43);
 
-    color:
-        #072633;
+  border: 2px solid var(--me-azul-escuro);
+
+  box-shadow: 0 5px 0 rgba(16, 68, 90, 0.45);
+
+  color: var(--me-azul-escuro);
 }
-
 
 .missao-botao-camera:hover {
-    filter:
-        brightness(1.04);
+  filter: brightness(1.05);
 }
-
 
 /* =========================================================
    TIRAR NOVAMENTE
 ========================================================= */
 
 .missao-botao-secundario {
-    border:
-        1px solid
-        rgba(199, 221, 221, 0.22);
+  border: 1px solid rgba(199, 221, 221, 0.22);
 
-    background:
-        rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.06);
 
-    color:
-        var(--me-branco);
+  color: var(--me-branco);
 }
-
 
 html[data-tema="claro"] .missao-botao-secundario {
-    background:
-        #E2EFE9;
+  background: #e2efe9;
 
-    border-color:
-        rgba(7, 38, 51, 0.20);
+  border-color: rgba(16, 68, 90, 0.35);
 
-    color:
-        #072633;
+  color: var(--me-azul-escuro);
 }
-
 
 /* =========================================================
    ENVIAR
 ========================================================= */
 
 .missao-botao-enviar {
-    background:
-        linear-gradient(
-            135deg,
-            var(--me-ciano),
-            var(--me-turquesa)
-        );
+  background: linear-gradient(135deg, var(--me-ciano), var(--me-turquesa));
 
-    color:
-        #FFFFFF;
+  color: #ffffff;
 }
-
 
 .missao-botao:active {
-    transform:
-        scale(0.985);
+  transform: scale(0.985);
 }
-
 
 /* =========================================================
    RECOMPENSA
 ========================================================= */
 
 .missao-recompensa {
-    width: 100%;
+  width: 100%;
 
-    display: flex;
+  display: flex;
 
-    align-items: center;
+  align-items: center;
 
-    gap:
-        12px;
+  gap: 12px;
 
-    margin-top:
-        20px;
+  margin-top: 20px;
 
-    padding:
-        14px;
+  padding: 14px;
 
-    border:
-        1px solid
-        rgba(255, 216, 77, 0.25);
+  border: 1px solid rgba(255, 216, 77, 0.25);
 
-    border-radius:
-        17px;
+  border-radius: 17px;
 
-    background:
-        rgba(255, 216, 77, 0.06);
+  background: rgba(255, 216, 77, 0.06);
 }
-
 
 html[data-tema="claro"] .missao-recompensa {
-    background:
-        #FFF7DF;
+  background: #fff7df;
 
-    border-color:
-        rgba(154, 107, 0, 0.28);
+  border-color: rgba(154, 107, 0, 0.28);
 }
-
 
 .missao-recompensa-icone {
-    width: 43px;
-    height: 43px;
+  width: 43px;
+  height: 43px;
 
-    min-width:
-        43px;
+  min-width: 43px;
 
-    display: flex;
+  display: flex;
 
-    align-items: center;
-    justify-content: center;
+  align-items: center;
+  justify-content: center;
 
-    border-radius:
-        13px;
+  border-radius: 13px;
 
-    background:
-        rgba(255, 216, 77, 0.13);
+  background: rgba(255, 216, 77, 0.13);
 
-    color:
-        var(--me-amarelo);
+  color: var(--me-amarelo);
 }
-
 
 html[data-tema="claro"] .missao-recompensa-icone {
-    background:
-        rgba(154, 107, 0, 0.14);
+  background: rgba(154, 107, 0, 0.14);
 }
-
 
 .missao-recompensa-icone svg {
-    width: 23px;
-    height: 23px;
+  width: 23px;
+  height: 23px;
 
-    min-width: 23px;
-    min-height: 23px;
+  min-width: 23px;
+  min-height: 23px;
 
-    max-width: 23px;
-    max-height: 23px;
+  max-width: 23px;
+  max-height: 23px;
 }
-
 
 .missao-recompensa-texto {
-    display: flex;
+  display: flex;
 
-    flex-direction: column;
+  flex-direction: column;
 }
-
 
 .missao-recompensa-texto span {
-    font-size:
-        11px;
+  font-size: 11px;
 
-    font-weight:
-        800;
+  font-weight: 800;
 
-    color:
-        var(--me-cinza);
+  color: var(--me-cinza);
 }
-
 
 html[data-tema="claro"] .missao-recompensa-texto span {
-    color:
-        #072633;
+  color: #072633;
 }
-
 
 .missao-recompensa-texto strong {
-    margin-top:
-        1px;
+  margin-top: 1px;
 
-    font-family:
-        "Oxanium",
-        sans-serif;
+  font-family: "Oxanium", sans-serif;
 
-    font-size:
-        17px;
+  font-size: 17px;
 
-    font-weight:
-        700;
+  font-weight: 700;
 
-    color:
-        var(--me-amarelo);
+  color: var(--me-amarelo);
 }
-
 
 /* =========================================================
    MODAIS DE RESULTADO
 ========================================================= */
 
 .resultado-missao-modal {
-    position: fixed;
+  position: fixed;
 
-    inset: 0;
+  inset: 0;
 
-    z-index: 500;
+  z-index: 500;
 
-    display: flex;
+  display: flex;
 
-    align-items: center;
+  align-items: center;
 
-    justify-content: center;
+  justify-content: center;
 
-    padding:
-        20px;
+  padding: 20px;
 
-    visibility:
-        hidden;
+  visibility: hidden;
 
-    opacity:
-        0;
+  opacity: 0;
 
-    pointer-events:
-        none;
+  pointer-events: none;
 
-    transition:
-        opacity 0.25s ease,
-        visibility 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
 }
-
 
 .resultado-missao-modal.aberto {
-    visibility:
-        visible;
+  visibility: visible;
 
-    opacity:
-        1;
+  opacity: 1;
 
-    pointer-events:
-        auto;
+  pointer-events: auto;
 }
-
 
 /* =========================================================
    FUNDO DO MODAL
 ========================================================= */
 
 .resultado-missao-fundo {
-    position: absolute;
+  position: absolute;
 
-    inset: 0;
+  inset: 0;
 
-    background:
-        rgba(0, 8, 12, 0.78);
+  background: rgba(0, 8, 12, 0.78);
 
-    backdrop-filter:
-        blur(9px);
+  backdrop-filter: blur(9px);
 
-    -webkit-backdrop-filter:
-        blur(9px);
+  -webkit-backdrop-filter: blur(9px);
 }
-
 
 html[data-tema="claro"] .resultado-missao-fundo {
-    background:
-        rgba(7, 38, 51, 0.45);
+  background: rgba(7, 38, 51, 0.45);
 }
-
 
 /* =========================================================
    CARD DO RESULTADO
 ========================================================= */
 
 .resultado-missao-card {
-    position: relative;
+  position: relative;
 
-    z-index: 2;
+  z-index: 2;
 
-    width:
-        min(
-            100%,
-            390px
-        );
+  width: min(100%, 390px);
 
-    padding:
-        28px 23px 23px;
+  padding: 28px 23px 23px;
 
-    border:
-        1px solid
-        rgba(199, 221, 221, 0.15);
+  border: 1px solid rgba(199, 221, 221, 0.15);
 
-    border-radius:
-        27px;
+  border-radius: 27px;
 
-    background:
-        linear-gradient(
-            150deg,
-            #074B5B,
-            #031923 75%
-        );
+  background: linear-gradient(150deg, #074b5b, #031923 75%);
 
-    box-shadow:
-        0 30px 90px
-        rgba(0, 0, 0, 0.48);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.48);
 
-    text-align:
-        center;
+  text-align: center;
 
-    transform:
-        translateY(14px)
-        scale(0.97);
+  transform: translateY(14px) scale(0.97);
 
-    transition:
-        transform 0.28s ease;
+  transition: transform 0.28s ease;
 }
-
 
 html[data-tema="claro"] .resultado-missao-card {
-    background:
-        linear-gradient(
-            160deg,
-            #FFFFFF,
-            #EEF7F5
-        );
+  background: linear-gradient(160deg, #ffffff, #eef7f5);
 
-    border:
-        2px solid
-        #3C991E;
+  border: 2px solid #6fdc43;
 
-    box-shadow:
-        0 24px 60px
-        rgba(7, 38, 51, 0.22);
+  box-shadow: 0 24px 60px rgba(7, 38, 51, 0.22);
 }
 
-
-.resultado-missao-modal.aberto
-.resultado-missao-card {
-    transform:
-        translateY(0)
-        scale(1);
+.resultado-missao-modal.aberto .resultado-missao-card {
+  transform: translateY(0) scale(1);
 }
-
 
 /* =========================================================
    ÍCONE DO RESULTADO
 ========================================================= */
 
 .resultado-missao-icone {
-    width: 70px;
-    height: 70px;
+  width: 70px;
+  height: 70px;
 
-    display: flex;
+  display: flex;
 
-    align-items: center;
+  align-items: center;
 
-    justify-content: center;
+  justify-content: center;
 
-    margin:
-        0 auto 16px;
+  margin: 0 auto 16px;
 
-    border-radius:
-        22px;
+  border-radius: 22px;
 }
-
 
 .resultado-missao-icone svg {
-    width: 34px;
-    height: 34px;
+  width: 34px;
+  height: 34px;
 
-    min-width: 34px;
-    min-height: 34px;
+  min-width: 34px;
+  min-height: 34px;
 
-    max-width: 34px;
-    max-height: 34px;
+  max-width: 34px;
+  max-height: 34px;
 }
-
 
 /* =========================================================
    RESULTADO — SUCESSO
 ========================================================= */
 
-.resultado-sucesso
-.resultado-missao-icone {
-    background:
-        var(--me-verde);
+.resultado-sucesso .resultado-missao-icone {
+  background: linear-gradient(135deg, #a6ff3b, #6fdc43);
 
-    color:
-        var(--me-fundo);
+  color: var(--me-fundo);
 }
 
+html[data-tema="claro"] .resultado-sucesso .resultado-missao-icone {
+  background: linear-gradient(135deg, #a6ff3b, #6fdc43);
 
-html[data-tema="claro"] .resultado-sucesso
-.resultado-missao-icone {
-    background:
-        linear-gradient(135deg, #6FDC43, #3C991E);
+  border: 2px solid var(--me-azul-escuro);
 
-    color:
-        #072633;
+  color: var(--me-azul-escuro);
 }
 
-
-.resultado-sucesso
-.resultado-missao-label {
-    color:
-        var(--me-verde);
+.resultado-sucesso .resultado-missao-label {
+  color: var(--me-verde);
 }
-
 
 /* =========================================================
    RESULTADO — ERRO
 ========================================================= */
 
-.resultado-erro
-.resultado-missao-icone {
-    background:
-        rgba(255, 92, 92, 0.14);
+.resultado-erro .resultado-missao-icone {
+  background: rgba(255, 92, 92, 0.14);
 
-    color:
-        var(--me-vermelho);
+  color: var(--me-vermelho);
 
-    border:
-        1px solid
-        rgba(255, 92, 92, 0.28);
+  border: 1px solid rgba(255, 92, 92, 0.28);
 }
 
-
-.resultado-erro
-.resultado-missao-label {
-    color:
-        var(--me-vermelho);
+.resultado-erro .resultado-missao-label {
+  color: var(--me-vermelho);
 }
-
 
 /* =========================================================
    RESULTADO — AVISO
 ========================================================= */
 
-.resultado-aviso
-.resultado-missao-icone {
-    background:
-        rgba(255, 216, 77, 0.12);
+.resultado-aviso .resultado-missao-icone {
+  background: rgba(255, 216, 77, 0.12);
 
-    color:
-        var(--me-amarelo);
+  color: var(--me-amarelo);
 
-    border:
-        1px solid
-        rgba(255, 216, 77, 0.28);
+  border: 1px solid rgba(255, 216, 77, 0.28);
 }
 
-
-.resultado-aviso
-.resultado-missao-label {
-    color:
-        var(--me-amarelo);
+.resultado-aviso .resultado-missao-label {
+  color: var(--me-amarelo);
 }
-
 
 /* =========================================================
    TEXTO DO RESULTADO
 ========================================================= */
 
 .resultado-missao-label {
-    display: block;
+  display: block;
 
-    margin-bottom:
-        5px;
+  margin-bottom: 5px;
 
-    font-family:
-        "Nunito",
-        sans-serif;
+  font-family: "Nunito", sans-serif;
 
-    font-size:
-        10px;
+  font-size: 10px;
 
-    line-height:
-        1.2;
+  line-height: 1.2;
 
-    font-weight:
-        900;
+  font-weight: 900;
 
-    letter-spacing:
-        0.14em;
+  letter-spacing: 0.14em;
 }
-
 
 .resultado-missao-card h2 {
-    margin:
-        0 0 8px;
+  margin: 0 0 8px;
 
-    font-family:
-        "Baloo 2",
-        sans-serif;
+  font-family: "Baloo 2", sans-serif;
 
-    font-size:
-        28px;
+  font-size: 28px;
 
-    line-height:
-        1.05;
+  line-height: 1.05;
 
-    font-weight:
-        800;
+  font-weight: 800;
 
-    color:
-        var(--me-branco);
+  color: var(--me-branco);
 }
-
 
 html[data-tema="claro"] .resultado-missao-card h2 {
-    color:
-        #2F7D12;
+  color: #5cb809;
 }
-
 
 .resultado-missao-card p {
-    margin:
-        0 auto;
+  margin: 0 auto;
 
-    max-width:
-        310px;
+  max-width: 310px;
 
-    font-size:
-        14px;
+  font-size: 14px;
 
-    line-height:
-        1.5;
+  line-height: 1.5;
 
-    font-weight:
-        600;
+  font-weight: 600;
 
-    color:
-        var(--me-cinza);
+  color: var(--me-cinza);
 }
-
 
 html[data-tema="claro"] .resultado-missao-card p {
-    color:
-        #072633;
+  color: #072633;
 }
-
 
 /* =========================================================
    XP DO RESULTADO
 ========================================================= */
 
 .resultado-missao-xp {
-    width:
-        fit-content;
+  width: fit-content;
 
-    margin:
-        18px auto 0;
+  margin: 18px auto 0;
 
-    padding:
-        9px 16px;
+  padding: 9px 16px;
 
-    border:
-        1px solid
-        rgba(186, 255, 69, 0.27);
+  border: 1px solid rgba(166, 255, 59, 0.35);
 
-    border-radius:
-        999px;
+  border-radius: 999px;
 
-    background:
-        rgba(186, 255, 69, 0.09);
+  background: rgba(166, 255, 59, 0.12);
 
-    font-family:
-        "Oxanium",
-        sans-serif;
+  font-family: "Oxanium", sans-serif;
 
-    font-size:
-        18px;
+  font-size: 18px;
 
-    font-weight:
-        700;
+  font-weight: 700;
 
-    color:
-        var(--me-verde);
+  color: var(--me-verde);
 }
-
 
 html[data-tema="claro"] .resultado-missao-xp {
-    background:
-        #EAF7E3;
+  background: linear-gradient(
+    135deg,
+    rgba(166, 255, 59, 0.24),
+    rgba(111, 220, 67, 0.18)
+  );
 
-    border-color:
-        rgba(60, 153, 30, 0.35);
+  border-color: rgba(111, 220, 67, 0.6);
 
-    color:
-        #2F7D12;
+  color: var(--me-azul-escuro);
 }
-
 
 /* =========================================================
    BOTÃO DO RESULTADO
 ========================================================= */
 
 .resultado-missao-botao {
-    width: 100%;
+  width: 100%;
 
-    min-height:
-        50px;
+  min-height: 50px;
 
-    margin-top:
-        20px;
+  margin-top: 20px;
 
-    padding:
-        12px 18px;
+  padding: 12px 18px;
 
-    border:
-        none;
+  border: 2px solid var(--me-azul-escuro);
 
-    border-radius:
-        15px;
+  border-radius: 15px;
 
-    background:
-        var(--me-verde);
+  background: linear-gradient(135deg, #a6ff3b, #6fdc43);
 
-    color:
-        var(--me-fundo);
+  box-shadow: 0 5px 0 rgba(16, 68, 90, 0.45);
 
-    cursor:
-        pointer;
+  color: var(--me-azul-escuro);
 
-    font-family:
-        "Nunito",
-        sans-serif;
+  cursor: pointer;
 
-    font-size:
-        14px;
+  font-family: "Nunito", sans-serif;
 
-    font-weight:
-        900;
+  font-size: 14px;
 
-    transition:
-        transform 0.18s ease,
-        filter 0.18s ease;
+  font-weight: 900;
+
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease;
 }
-
 
 html[data-tema="claro"] .resultado-missao-botao {
-    background:
-        linear-gradient(135deg, #6FDC43, #3C991E);
+  background: linear-gradient(135deg, #a6ff3b, #6fdc43);
 
-    color:
-        #072633;
+  border: 2px solid var(--me-azul-escuro);
+
+  box-shadow: 0 5px 0 rgba(16, 68, 90, 0.45);
+
+  color: var(--me-azul-escuro);
 }
-
 
 .resultado-missao-botao:hover {
-    filter:
-        brightness(1.04);
+  filter: brightness(1.05);
 }
-
 
 .resultado-missao-botao:active {
-    transform:
-        scale(0.98);
+  transform: scale(0.98);
 }
-
 
 /* =========================================================
    TABLET / DESKTOP
 ========================================================= */
 
 @media (min-width: 700px) {
+  .missao-extra-conteudo {
+    padding-top: 32px;
+  }
 
-    .missao-extra-conteudo {
-        padding-top:
-            32px;
-    }
+  .missao-extra-card {
+    padding: 28px;
+  }
 
+  .missao-foto-acoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-    .missao-extra-card {
-        padding:
-            28px;
-    }
-
-
-    .missao-foto-acoes {
-        grid-template-columns:
-            repeat(
-                2,
-                minmax(0, 1fr)
-            );
-    }
-
-
-    /*
+  /*
        Quando só o botão "Tirar foto"
        estiver visível, ele ocupa tudo.
     */
 
-    .missao-botao-camera {
-        grid-column:
-            1 / -1;
-    }
-
+  .missao-botao-camera {
+    grid-column: 1 / -1;
+  }
 }
-
 
 /* =========================================================
    CELULAR
 ========================================================= */
 
 @media (max-width: 600px) {
+  .missao-extra-topo {
+    grid-template-columns: 42px minmax(0, 1fr) auto;
 
-    .missao-extra-topo {
-        grid-template-columns:
-            42px minmax(0, 1fr) auto;
+    gap: 10px;
 
-        gap:
-            10px;
+    padding-left: 14px;
 
-        padding-left:
-            14px;
+    padding-right: 14px;
+  }
 
-        padding-right:
-            14px;
-    }
+  .missao-extra-voltar {
+    width: 42px;
 
+    height: 42px;
 
-    .missao-extra-voltar {
-        width:
-            42px;
+    border-radius: 13px;
+  }
 
-        height:
-            42px;
+  .missao-extra-topo-texto strong {
+    font-size: 19px;
+  }
 
-        border-radius:
-            13px;
-    }
+  .missao-extra-xp {
+    padding: 7px 9px;
+  }
 
+  .missao-extra-conteudo {
+    padding: 20px 14px 0;
+  }
 
-    .missao-extra-topo-texto strong {
-        font-size:
-            19px;
-    }
+  .missao-extra-local {
+    margin-bottom: 15px;
+  }
 
+  .missao-extra-local-icone {
+    width: 43px;
 
-    .missao-extra-xp {
-        padding:
-            7px 9px;
-    }
+    height: 43px;
 
+    min-width: 43px;
 
-    .missao-extra-conteudo {
-        padding:
-            20px 14px 0;
-    }
+    border-radius: 13px;
+  }
 
+  .missao-extra-local-texto h1 {
+    font-size: 22px;
+  }
 
-    .missao-extra-local {
-        margin-bottom:
-            15px;
-    }
+  .missao-extra-card {
+    padding: 18px;
 
+    border-radius: 23px;
+  }
 
-    .missao-extra-local-icone {
-        width:
-            43px;
+  .missao-extra-card > h2 {
+    font-size: 27px;
+  }
 
-        height:
-            43px;
+  .missao-extra-instrucao {
+    font-size: 14px;
 
-        min-width:
-            43px;
+    margin-bottom: 17px;
+  }
 
-        border-radius:
-            13px;
-    }
+  .missao-foto-area {
+    min-height: 245px;
 
+    border-radius: 19px;
+  }
 
-    .missao-extra-local-texto h1 {
-        font-size:
-            22px;
-    }
+  .missao-foto-icone {
+    width: 60px;
 
+    height: 60px;
 
-    .missao-extra-card {
-        padding:
-            18px;
+    border-radius: 18px;
+  }
 
-        border-radius:
-            23px;
-    }
+  .missao-foto-vazia strong {
+    font-size: 20px;
+  }
 
+  .missao-botao {
+    min-height: 50px;
 
-    .missao-extra-card > h2 {
-        font-size:
-            27px;
-    }
+    border-radius: 15px;
+  }
 
+  .resultado-missao-card {
+    padding: 25px 19px 20px;
 
-    .missao-extra-instrucao {
-        font-size:
-            14px;
-
-        margin-bottom:
-            17px;
-    }
-
-
-    .missao-foto-area {
-        min-height:
-            245px;
-
-        border-radius:
-            19px;
-    }
-
-
-    .missao-foto-icone {
-        width:
-            60px;
-
-        height:
-            60px;
-
-        border-radius:
-            18px;
-    }
-
-
-    .missao-foto-vazia strong {
-        font-size:
-            20px;
-    }
-
-
-    .missao-botao {
-        min-height:
-            50px;
-
-        border-radius:
-            15px;
-    }
-
-
-    .resultado-missao-card {
-        padding:
-            25px 19px 20px;
-
-        border-radius:
-            24px;
-    }
-
+    border-radius: 24px;
+  }
 }
-
 
 /* =========================================================
    CELULARES PEQUENOS
 ========================================================= */
 
 @media (max-width: 370px) {
+  .missao-extra-xp small {
+    display: none;
+  }
 
-    .missao-extra-xp small {
-        display:
-            none;
-    }
+  .missao-extra-card {
+    padding: 16px;
+  }
 
+  .missao-extra-card > h2 {
+    font-size: 25px;
+  }
 
-    .missao-extra-card {
-        padding:
-            16px;
-    }
-
-
-    .missao-extra-card > h2 {
-        font-size:
-            25px;
-    }
-
-
-    .missao-foto-area {
-        min-height:
-            220px;
-    }
-
+  .missao-foto-area {
+    min-height: 220px;
+  }
 }

@@ -4,8 +4,7 @@
 
 // true  = permite acessar o jogo pelo navegador/computador
 // false = exige que o BVenture esteja aberto como PWA
-const BVENTURE_TESTE_PWA = false;
-
+const BVENTURE_TESTE_PWA = true;
 
 // ======================================================
 // BVenture — Controle de atualização do PWA
@@ -13,177 +12,111 @@ const BVENTURE_TESTE_PWA = false;
 
 let bventureRecarregandoAtualizacao = true;
 
-
 // ======================================================
 // BVenture — Registro do Service Worker
 // ======================================================
 
 if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registro = await navigator.serviceWorker.register(
+        "./service-worker.js",
+      );
 
-    window.addEventListener("load", async () => {
+      console.log("BVenture — Service Worker registrado:", registro.scope);
 
-        try {
+      // --------------------------------------------------
+      // Procura uma versão nova sempre que o app é aberto
+      // --------------------------------------------------
 
-            const registro =
-                await navigator.serviceWorker.register(
-                    "./service-worker.js"
-                );
+      registro.update().catch((erro) => {
+        console.warn(
+          "BVenture — não foi possível verificar atualização:",
+          erro,
+        );
+      });
 
-            console.log(
-                "BVenture — Service Worker registrado:",
-                registro.scope
-            );
+      // --------------------------------------------------
+      // Detecta quando um novo Service Worker aparece
+      // --------------------------------------------------
 
+      registro.addEventListener("updatefound", () => {
+        const novoWorker = registro.installing;
 
-            // --------------------------------------------------
-            // Procura uma versão nova sempre que o app é aberto
-            // --------------------------------------------------
-
-            registro.update()
-                .catch((erro) => {
-
-                    console.warn(
-                        "BVenture — não foi possível verificar atualização:",
-                        erro
-                    );
-
-                });
-
-
-            // --------------------------------------------------
-            // Detecta quando um novo Service Worker aparece
-            // --------------------------------------------------
-
-            registro.addEventListener(
-                "updatefound",
-                () => {
-
-                    const novoWorker =
-                        registro.installing;
-
-                    if (!novoWorker) {
-                        return;
-                    }
-
-                    console.log(
-                        "BVenture — nova versão encontrada."
-                    );
-
-                    novoWorker.addEventListener(
-                        "statechange",
-                        () => {
-
-                            if (
-                                novoWorker.state === "installed" &&
-                                navigator.serviceWorker.controller
-                            ) {
-
-                                console.log(
-                                    "BVenture — nova versão instalada."
-                                );
-
-                            }
-
-                        }
-                    );
-
-                }
-            );
-
-        } catch (erro) {
-
-            console.error(
-                "BVenture — erro ao registrar Service Worker:",
-                erro
-            );
-
+        if (!novoWorker) {
+          return;
         }
 
-    });
+        console.log("BVenture — nova versão encontrada.");
 
+        novoWorker.addEventListener("statechange", () => {
+          if (
+            novoWorker.state === "installed" &&
+            navigator.serviceWorker.controller
+          ) {
+            console.log("BVenture — nova versão instalada.");
+          }
+        });
+      });
+    } catch (erro) {
+      console.error("BVenture — erro ao registrar Service Worker:", erro);
+    }
+  });
 
-    // ==================================================
-    // NOVO SERVICE WORKER ASSUMIU O CONTROLE
-    // ==================================================
+  // ==================================================
+  // NOVO SERVICE WORKER ASSUMIU O CONTROLE
+  // ==================================================
 
-    navigator.serviceWorker.addEventListener(
-        "controllerchange",
-        () => {
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (bventureRecarregandoAtualizacao) {
+      return;
+    }
 
-            if (bventureRecarregandoAtualizacao) {
-                return;
-            }
+    bventureRecarregandoAtualizacao = true;
 
-            bventureRecarregandoAtualizacao = true;
+    console.log("BVenture — nova versão ativada.");
 
-            console.log(
-                "BVenture — nova versão ativada."
-            );
+    window.location.reload();
+  });
 
-            window.location.reload();
+  // ==================================================
+  // MENSAGEM ENVIADA PELO SERVICE WORKER
+  // ==================================================
 
-        }
-    );
+  navigator.serviceWorker.addEventListener("message", (event) => {
+    if (!event.data || event.data.tipo !== "BVENTURE_ATUALIZADO") {
+      return;
+    }
 
+    if (bventureRecarregandoAtualizacao) {
+      return;
+    }
 
-    // ==================================================
-    // MENSAGEM ENVIADA PELO SERVICE WORKER
-    // ==================================================
+    bventureRecarregandoAtualizacao = true;
 
-    navigator.serviceWorker.addEventListener(
-        "message",
-        (event) => {
+    console.log("BVenture — atualização recebida.");
 
-            if (
-                !event.data ||
-                event.data.tipo !== "BVENTURE_ATUALIZADO"
-            ) {
-                return;
-            }
-
-
-            if (bventureRecarregandoAtualizacao) {
-                return;
-            }
-
-
-            bventureRecarregandoAtualizacao = true;
-
-            console.log(
-                "BVenture — atualização recebida."
-            );
-
-            window.location.reload();
-
-        }
-    );
-
+    window.location.reload();
+  });
 }
-
 
 // ======================================================
 // BVenture — Verificação do modo de exibição
 // ======================================================
 
 function bventureEstaInstalado() {
+  // Android e outros navegadores compatíveis com PWA
+  const modoStandalone = window.matchMedia(
+    "(display-mode: standalone)",
+  ).matches;
 
-    // Android e outros navegadores compatíveis com PWA
-    const modoStandalone =
-        window.matchMedia(
-            "(display-mode: standalone)"
-        ).matches;
+  // iPhone e iPad
+  const modoStandaloneIOS = window.navigator.standalone === true;
 
-    // iPhone e iPad
-    const modoStandaloneIOS =
-        window.navigator.standalone === true;
-
-    return modoStandalone || modoStandaloneIOS;
-
+  return modoStandalone || modoStandaloneIOS;
 }
 
-window.bventureEstaInstalado =
-    bventureEstaInstalado;
-
+window.bventureEstaInstalado = bventureEstaInstalado;
 
 // ======================================================
 // BVenture — Evento de instalação
@@ -191,215 +124,158 @@ window.bventureEstaInstalado =
 
 let bventureEventoInstalacao = null;
 
-window.addEventListener(
-    "beforeinstallprompt",
-    (event) => {
+window.addEventListener("beforeinstallprompt", (event) => {
+  // Impede o navegador de exibir automaticamente
+  // o aviso de instalação
+  event.preventDefault();
 
-        // Impede o navegador de exibir automaticamente
-        // o aviso de instalação
-        event.preventDefault();
+  // Guarda o evento para o botão "Instalar"
+  bventureEventoInstalacao = event;
 
-        // Guarda o evento para o botão "Instalar"
-        bventureEventoInstalacao = event;
-
-        // Avisa a tela de instalação
-        window.dispatchEvent(
-            new CustomEvent(
-                "bventureInstalacaoDisponivel"
-            )
-        );
-
-    }
-);
-
+  // Avisa a tela de instalação
+  window.dispatchEvent(new CustomEvent("bventureInstalacaoDisponivel"));
+});
 
 // ======================================================
 // BVenture — Instalar aplicativo
 // ======================================================
 
 async function instalarBVenture() {
+  if (!bventureEventoInstalacao) {
+    return false;
+  }
 
-    if (!bventureEventoInstalacao) {
-        return false;
-    }
+  try {
+    // Abre o prompt oficial do navegador
+    await bventureEventoInstalacao.prompt();
 
-    try {
+    // Aguarda a escolha do usuário
+    const escolha = await bventureEventoInstalacao.userChoice;
 
-        // Abre o prompt oficial do navegador
-        await bventureEventoInstalacao.prompt();
+    // O evento só pode ser utilizado uma vez
+    bventureEventoInstalacao = null;
 
-        // Aguarda a escolha do usuário
-        const escolha =
-            await bventureEventoInstalacao.userChoice;
+    return escolha.outcome === "accepted";
+  } catch (erro) {
+    console.error("BVenture — erro durante a instalação:", erro);
 
-        // O evento só pode ser utilizado uma vez
-        bventureEventoInstalacao = null;
+    bventureEventoInstalacao = null;
 
-        return escolha.outcome === "accepted";
-
-    } catch (erro) {
-
-        console.error(
-            "BVenture — erro durante a instalação:",
-            erro
-        );
-
-        bventureEventoInstalacao = null;
-
-        return false;
-
-    }
-
+    return false;
+  }
 }
 
-window.instalarBVenture =
-    instalarBVenture;
-
+window.instalarBVenture = instalarBVenture;
 
 // ======================================================
 // BVenture — Identificação do dispositivo
 // ======================================================
 
 function obterPlataformaBVenture() {
+  const userAgent = navigator.userAgent || "";
 
-    const userAgent =
-        navigator.userAgent || "";
+  const ehAndroid = /Android/i.test(userAgent);
 
-    const ehAndroid =
-        /Android/i.test(userAgent);
+  const ehIOS =
+    /iPhone|iPad|iPod/i.test(userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-    const ehIOS =
-        /iPhone|iPad|iPod/i.test(userAgent) ||
-        (
-            navigator.platform === "MacIntel" &&
-            navigator.maxTouchPoints > 1
-        );
+  if (ehIOS) {
+    return "ios";
+  }
 
-    if (ehIOS) {
-        return "ios";
-    }
+  if (ehAndroid) {
+    return "android";
+  }
 
-    if (ehAndroid) {
-        return "android";
-    }
-
-    return "outro";
-
+  return "outro";
 }
 
-window.obterPlataformaBVenture =
-    obterPlataformaBVenture;
-
+window.obterPlataformaBVenture = obterPlataformaBVenture;
 
 // ======================================================
 // BVenture — Tipo de instalação disponível
 // ======================================================
 
 function obterTipoInstalacaoBVenture() {
+  // Está sendo executado pelo aplicativo instalado
+  if (bventureEstaInstalado()) {
+    return "instalado";
+  }
 
-    // Está sendo executado pelo aplicativo instalado
-    if (bventureEstaInstalado()) {
-        return "instalado";
-    }
+  const plataforma = obterPlataformaBVenture();
 
-    const plataforma =
-        obterPlataformaBVenture();
+  // iPhone/iPad utiliza instalação manual pelo Safari
+  if (plataforma === "ios") {
+    return "ios";
+  }
 
-    // iPhone/iPad utiliza instalação manual pelo Safari
-    if (plataforma === "ios") {
-        return "ios";
-    }
+  // Android com prompt de instalação disponível
+  if (plataforma === "android" && bventureEventoInstalacao) {
+    return "android";
+  }
 
-    // Android com prompt de instalação disponível
-    if (
-        plataforma === "android" &&
-        bventureEventoInstalacao
-    ) {
-        return "android";
-    }
-
-    // Instalação não disponível neste momento
-    return "indisponivel";
-
+  // Instalação não disponível neste momento
+  return "indisponivel";
 }
 
-window.obterTipoInstalacaoBVenture =
-    obterTipoInstalacaoBVenture;
-
+window.obterTipoInstalacaoBVenture = obterTipoInstalacaoBVenture;
 
 // ======================================================
 // BVenture — Proteção global de acesso
 // ======================================================
 
 function protegerAcessoBVenture() {
+  // --------------------------------------------------
+  // MODO DE TESTE
+  // --------------------------------------------------
 
-    // --------------------------------------------------
-    // MODO DE TESTE
-    // --------------------------------------------------
+  if (BVENTURE_TESTE_PWA) {
+    console.warn("BVenture — Modo de teste PWA ativado.");
 
-    if (BVENTURE_TESTE_PWA) {
+    return true;
+  }
 
-        console.warn(
-            "BVenture — Modo de teste PWA ativado."
-        );
+  // --------------------------------------------------
+  // APLICATIVO INSTALADO
+  // --------------------------------------------------
 
-        return true;
+  if (bventureEstaInstalado()) {
+    return true;
+  }
 
-    }
+  // --------------------------------------------------
+  // Descobre qual página está aberta
+  // --------------------------------------------------
 
+  const caminho = window.location.pathname.toLowerCase();
 
-    // --------------------------------------------------
-    // APLICATIVO INSTALADO
-    // --------------------------------------------------
+  const paginaAtual = caminho.split("/").pop() || "index.html";
 
-    if (bventureEstaInstalado()) {
-        return true;
-    }
+  // --------------------------------------------------
+  // Páginas permitidas no navegador
+  // --------------------------------------------------
 
+  const paginasPublicas = ["index.html", "instalar.html"];
 
-    // --------------------------------------------------
-    // Descobre qual página está aberta
-    // --------------------------------------------------
+  // --------------------------------------------------
+  // Página pública
+  // --------------------------------------------------
 
-    const caminho =
-        window.location.pathname.toLowerCase();
+  if (paginasPublicas.includes(paginaAtual)) {
+    return true;
+  }
 
-    const paginaAtual =
-        caminho.split("/").pop() || "index.html";
+  // --------------------------------------------------
+  // Página interna aberta pelo navegador
+  // --------------------------------------------------
 
+  window.location.replace("./instalar.html");
 
-    // --------------------------------------------------
-    // Páginas permitidas no navegador
-    // --------------------------------------------------
-
-    const paginasPublicas = [
-        "index.html",
-        "instalar.html"
-    ];
-
-
-    // --------------------------------------------------
-    // Página pública
-    // --------------------------------------------------
-
-    if (paginasPublicas.includes(paginaAtual)) {
-        return true;
-    }
-
-
-    // --------------------------------------------------
-    // Página interna aberta pelo navegador
-    // --------------------------------------------------
-
-    window.location.replace("./instalar.html");
-
-    return false;
-
+  return false;
 }
 
-window.protegerAcessoBVenture =
-    protegerAcessoBVenture;
-
+window.protegerAcessoBVenture = protegerAcessoBVenture;
 
 // ======================================================
 // BVenture — Executar proteção automaticamente

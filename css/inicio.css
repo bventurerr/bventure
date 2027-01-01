@@ -8,35 +8,25 @@
 ========================================================= */
 
 body:has(#telaInicio.tela-ativa) {
+  background-color: var(--azul-quase-preto);
 
-    background-color: var(--azul-quase-preto);
+  background-image:
+    linear-gradient(rgba(3, 25, 35, 0.85), rgba(3, 25, 35, 0.85)),
+    url("../imagens-webp/fundodetudo.webp");
 
-    background-image:
-        linear-gradient(
-            rgba(3, 25, 35, 0.85),
-            rgba(3, 25, 35, 0.85)
-        ),
-        url("../imagens-webp/fundodetudo.webp");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 html[data-tema="claro"] body:has(#telaInicio.tela-ativa) {
+  background-color: var(--azul-quase-preto);
 
-    background-color: var(--azul-quase-preto);
-
-    background-image:
-        linear-gradient(
-            rgba(238, 245, 247, 0.72),
-            rgba(238, 245, 247, 0.82)
-        ),
-        url("../imagens-webp/fundoprincipalclaro.webp");
-
+  background-image:
+    linear-gradient(rgba(238, 245, 247, 0.72), rgba(238, 245, 247, 0.82)),
+    url("../imagens-webp/fundoprincipalclaro.webp");
 }
-
 
 /*
    Garante que nenhum fundo do APP cubra
@@ -45,7 +35,7 @@ html[data-tema="claro"] body:has(#telaInicio.tela-ativa) {
 
 .app:has(#telaInicio.tela-ativa),
 .app-conteudo:has(#telaInicio.tela-ativa) {
-    background: transparent;
+  background: transparent;
 }
 
 /* =========================================================
@@ -53,16 +43,15 @@ html[data-tema="claro"] body:has(#telaInicio.tela-ativa) {
 ========================================================= */
 
 #telaInicio {
-    position: relative;
+  position: relative;
 
-    width: 100%;
-    min-height: 100vh;
+  width: 100%;
+  min-height: 100vh;
 
-    background: transparent;
+  background: transparent;
 
-    overflow: visible;
+  overflow: visible;
 }
-
 
 /*
    Pequeno efeito de iluminação.
@@ -70,1341 +59,1135 @@ html[data-tema="claro"] body:has(#telaInicio.tela-ativa) {
 */
 
 #telaInicio::before {
-    content: "";
+  content: "";
 
-    position: absolute;
-    inset: 0;
+  position: absolute;
+  inset: 0;
 
-    z-index: 0;
+  z-index: 0;
 
-    pointer-events: none;
+  pointer-events: none;
 
-    background:
-        radial-gradient(
-            circle at 10% 15%,
-            rgba(186, 255, 69, 0.07),
-            transparent 27%
-        ),
-        radial-gradient(
-            circle at 90% 48%,
-            rgba(0, 191, 216, 0.06),
-            transparent 30%
-        );
+  background:
+    radial-gradient(
+      circle at 10% 15%,
+      rgba(186, 255, 69, 0.07),
+      transparent 27%
+    ),
+    radial-gradient(circle at 90% 48%, rgba(0, 191, 216, 0.06), transparent 30%);
 }
 
 html[data-tema="claro"] #telaInicio::before {
-    background:
-        radial-gradient(
-            circle at 10% 15%,
-            rgba(75, 158, 0, 0.08),
-            transparent 28%
-        ),
-        radial-gradient(
-            circle at 90% 48%,
-            rgba(0, 143, 163, 0.08),
-            transparent 30%
-        );
+  background:
+    radial-gradient(circle at 10% 15%, rgba(75, 158, 0, 0.08), transparent 28%),
+    radial-gradient(circle at 90% 48%, rgba(0, 143, 163, 0.08), transparent 30%);
 }
-
 
 /* =========================================================
    CONTEÚDO
 ========================================================= */
 
 .inicio {
-    position: relative;
+  position: relative;
 
-    z-index: 1;
+  z-index: 1;
 
-    width: 100%;
-    max-width: 1180px;
+  width: 100%;
+  max-width: 1180px;
 
-    margin: 0 auto;
+  margin: 0 auto;
 
-    padding-bottom: 30px;
+  padding-bottom: 30px;
 
-    background: transparent;
+  background: transparent;
 }
-
 
 /* =========================================================
    CABEÇALHO
 ========================================================= */
 
 .inicio-topo {
-    width: 100%;
+  width: 100%;
 
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
 
-    gap: 16px;
+  gap: 16px;
 
-    margin-bottom: 34px;
+  margin-bottom: 34px;
 }
-
 
 /* =========================================================
    BOAS-VINDAS
 ========================================================= */
 
 .inicio-boas-vindas {
-    min-width: 0;
+  min-width: 0;
 
-    flex: 1;
+  flex: 1;
 }
 
-
 .inicio-saudacao {
-    display: block;
+  display: block;
 
-    margin-bottom: 3px;
+  margin-bottom: 3px;
 
-    color: var(--amarelo-dourado);
+  color: var(--amarelo-dourado);
 
-    font-family: var(--fonte-texto);
-    font-size: 0.72rem;
-    font-weight: 900;
+  font-family: var(--fonte-texto);
+  font-size: 0.72rem;
+  font-weight: 900;
 
-    letter-spacing: 0.08em;
+  letter-spacing: 0.08em;
 }
 
 html[data-tema="claro"] .inicio-saudacao {
-    color: #9A6700;
+  color: #9a6700;
 }
 
-
 .inicio-boas-vindas h1 {
-    margin: 0;
+  margin: 0;
 
-    color: var(--verde-limao);
+  color: var(--verde-limao);
 
-    font-family: var(--fonte-titulo);
-    font-size: clamp(2.15rem, 8vw, 3.15rem);
-    font-weight: 800;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.15rem, 8vw, 3.15rem);
+  font-weight: 800;
 
-    line-height: 0.98;
+  line-height: 0.98;
 
-    text-shadow:
-        0 3px 0 rgba(3, 25, 35, 0.42),
-        0 0 18px rgba(186, 255, 69, 0.16);
+  text-shadow:
+    0 3px 0 rgba(3, 25, 35, 0.42),
+    0 0 18px rgba(186, 255, 69, 0.16);
 }
 
 html[data-tema="claro"] .inicio-boas-vindas h1 {
-    text-shadow:
-        0 2px 0 rgba(255, 255, 255, 0.85),
-        0 0 12px rgba(75, 158, 0, 0.14);
+  text-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.85),
+    0 0 12px rgba(75, 158, 0, 0.14);
 }
 
-
 .inicio-boas-vindas p {
-    max-width: 520px;
+  max-width: 520px;
 
-    margin-top: 13px;
+  margin-top: 13px;
 
-    color: var(--branco);
+  color: var(--branco);
 
-    font-size: 0.96rem;
-    font-weight: 600;
+  font-size: 0.96rem;
+  font-weight: 600;
 
-    line-height: 1.5;
+  line-height: 1.5;
 
-    text-shadow:
-        0 2px 4px rgba(3, 25, 35, 0.95);
+  text-shadow: 0 2px 4px rgba(3, 25, 35, 0.95);
 }
 
 html[data-tema="claro"] .inicio-boas-vindas p {
-    text-shadow: none;
+  text-shadow: none;
 }
-
 
 /* =========================================================
    XP
 ========================================================= */
 
 .inicio-xp {
-    position: relative;
+  position: relative;
 
-    flex-shrink: 0;
+  flex-shrink: 0;
 
-    min-width: 118px;
-    min-height: 67px;
+  min-width: 118px;
+  min-height: 67px;
 
-    padding: 10px 14px;
+  padding: 10px 14px;
 
-    border:
-        1.5px solid
-        var(--verde-limao);
+  border: 1.5px solid var(--verde-limao);
 
-    border-radius: 22px;
+  border-radius: 22px;
 
-    background:
-        linear-gradient(
-            145deg,
-            rgba(7, 75, 91, 0.97),
-            rgba(3, 40, 53, 0.98)
-        );
+  background: linear-gradient(
+    145deg,
+    rgba(7, 75, 91, 0.97),
+    rgba(3, 40, 53, 0.98)
+  );
 
-    box-shadow:
-        0 5px 0 rgba(111, 220, 67, 0.40),
-        0 9px 0 rgba(0, 0, 0, 0.20),
-        0 12px 24px rgba(0, 0, 0, 0.30);
+  box-shadow:
+    0 5px 0 rgba(111, 220, 67, 0.4),
+    0 9px 0 rgba(0, 0, 0, 0.2),
+    0 12px 24px rgba(0, 0, 0, 0.3);
 
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    gap: 10px;
+  gap: 10px;
 }
 
 html[data-tema="claro"] .inicio-xp {
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.97),
-            rgba(232, 243, 247, 0.98)
-        );
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.97),
+    rgba(232, 243, 247, 0.98)
+  );
 
-    box-shadow:
-        0 5px 0 rgba(60, 153, 30, 0.25),
-        0 8px 0 rgba(7, 38, 51, 0.08),
-        0 12px 22px rgba(7, 38, 51, 0.12);
+  box-shadow:
+    0 5px 0 rgba(60, 153, 30, 0.25),
+    0 8px 0 rgba(7, 38, 51, 0.08),
+    0 12px 22px rgba(7, 38, 51, 0.12);
 }
 
-
 .inicio-xp-icone {
-    width: 42px;
-    height: 42px;
+  width: 42px;
+  height: 42px;
 
-    flex-shrink: 0;
+  flex-shrink: 0;
 
-    border:
-        1px solid
-        rgba(186, 255, 69, 0.48);
+  border: 1px solid rgba(186, 255, 69, 0.48);
 
-    border-radius: 14px;
+  border-radius: 14px;
 
-    background:
-        linear-gradient(
-            145deg,
-            rgba(111, 220, 67, 0.20),
-            rgba(30, 139, 134, 0.14)
-        );
+  background: linear-gradient(
+    145deg,
+    rgba(111, 220, 67, 0.2),
+    rgba(30, 139, 134, 0.14)
+  );
 
-    color: var(--verde-limao);
+  color: var(--verde-limao);
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    box-shadow:
-        inset 0 0 14px rgba(186, 255, 69, 0.05);
+  box-shadow: inset 0 0 14px rgba(186, 255, 69, 0.05);
 }
 
 html[data-tema="claro"] .inicio-xp-icone {
-    border-color: rgba(75, 158, 0, 0.35);
+  border-color: rgba(75, 158, 0, 0.35);
 
-    background:
-        linear-gradient(
-            145deg,
-            rgba(111, 220, 67, 0.18),
-            rgba(0, 143, 163, 0.12)
-        );
+  background: linear-gradient(
+    145deg,
+    rgba(111, 220, 67, 0.18),
+    rgba(0, 143, 163, 0.12)
+  );
 }
-
 
 .inicio-xp-icone svg {
-    width: 23px;
-    height: 23px;
+  width: 23px;
+  height: 23px;
 }
-
 
 .inicio-xp-info {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 
-    line-height: 1;
+  line-height: 1;
 }
-
 
 .inicio-xp-info span {
-    color: var(--branco);
+  color: var(--branco);
 
-    font-family: var(--fonte-texto);
-    font-size: 0.69rem;
-    font-weight: 900;
+  font-family: var(--fonte-texto);
+  font-size: 0.69rem;
+  font-weight: 900;
 
-    letter-spacing: 0.08em;
+  letter-spacing: 0.08em;
 }
-
 
 .inicio-xp-info strong {
-    margin-top: 5px;
+  margin-top: 5px;
 
-    color: var(--verde-limao);
+  color: var(--verde-limao);
 
-    font-family: var(--fonte-numero);
-    font-size: 1.12rem;
-    font-weight: 700;
+  font-family: var(--fonte-numero);
+  font-size: 1.12rem;
+  font-weight: 700;
 }
-
 
 /* =========================================================
    TÍTULOS DAS SEÇÕES
 ========================================================= */
 
 .inicio-secao-titulo {
-    width: 100%;
+  width: 100%;
 
-    margin-bottom: 15px;
+  margin-bottom: 15px;
 
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
 
-    gap: 15px;
+  gap: 15px;
 }
 
-
 .inicio-secao-etiqueta {
-    display: block;
+  display: block;
 
-    margin-bottom: 2px;
+  margin-bottom: 2px;
 
-    color: var(--verde-limao);
+  color: var(--verde-limao);
 
-    font-family: var(--fonte-texto);
-    font-size: 0.68rem;
-    font-weight: 900;
+  font-family: var(--fonte-texto);
+  font-size: 0.68rem;
+  font-weight: 900;
 
-    letter-spacing: 0.08em;
+  letter-spacing: 0.08em;
 
-    text-shadow:
-        0 2px 4px rgba(3, 25, 35, 0.95);
+  text-shadow: 0 2px 4px rgba(3, 25, 35, 0.95);
 }
 
 html[data-tema="claro"] .inicio-secao-etiqueta {
-    text-shadow: none;
+  text-shadow: none;
 }
 
-
 .inicio-secao-titulo h2 {
-    color: var(--branco);
+  color: var(--branco);
 
-    font-family: var(--fonte-titulo);
-    font-size: 1.55rem;
-    font-weight: 800;
+  font-family: var(--fonte-titulo);
+  font-size: 1.55rem;
+  font-weight: 800;
 
-    line-height: 1.05;
+  line-height: 1.05;
 
-    text-shadow:
-        0 2px 5px rgba(3, 25, 35, 0.95);
+  text-shadow: 0 2px 5px rgba(3, 25, 35, 0.95);
 }
 
 html[data-tema="claro"] .inicio-secao-titulo h2 {
-    text-shadow: none;
+  text-shadow: none;
 }
-
 
 /* =========================================================
    PORCENTAGEM GERAL
 ========================================================= */
 
 .inicio-progresso-geral {
-    flex-shrink: 0;
+  flex-shrink: 0;
 
-    color: var(--verde-limao);
+  color: var(--verde-limao);
 
-    font-family: var(--fonte-numero);
-    font-size: 1.12rem;
-    font-weight: 700;
+  font-family: var(--fonte-numero);
+  font-size: 1.12rem;
+  font-weight: 700;
 
-    text-shadow:
-        0 2px 5px rgba(3, 25, 35, 0.90),
-        0 0 10px rgba(186, 255, 69, 0.22);
+  text-shadow:
+    0 2px 5px rgba(3, 25, 35, 0.9),
+    0 0 10px rgba(186, 255, 69, 0.22);
 }
 
 html[data-tema="claro"] .inicio-progresso-geral {
-    text-shadow: none;
+  text-shadow: none;
 }
-
 
 /* =========================================================
    CARD DO MAPA
 ========================================================= */
 
 .mapa-principal-card {
-    position: relative;
+  position: relative;
 
-    width: 100%;
+  width: 100%;
 
-    margin-bottom: 34px;
+  margin-bottom: 34px;
 
-    padding:
-        17px
-        12px
-        13px;
+  padding: 17px 12px 13px;
 
-    overflow: hidden;
+  overflow: hidden;
 
-    border:
-    3px solid
-    var(--verde-limao);
+  border: 3px solid var(--verde-limao);
 
-    border-radius: 29px;
+  border-radius: 29px;
 
-    background:
-        linear-gradient(
-            145deg,
-            rgba(7, 75, 91, 0.97),
-            rgba(3, 40, 53, 0.99)
-        );
+  background: linear-gradient(
+    145deg,
+    rgba(7, 75, 91, 0.97),
+    rgba(3, 40, 53, 0.99)
+  );
 
-    box-shadow:
-        0 6px 0 rgba(111, 220, 67, 0.46),
-        0 11px 0 rgba(3, 25, 35, 0.82),
-        0 20px 32px rgba(0, 0, 0, 0.38),
-        0 0 22px rgba(0, 191, 216, 0.10);
+  box-shadow:
+    0 6px 0 rgba(111, 220, 67, 0.46),
+    0 11px 0 rgba(3, 25, 35, 0.82),
+    0 20px 32px rgba(0, 0, 0, 0.38),
+    0 0 22px rgba(0, 191, 216, 0.1);
 
-    isolation: isolate;
+  isolation: isolate;
 }
 
 html[data-tema="claro"] .mapa-principal-card {
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.98),
-            rgba(232, 244, 248, 0.99)
-        );
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.98),
+    rgba(232, 244, 248, 0.99)
+  );
 }
-
 
 /* detalhe verde no topo */
 
 .mapa-principal-card::before {
-    content: "";
+  content: "";
 
-    position: absolute;
+  position: absolute;
 
-    top: -3px;
-    left: 13%;
+  top: -3px;
+  left: 13%;
 
-    width: 74%;
-    height: 3px;
+  width: 74%;
+  height: 3px;
 
-    z-index: 2;
+  z-index: 2;
 
-    border-radius: 20px;
+  border-radius: 20px;
 
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            var(--verde-limao),
-            transparent
-        );
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--verde-limao),
+    transparent
+  );
 
-    opacity: 0.95;
+  opacity: 0.95;
 }
-
 
 /* iluminação interna */
 
 .mapa-principal-card::after {
-    content: "";
+  content: "";
 
-    position: absolute;
-    inset: 0;
+  position: absolute;
+  inset: 0;
 
-    z-index: -1;
+  z-index: -1;
 
-    pointer-events: none;
+  pointer-events: none;
 
-    background:
-        radial-gradient(
-            circle at 50% 0%,
-            rgba(0, 191, 216, 0.08),
-            transparent 42%
-        );
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(0, 191, 216, 0.08),
+    transparent 42%
+  );
 }
-
 
 /* =========================================================
    CABEÇALHO DO MAPA
 ========================================================= */
 
 .mapa-detalhe-superior {
-    width: 100%;
+  width: 100%;
 
-    margin:
-        0
-        auto
-        7px;
+  margin: 0 auto 7px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    gap: 10px;
+  gap: 10px;
 }
-
 
 .mapa-detalhe-superior > span {
-    width: 26%;
-    height: 1px;
+  width: 26%;
+  height: 1px;
 
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            rgba(186, 255, 69, 0.48)
-        );
+  background: linear-gradient(90deg, transparent, rgba(186, 255, 69, 0.48));
 }
-
 
 .mapa-detalhe-superior > span:last-child {
-    background:
-        linear-gradient(
-            90deg,
-            rgba(186, 255, 69, 0.48),
-            transparent
-        );
+  background: linear-gradient(90deg, rgba(186, 255, 69, 0.48), transparent);
 }
 
-
 .mapa-detalhe-centro {
-    flex-shrink: 0;
+  flex-shrink: 0;
 
-    color:
-        rgba(199, 221, 221, 0.72);
+  color: rgba(199, 221, 221, 0.72);
 
-    font-family: var(--fonte-numero);
-    font-size: 0.57rem;
-    font-weight: 700;
+  font-family: var(--fonte-numero);
+  font-size: 0.57rem;
+  font-weight: 700;
 
-    letter-spacing: 0.10em;
+  letter-spacing: 0.1em;
 }
 
 html[data-tema="claro"] .mapa-detalhe-centro {
-    color: rgba(7, 38, 51, 0.65);
+  color: rgba(7, 38, 51, 0.65);
 }
-
 
 /* =========================================================
    MAPA
 ========================================================= */
 
 .mapa-principal {
-    position: relative;
+  position: relative;
 
-    width: 100%;
+  width: 100%;
 
-    margin: 0 auto;
+  margin: 0 auto;
 }
 
-
 .mapa-principal-imagem {
-    display: block;
+  display: block;
 
-    width: 100%;
-    height: auto;
+  width: 100%;
+  height: auto;
 
-    margin: 0 auto;
+  margin: 0 auto;
 
-    user-select: none;
+  user-select: none;
 
-    filter:
-        drop-shadow(
-            0 8px 9px
-            rgba(0, 0, 0, 0.32)
-        );
+  filter: drop-shadow(0 8px 9px rgba(0, 0, 0, 0.32));
 
-    -webkit-user-drag: none;
+  -webkit-user-drag: none;
 }
 
 html[data-tema="claro"] .mapa-principal-imagem {
-    filter:
-        drop-shadow(
-            0 8px 10px
-            rgba(7, 38, 51, 0.16)
-        );
+  filter: drop-shadow(0 8px 10px rgba(7, 38, 51, 0.16));
 }
-
 
 /* =========================================================
    PORCENTAGENS DOS MUNICÍPIOS
 ========================================================= */
 
 .municipio-progresso {
-    position: absolute;
+  position: absolute;
 
-    z-index: 5;
+  z-index: 5;
 
-    min-width: 27px;
-    height: 19px;
+  min-width: 27px;
+  height: 19px;
 
-    padding: 0 4px;
+  padding: 0 4px;
 
-    transform:
-        translate(-50%, -50%);
+  transform: translate(-50%, -50%);
 
-    border:
-        1px solid
-        rgba(0, 191, 216, 0.68);
+  border: 1px solid rgba(0, 191, 216, 0.68);
 
-    border-radius: 6px;
+  border-radius: 6px;
 
-    background:
-        rgba(3, 40, 53, 0.96);
+  background: rgba(3, 40, 53, 0.96);
 
-    color:
-        rgba(199, 221, 221, 0.88);
+  color: rgba(199, 221, 221, 0.88);
 
-    font-family: var(--fonte-numero);
-    font-size: 0.47rem;
-    font-weight: 700;
+  font-family: var(--fonte-numero);
+  font-size: 0.47rem;
+  font-weight: 700;
 
-    line-height: 1;
+  line-height: 1;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    box-shadow:
-        0 3px 0 rgba(0, 0, 0, 0.32),
-        0 5px 9px rgba(0, 0, 0, 0.28);
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.32),
+    0 5px 9px rgba(0, 0, 0, 0.28);
 
-    transition:
-        transform 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 html[data-tema="claro"] .municipio-progresso:not(.disponivel) {
-    background: rgba(255, 255, 255, 0.95);
-    color: #072633;
-    border-color: rgba(0, 143, 163, 0.45);
-    box-shadow:
-        0 3px 0 rgba(7, 38, 51, 0.14),
-        0 4px 8px rgba(7, 38, 51, 0.12);
+  background: rgba(255, 255, 255, 0.95);
+  color: #072633;
+  border-color: rgba(0, 143, 163, 0.45);
+  box-shadow:
+    0 3px 0 rgba(7, 38, 51, 0.14),
+    0 4px 8px rgba(7, 38, 51, 0.12);
 }
-
 
 .municipio-progresso span {
-    pointer-events: none;
+  pointer-events: none;
 }
-
 
 /* BLOQUEADOS */
 
 .municipio-progresso.bloqueado {
-    cursor: default;
+  cursor: default;
 }
-
 
 /* DISPONÍVEL */
 
 .municipio-progresso.disponivel {
-    border-color:
-        var(--verde-limao);
+  border-color: var(--verde-limao);
 
-    background:
-        linear-gradient(
-            145deg,
-            #DFFF5C,
-            #BAFF45
-        );
+  background: linear-gradient(145deg, #dfff5c, #baff45);
 
-    color:
-        var(--azul-quase-preto);
+  color: var(--azul-quase-preto);
 
-    box-shadow:
-        0 3px 0 rgba(111, 220, 67, 0.52),
-        0 5px 9px rgba(0, 0, 0, 0.28),
-        0 0 10px rgba(186, 255, 69, 0.20);
+  box-shadow:
+    0 3px 0 rgba(111, 220, 67, 0.52),
+    0 5px 9px rgba(0, 0, 0, 0.28),
+    0 0 10px rgba(186, 255, 69, 0.2);
 }
 
 html[data-tema="claro"] .municipio-progresso.disponivel {
-    color: #072633;
+  color: #072633;
 }
-
 
 .municipio-progresso.disponivel:active {
-    transform:
-        translate(-50%, -50%)
-        scale(0.90);
+  transform: translate(-50%, -50%) scale(0.9);
 }
-
 
 /* =========================================================
    POSIÇÃO DOS MUNICÍPIOS
 ========================================================= */
 
 .municipio-uiramuta {
-    top: 10%;
-    left: 76%;
+  top: 10%;
+  left: 76%;
 }
-
 
 .municipio-pacaraima {
-    top: 21%;
-    left: 64%;
+  top: 21%;
+  left: 64%;
 }
-
 
 .municipio-normandia {
-    top: 24%;
-    left: 84%;
+  top: 24%;
+  left: 84%;
 }
-
 
 .municipio-amajari {
-    top: 30%;
-    left: 46%;
+  top: 30%;
+  left: 46%;
 }
-
 
 .municipio-boa-vista {
-    top: 34%;
-    left: 68%;
+  top: 34%;
+  left: 68%;
 }
-
 
 .municipio-bonfim {
-    top: 40%;
-    left: 82%;
+  top: 40%;
+  left: 82%;
 }
-
 
 .municipio-alto-alegre {
-    top: 41%;
-    left: 24%;
+  top: 41%;
+  left: 24%;
 }
-
 
 .municipio-mucajai {
-    top: 47%;
-    left: 47%;
+  top: 47%;
+  left: 47%;
 }
-
 
 .municipio-canta {
-    top: 51%;
-    left: 72%;
+  top: 51%;
+  left: 72%;
 }
-
 
 .municipio-iracema {
-    top: 56%;
-    left: 47%;
+  top: 56%;
+  left: 47%;
 }
-
 
 .municipio-caracarai {
-    top: 64%;
-    left: 54%;
+  top: 64%;
+  left: 54%;
 }
-
 
 .municipio-sao-luiz {
-    top: 69%;
-    left: 73%;
+  top: 69%;
+  left: 73%;
 }
-
 
 .municipio-caroebe {
-    top: 66%;
-    left: 91%;
+  top: 66%;
+  left: 91%;
 }
-
 
 .municipio-rorainopolis {
-    top: 78%;
-    left: 63%;
+  top: 78%;
+  left: 63%;
 }
-
 
 .municipio-sao-joao {
-    top: 75%;
-    left: 84%;
+  top: 75%;
+  left: 84%;
 }
-
 
 /* =========================================================
    TÍTULO DO PROGRESSO
 ========================================================= */
 
 .progresso-titulo {
-    margin-top: 18px;
-    margin-bottom: 15px;
+  margin-top: 18px;
+  margin-bottom: 15px;
 }
-
 
 /* =========================================================
    GRID DO PROGRESSO
 ========================================================= */
 
 .progresso-grid {
-    width: 100%;
+  width: 100%;
 
-    display: grid;
+  display: grid;
 
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
-    gap: 13px;
+  gap: 13px;
 }
-
 
 /* =========================================================
    CARD DO PROGRESSO
 ========================================================= */
 
 .progresso-card {
-    position: relative;
+  position: relative;
 
-    min-width: 0;
-    min-height: 126px;
+  min-width: 0;
+  min-height: 126px;
 
-    padding:
-        15px
-        12px
-        14px;
+  padding: 15px 12px 14px;
 
-    overflow: hidden;
+  overflow: hidden;
 
-    border:
-        2px solid
-        rgba(111, 220, 67, 0.88);
+  border: 2px solid rgba(111, 220, 67, 0.88);
 
-    border-radius: 20px;
+  border-radius: 20px;
 
-    background:
-        linear-gradient(
-            145deg,
-            rgba(7, 75, 91, 0.97),
-            rgba(3, 45, 58, 0.99)
-        );
+  background: linear-gradient(
+    145deg,
+    rgba(7, 75, 91, 0.97),
+    rgba(3, 45, 58, 0.99)
+  );
 
-    box-shadow:
-        0 5px 0 rgba(111, 220, 67, 0.34),
-        0 9px 0 rgba(3, 25, 35, 0.70),
-        0 15px 22px rgba(0, 0, 0, 0.30);
+  box-shadow:
+    0 5px 0 rgba(111, 220, 67, 0.34),
+    0 9px 0 rgba(3, 25, 35, 0.7),
+    0 15px 22px rgba(0, 0, 0, 0.3);
 
-    display: flex;
-    align-items: flex-start;
+  display: flex;
+  align-items: flex-start;
 
-    gap: 10px;
+  gap: 10px;
 
-    isolation: isolate;
+  isolation: isolate;
 }
 
 html[data-tema="claro"] .progresso-card {
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.98),
-            rgba(235, 246, 249, 0.99)
-        );
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.98),
+    rgba(235, 246, 249, 0.99)
+  );
 }
-
 
 /* detalhe inferior */
 
 .progresso-card::after {
-    content: "";
+  content: "";
 
-    position: absolute;
+  position: absolute;
 
-    left: 13px;
-    bottom: 5px;
+  left: 13px;
+  bottom: 5px;
 
-    width: 42px;
-    height: 3px;
+  width: 42px;
+  height: 3px;
 
-    border-radius: 20px;
+  border-radius: 20px;
 
-    background:
-        linear-gradient(
-            90deg,
-            var(--verde-limao),
-            rgba(186, 255, 69, 0.08)
-        );
+  background: linear-gradient(
+    90deg,
+    var(--verde-limao),
+    rgba(186, 255, 69, 0.08)
+  );
 
-    opacity: 0.75;
+  opacity: 0.75;
 }
-
 
 /* =========================================================
    BRILHO DO CARD
 ========================================================= */
 
 .progresso-card-brilho {
-    position: absolute;
+  position: absolute;
 
-    top: -35px;
-    right: -35px;
+  top: -35px;
+  right: -35px;
 
-    z-index: -1;
+  z-index: -1;
 
-    width: 110px;
-    height: 110px;
+  width: 110px;
+  height: 110px;
 
-    border-radius: 50%;
+  border-radius: 50%;
 
-    background:
-        radial-gradient(
-            circle,
-            rgba(186, 255, 69, 0.11),
-            transparent 68%
-        );
+  background: radial-gradient(
+    circle,
+    rgba(186, 255, 69, 0.11),
+    transparent 68%
+  );
 
-    pointer-events: none;
+  pointer-events: none;
 }
-
 
 /* =========================================================
    ÍCONE DO CARD
 ========================================================= */
 
 .progresso-icone {
-    position: relative;
+  position: relative;
 
-    z-index: 2;
+  z-index: 2;
 
-    width: 47px;
-    height: 47px;
+  width: 47px;
+  height: 47px;
 
-    flex-shrink: 0;
+  flex-shrink: 0;
 
-    border:
-        1px solid
-        rgba(186, 255, 69, 0.52);
+  border: 1px solid rgba(186, 255, 69, 0.52);
 
-    border-radius: 14px;
+  border-radius: 14px;
 
-    background:
-        linear-gradient(
-            145deg,
-            rgba(111, 220, 67, 0.22),
-            rgba(30, 139, 134, 0.15)
-        );
+  background: linear-gradient(
+    145deg,
+    rgba(111, 220, 67, 0.22),
+    rgba(30, 139, 134, 0.15)
+  );
 
-    color:
-        var(--verde-limao);
+  color: var(--verde-limao);
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    box-shadow:
-        0 4px 0 rgba(0, 0, 0, 0.22),
-        inset 0 0 13px rgba(186, 255, 69, 0.04);
+  box-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.22),
+    inset 0 0 13px rgba(186, 255, 69, 0.04);
 }
-
 
 .progresso-icone svg {
-    width: 25px;
-    height: 25px;
+  width: 25px;
+  height: 25px;
 }
-
 
 /* =========================================================
    INFORMAÇÕES DO CARD
 ========================================================= */
 
 .progresso-info {
-    position: relative;
+  position: relative;
 
-    z-index: 2;
+  z-index: 2;
 
-    min-width: 0;
+  min-width: 0;
 
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 
-    align-items: flex-start;
+  align-items: flex-start;
 }
-
 
 .progresso-mini {
-    margin-bottom: 2px;
+  margin-bottom: 2px;
 
-    color: var(--branco);
+  color: var(--branco);
 
-    font-family: var(--fonte-texto);
-    font-size: 0.58rem;
-    font-weight: 900;
+  font-family: var(--fonte-texto);
+  font-size: 0.58rem;
+  font-weight: 900;
 
-    letter-spacing: 0.04em;
+  letter-spacing: 0.04em;
 }
 
-
 .progresso-info strong {
-    color: var(--verde-limao);
+  color: var(--verde-limao);
 
-    font-family: var(--fonte-numero);
-    font-size: 1.38rem;
-    font-weight: 700;
+  font-family: var(--fonte-numero);
+  font-size: 1.38rem;
+  font-weight: 700;
 
-    line-height: 1.05;
+  line-height: 1.05;
 
-    text-shadow:
-        0 0 10px rgba(186, 255, 69, 0.12);
+  text-shadow: 0 0 10px rgba(186, 255, 69, 0.12);
 }
 
 html[data-tema="claro"] .progresso-info strong {
-    text-shadow: none;
+  text-shadow: none;
 }
 
-
 .progresso-descricao {
-    max-width: 120px;
+  max-width: 120px;
 
-    margin-top: 5px;
+  margin-top: 5px;
 
-    color:
-        rgba(255, 255, 255, 0.84);
+  color: rgba(255, 255, 255, 0.84);
 
-    font-family: var(--fonte-texto);
-    font-size: 0.64rem;
-    font-weight: 700;
+  font-family: var(--fonte-texto);
+  font-size: 0.64rem;
+  font-weight: 700;
 
-    line-height: 1.22;
+  line-height: 1.22;
 }
 
 html[data-tema="claro"] .progresso-descricao {
-    color: var(--branco-azulado);
+  color: var(--branco-azulado);
 }
-
 
 /* =========================================================
    SÍMBOLO DECORATIVO DO CARD
 ========================================================= */
 
 .progresso-canto {
-    position: absolute;
+  position: absolute;
 
-    right: 8px;
-    bottom: -13px;
+  right: 8px;
+  bottom: -13px;
 
-    z-index: 0;
+  z-index: 0;
 
-    color:
-        rgba(186, 255, 69, 0.07);
+  color: rgba(186, 255, 69, 0.07);
 
-    font-family: var(--fonte-numero);
-    font-size: 4.8rem;
-    font-weight: 700;
+  font-family: var(--fonte-numero);
+  font-size: 4.8rem;
+  font-weight: 700;
 
-    line-height: 1;
+  line-height: 1;
 
-    pointer-events: none;
+  pointer-events: none;
 
-    user-select: none;
+  user-select: none;
 }
 
 html[data-tema="claro"] .progresso-canto {
-    color: rgba(75, 158, 0, 0.09);
+  color: rgba(75, 158, 0, 0.09);
 }
-
 
 /* =========================================================
    CELULARES PEQUENOS
 ========================================================= */
 
 @media (max-width: 360px) {
+  #telaInicio {
+    min-height: 100vh;
+  }
 
-    #telaInicio {
-        min-height: 100vh;
-    }
+  .inicio-topo {
+    gap: 10px;
 
+    margin-bottom: 29px;
+  }
 
-    .inicio-topo {
-        gap: 10px;
+  .inicio-boas-vindas h1 {
+    font-size: 2rem;
+  }
 
-        margin-bottom: 29px;
-    }
+  .inicio-boas-vindas p {
+    margin-top: 10px;
 
+    font-size: 0.84rem;
+  }
 
-    .inicio-boas-vindas h1 {
-        font-size: 2rem;
-    }
+  .inicio-xp {
+    min-width: 103px;
+    min-height: 61px;
 
+    padding: 8px 10px;
 
-    .inicio-boas-vindas p {
-        margin-top: 10px;
+    border-radius: 18px;
 
-        font-size: 0.84rem;
-    }
+    gap: 7px;
+  }
 
+  .inicio-xp-icone {
+    width: 37px;
+    height: 37px;
 
-    .inicio-xp {
-        min-width: 103px;
-        min-height: 61px;
+    border-radius: 12px;
+  }
 
-        padding: 8px 10px;
+  .inicio-xp-icone svg {
+    width: 20px;
+    height: 20px;
+  }
 
-        border-radius: 18px;
+  .inicio-xp-info strong {
+    font-size: 1rem;
+  }
 
-        gap: 7px;
-    }
+  .inicio-secao-titulo h2 {
+    font-size: 1.35rem;
+  }
 
+  .mapa-principal-card {
+    padding: 14px 8px 11px;
 
-    .inicio-xp-icone {
-        width: 37px;
-        height: 37px;
+    border-radius: 24px;
+  }
 
-        border-radius: 12px;
-    }
+  .mapa-detalhe-superior {
+    gap: 7px;
+  }
 
+  .mapa-detalhe-centro {
+    font-size: 0.48rem;
+  }
 
-    .inicio-xp-icone svg {
-        width: 20px;
-        height: 20px;
-    }
+  .municipio-progresso {
+    min-width: 24px;
+    height: 17px;
 
+    padding: 0 3px;
 
-    .inicio-xp-info strong {
-        font-size: 1rem;
-    }
+    border-radius: 5px;
 
+    font-size: 0.42rem;
+  }
 
-    .inicio-secao-titulo h2 {
-        font-size: 1.35rem;
-    }
+  .progresso-grid {
+    gap: 10px;
+  }
 
+  .progresso-card {
+    min-height: 116px;
 
-    .mapa-principal-card {
-        padding:
-            14px
-            8px
-            11px;
+    padding: 12px 9px;
 
-        border-radius: 24px;
-    }
+    gap: 7px;
 
+    border-radius: 17px;
+  }
 
-    .mapa-detalhe-superior {
-        gap: 7px;
-    }
+  .progresso-icone {
+    width: 40px;
+    height: 40px;
 
+    border-radius: 12px;
+  }
 
-    .mapa-detalhe-centro {
-        font-size: 0.48rem;
-    }
+  .progresso-icone svg {
+    width: 22px;
+    height: 22px;
+  }
 
+  .progresso-mini {
+    font-size: 0.5rem;
+  }
 
-    .municipio-progresso {
-        min-width: 24px;
-        height: 17px;
+  .progresso-info strong {
+    font-size: 1.15rem;
+  }
 
-        padding: 0 3px;
-
-        border-radius: 5px;
-
-        font-size: 0.42rem;
-    }
-
-
-    .progresso-grid {
-        gap: 10px;
-    }
-
-
-    .progresso-card {
-        min-height: 116px;
-
-        padding:
-            12px
-            9px;
-
-        gap: 7px;
-
-        border-radius: 17px;
-    }
-
-
-    .progresso-icone {
-        width: 40px;
-        height: 40px;
-
-        border-radius: 12px;
-    }
-
-
-    .progresso-icone svg {
-        width: 22px;
-        height: 22px;
-    }
-
-
-    .progresso-mini {
-        font-size: 0.50rem;
-    }
-
-
-    .progresso-info strong {
-        font-size: 1.15rem;
-    }
-
-
-    .progresso-descricao {
-        font-size: 0.56rem;
-    }
-
+  .progresso-descricao {
+    font-size: 0.56rem;
+  }
 }
-
 
 /* =========================================================
    TABLETS
 ========================================================= */
 
 @media (min-width: 768px) {
+  body:has(#telaInicio.tela-ativa) {
+    background-position: center center;
+  }
 
-    body:has(#telaInicio.tela-ativa) {
-        background-position:
-            center center;
-    }
+  .inicio {
+    max-width: 1100px;
+  }
 
+  .inicio-topo {
+    margin-bottom: 40px;
+  }
 
-    .inicio {
-        max-width: 1100px;
-    }
+  .inicio-boas-vindas h1 {
+    font-size: 3.1rem;
+  }
 
+  .inicio-boas-vindas p {
+    font-size: 1rem;
+  }
 
-    .inicio-topo {
-        margin-bottom: 40px;
-    }
+  .inicio-xp {
+    min-width: 135px;
 
+    padding: 11px 16px;
+  }
 
-    .inicio-boas-vindas h1 {
-        font-size: 3.1rem;
-    }
+  .mapa-principal-card {
+    max-width: 900px;
 
+    margin-left: auto;
+    margin-right: auto;
 
-    .inicio-boas-vindas p {
-        font-size: 1rem;
-    }
+    padding: 19px 18px 17px;
+  }
 
+  .progresso-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
-    .inicio-xp {
-        min-width: 135px;
+    gap: 16px;
+  }
 
-        padding:
-            11px
-            16px;
-    }
+  .progresso-card {
+    min-height: 135px;
 
-
-    .mapa-principal-card {
-        max-width: 900px;
-
-        margin-left: auto;
-        margin-right: auto;
-
-        padding:
-            19px
-            18px
-            17px;
-    }
-
-
-    .progresso-grid {
-        grid-template-columns:
-            repeat(4, minmax(0, 1fr));
-
-        gap: 16px;
-    }
-
-
-    .progresso-card {
-        min-height: 135px;
-
-        padding:
-            16px
-            13px;
-    }
-
+    padding: 16px 13px;
+  }
 }
-
 
 /* =========================================================
    DESKTOP
 ========================================================= */
 
 @media (min-width: 1100px) {
+  .inicio {
+    max-width: 1180px;
+  }
 
-    .inicio {
-        max-width: 1180px;
-    }
+  .mapa-principal-card {
+    max-width: 930px;
+  }
 
+  .progresso-card {
+    min-height: 140px;
+  }
 
-    .mapa-principal-card {
-        max-width: 930px;
-    }
-
-
-    .progresso-card {
-        min-height: 140px;
-    }
-
-
-    .progresso-info strong {
-        font-size: 1.48rem;
-    }
-
+  .progresso-info strong {
+    font-size: 1.48rem;
+  }
 }
-
 
 /* =========================================================
    REDUÇÃO DE MOVIMENTO
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
-    .municipio-progresso {
-        transition: none !important;
-    }
-
+  .municipio-progresso {
+    transition: none !important;
+  }
 }
-
 
 /* =========================================================
    INÍCIO — QUADRADOS DOS HEROICONS
 ========================================================= */
 
 .progresso-icone {
+  /* remove a borda */
+  border: none;
 
-    /* remove a borda */
-    border: none;
+  /* novo fundo */
+  background: linear-gradient(
+    145deg,
+    rgba(111, 220, 67, 0.22),
+    rgba(30, 139, 134, 0.15)
+  );
 
-    /* novo fundo */
-    background:
-        linear-gradient(
-            145deg,
-            rgba(111, 220, 67, 0.22),
-            rgba(30, 139, 134, 0.15)
-        );
+  /* mantém o Heroicon escuro */
+  color: #031923;
 
-    /* mantém o Heroicon escuro */
-    color: #031923;
-
-    /* mesma sensação de profundidade do Perfil */
-    box-shadow:
-        0 5px 0 rgba(3, 25, 35, 0.55),
-        0 8px 14px rgba(0, 0, 0, 0.18),
-        inset 0 0 13px rgba(186, 255, 69, 0.04);
-
+  /* mesma sensação de profundidade do Perfil */
+  box-shadow:
+    0 5px 0 rgba(3, 25, 35, 0.55),
+    0 8px 14px rgba(0, 0, 0, 0.18),
+    inset 0 0 13px rgba(186, 255, 69, 0.04);
 }
-
 
 /* garante a cor dos Heroicons */
 
 .progresso-icone svg {
-
-    color: #031923;
-    stroke: #031923;
-
+  color: #031923;
+  stroke: #031923;
 }
 
 /* =========================================================
@@ -1413,40 +1196,35 @@ html[data-tema="claro"] .progresso-canto {
 ========================================================= */
 
 #telaInicio .progresso-card .progresso-icone {
+  border: none !important;
 
-    border: none !important;
+  /* fundo discreto */
+  background: linear-gradient(
+    145deg,
+    rgba(255, 216, 77, 0.14),
+    rgba(111, 220, 67, 0.09)
+  ) !important;
 
-    /* fundo discreto */
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255, 216, 77, 0.14),
-            rgba(111, 220, 67, 0.09)
-        ) !important;
+  color: #ffd84d !important;
 
-    color: #FFD84D !important;
-
-    /* profundidade */
-    box-shadow:
-        0 5px 0 rgba(3, 25, 35, 0.55),
-        0 8px 14px rgba(0, 0, 0, 0.18),
-        inset 0 0 12px rgba(255, 216, 77, 0.05) !important;
-
+  /* profundidade */
+  box-shadow:
+    0 5px 0 rgba(3, 25, 35, 0.55),
+    0 8px 14px rgba(0, 0, 0, 0.18),
+    inset 0 0 12px rgba(255, 216, 77, 0.05) !important;
 }
 
 html[data-tema="claro"] #telaInicio .progresso-card .progresso-icone {
-    background:
-        linear-gradient(
-            145deg,
-            rgba(7, 38, 51, 0.06),
-            rgba(0, 143, 163, 0.08)
-        ) !important;
+  background: linear-gradient(
+    145deg,
+    rgba(7, 38, 51, 0.06),
+    rgba(0, 143, 163, 0.08)
+  ) !important;
 
-    box-shadow:
-        0 4px 0 rgba(7, 38, 51, 0.12),
-        0 6px 12px rgba(7, 38, 51, 0.08) !important;
+  box-shadow:
+    0 4px 0 rgba(7, 38, 51, 0.12),
+    0 6px 12px rgba(7, 38, 51, 0.08) !important;
 }
-
 
 /* =========================================================
    CORES DOS ÍCONES — SEU PROGRESSO
@@ -1454,64 +1232,544 @@ html[data-tema="claro"] #telaInicio .progresso-card .progresso-icone {
 
 /* EXPLORAÇÃO — CIANO */
 .progresso-card:has(#estatisticaExploracao) .progresso-icone svg {
-    color: #00BFD8;
-    stroke: currentColor;
+  color: #00bfd8;
+  stroke: currentColor;
 }
 
-html[data-tema="claro"] .progresso-card:has(#estatisticaExploracao) .progresso-icone svg {
-    color: #008FA3;
+html[data-tema="claro"]
+  .progresso-card:has(#estatisticaExploracao)
+  .progresso-icone
+  svg {
+  color: #008fa3;
 }
-
 
 /* DESCOBERTAS — VERDE */
 .progresso-card:has(#estatisticaLocais) .progresso-icone svg {
-    color: #6FDC43;
-    stroke: currentColor;
+  color: #6fdc43;
+  stroke: currentColor;
 }
 
-html[data-tema="claro"] .progresso-card:has(#estatisticaLocais) .progresso-icone svg {
-    color: #3C991E;
+html[data-tema="claro"]
+  .progresso-card:has(#estatisticaLocais)
+  .progresso-icone
+  svg {
+  color: #3c991e;
 }
-
 
 /* MISSÕES — VERDE ESMERALDA */
 .progresso-card:has(#estatisticaMissoes) .progresso-icone svg {
-    color: #20D98B;
-    stroke: currentColor;
+  color: #20d98b;
+  stroke: currentColor;
 }
 
-html[data-tema="claro"] .progresso-card:has(#estatisticaMissoes) .progresso-icone svg {
-    color: #139A62;
+html[data-tema="claro"]
+  .progresso-card:has(#estatisticaMissoes)
+  .progresso-icone
+  svg {
+  color: #139a62;
 }
-
 
 /* PRÊMIOS — AMARELO */
 .progresso-card:has(#estatisticaRecompensas) .progresso-icone svg {
-    color: #FFD84D;
-    stroke: currentColor;
+  color: #ffd84d;
+  stroke: currentColor;
 }
 
-html[data-tema="claro"] .progresso-card:has(#estatisticaRecompensas) .progresso-icone svg {
-    color: #C99200;
+html[data-tema="claro"]
+  .progresso-card:has(#estatisticaRecompensas)
+  .progresso-icone
+  svg {
+  color: #c99200;
 }
-
 
 /* Teste rápido — Início: remove borda verde e mantém sombreado */
 .mapa-principal-card,
 .progresso-card {
-    border: none;
-    box-shadow:
-        0 8px 0 rgba(3, 25, 35, 0.72),
-        0 14px 22px rgba(0, 0, 0, 0.35);
+  border: none;
+  box-shadow:
+    0 8px 0 rgba(3, 25, 35, 0.72),
+    0 14px 22px rgba(0, 0, 0, 0.35);
 }
 
 html[data-tema="claro"] .mapa-principal-card,
 html[data-tema="claro"] .progresso-card {
-    box-shadow:
-        0 8px 0 rgba(7, 38, 51, 0.14),
-        0 14px 24px rgba(7, 38, 51, 0.10);
+  box-shadow:
+    0 8px 0 rgba(7, 38, 51, 0.14),
+    0 14px 24px rgba(7, 38, 51, 0.1);
 }
 
 .mapa-principal-card::before {
-    display: none;
+  display: none;
+}
+
+/* =========================================================
+   MAPA 3D SVG DENTRO DE .mapa-principal
+========================================================= */
+
+.mapa-principal {
+  position: relative;
+  width: 100%;
+  height: clamp(290px, 46dvh, 430px);
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(16, 68, 90, 0.55),
+    rgba(3, 25, 35, 0.88) 80%
+  );
+}
+
+.mapa-principal-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mapa-principal-svg:active {
+  cursor: grabbing;
+}
+
+.bv-muni-wall {
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+
+.bv-muni-top {
+  stroke: rgba(234, 255, 248, 0.55);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.bv-muni-top.sel {
+  stroke: #ffffff;
+  stroke-width: 2.2;
+  filter: brightness(1.12);
+}
+
+/* Mantém os seus botões .municipio-progresso como camada principal de acesso */
+.bv-muni-links,
+.bv-muni-tags {
+  display: none;
+}
+
+.municipio-progresso {
+  z-index: 5;
+}
+.mapa-principal-svg {
+  touch-action: none;
+}
+
+.bv-muni-links,
+.bv-muni-tags {
+  display: block;
+}
+
+.bv-muni-tag {
+  cursor: pointer;
+  font-family: "Nunito", sans-serif;
+}
+
+.bv-muni-tag rect {
+  fill: rgba(3, 40, 53, 0.94);
+  stroke: rgba(0, 191, 216, 0.65);
+  stroke-width: 1;
+}
+
+.bv-muni-tag.on rect {
+  fill: rgba(16, 68, 90, 0.96);
+  stroke: #a6ff3b;
+  stroke-width: 1.5;
+}
+
+.bv-muni-tag.sel rect {
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.bv-muni-tag text {
+  fill: #eaf6ff;
+  font-size: 8.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.bv-muni-tag text + text {
+  fill: #a6ff3b;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+/* Evita caixas duplicadas sobre o SVG mantendo os botões acessíveis no DOM */
+.mapa-principal > .municipio-progresso {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bv-muni-nome {
+  fill: #f2fbfd;
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: 8.5px;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: rgba(3, 25, 35, 0.9);
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.bv-muni-nome.on {
+  fill: #072633;
+  stroke: rgba(255, 255, 255, 0.72);
+  stroke-width: 1.8px;
+}
+
+.bv-muni-nome.sel {
+  fill: #ffffff;
+  stroke: #10445a;
+  stroke-width: 2.8px;
+}
+
+.bv-muni-tag rect {
+  fill: rgba(3, 40, 53, 0.95);
+  stroke: rgba(0, 191, 216, 0.7);
+  stroke-width: 1;
+}
+
+.bv-muni-tag.on rect {
+  fill: #a6ff3b;
+  stroke: #10445a;
+  stroke-width: 1.2;
+}
+
+.bv-muni-tag text {
+  fill: #a6ff3b;
+  font-family: "Nunito", sans-serif;
+  font-size: 7.5px;
+  font-weight: 900;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.bv-muni-tag.on text {
+  fill: #10445a;
+}
+
+.bv-muni-links {
+  opacity: 0.35;
+}
+
+.bv-muni-links line {
+  stroke: rgba(180, 194, 204, 0.38);
+}
+
+.bv-muni-links circle {
+  fill: rgba(180, 194, 204, 0.55);
+}
+
+/* Estado padrão: cinza (bloqueado) */
+.bv-muni-tag rect {
+  fill: rgba(46, 57, 66, 0.92);
+  stroke: rgba(155, 170, 180, 0.45);
+  stroke-width: 1;
+}
+
+.bv-muni-tag text {
+  fill: #c7d2d9;
+  font-family: "Nunito", sans-serif;
+  font-size: 6.4px;
+  font-weight: 800;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.bv-muni-nome.on {
+  fill: #a6ff3b;
+  stroke: rgba(3, 25, 35, 0.95);
+  stroke-width: 2.2px;
+}
+
+/* Somente Boa Vista colorida */
+.bv-muni-tag.on rect {
+  fill: linear-gradient(135deg, #a6ff3b, #6fdc43);
+  fill: #a6ff3b;
+  stroke: #10445a;
+  stroke-width: 1.5;
+}
+
+.bv-muni-tag.on text {
+  fill: #10445a;
+  font-weight: 900;
+}
+
+.bv-muni-tag.sel rect {
+  stroke: #ffffff;
+  stroke-width: 1.8;
+}
+
+/* Fundo tático discreto atrás do SVG 3D */
+.mapa-principal {
+  background:
+    radial-gradient(
+      circle at 50% 28%,
+      rgba(16, 68, 90, 0.65),
+      rgba(3, 25, 35, 0.96) 76%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(166, 255, 59, 0.03) 0px,
+      rgba(166, 255, 59, 0.03) 1px,
+      transparent 1px,
+      transparent 26px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(166, 255, 59, 0.03) 0px,
+      rgba(166, 255, 59, 0.03) 1px,
+      transparent 1px,
+      transparent 26px
+    );
+}
+
+/* Paredes 3D com cara de peça de tabuleiro */
+.bv-muni-wall {
+  stroke: rgba(3, 25, 35, 0.65);
+  stroke-width: 0.65;
+  stroke-linejoin: round;
+}
+
+/* Faces superiores */
+.bv-muni-top {
+  stroke: rgba(210, 238, 245, 0.34);
+  stroke-width: 1.05;
+  stroke-linejoin: round;
+  transition:
+    filter 0.2s ease,
+    stroke-width 0.2s ease;
+}
+
+.bv-muni-top.sel {
+  stroke: #ffffff;
+  stroke-width: 2.2;
+  filter: drop-shadow(0 0 8px rgba(166, 255, 59, 0.45));
+}
+
+/* Nomes no estilo HUD do jogo */
+.bv-muni-nome {
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: 8.6px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  fill: #dcebf0;
+  stroke: #031923;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+
+.bv-muni-nome.on {
+  fill: #f5ffe6;
+  stroke: #10445a;
+  stroke-width: 3.2px;
+  filter: drop-shadow(0 1px 4px rgba(111, 220, 67, 0.45));
+}
+
+.bv-muni-nome.sel {
+  fill: #ffffff;
+  stroke: #031923;
+  stroke-width: 3.5px;
+}
+
+/* Fundo tático discreto atrás do SVG 3D */
+.mapa-principal {
+  background:
+    radial-gradient(
+      circle at 50% 28%,
+      rgba(16, 68, 90, 0.65),
+      rgba(3, 25, 35, 0.96) 76%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(166, 255, 59, 0.03) 0px,
+      rgba(166, 255, 59, 0.03) 1px,
+      transparent 1px,
+      transparent 26px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(166, 255, 59, 0.03) 0px,
+      rgba(166, 255, 59, 0.03) 1px,
+      transparent 1px,
+      transparent 26px
+    );
+}
+
+/* Paredes 3D com cara de peça de tabuleiro */
+.bv-muni-wall {
+  stroke: rgba(3, 25, 35, 0.65);
+  stroke-width: 0.65;
+  stroke-linejoin: round;
+}
+
+/* Faces superiores */
+.bv-muni-top {
+  stroke: rgba(210, 238, 245, 0.34);
+  stroke-width: 1.05;
+  stroke-linejoin: round;
+  transition:
+    filter 0.2s ease,
+    stroke-width 0.2s ease;
+}
+
+.bv-muni-top.sel {
+  stroke: #ffffff;
+  stroke-width: 2.2;
+  filter: drop-shadow(0 0 8px rgba(166, 255, 59, 0.45));
+}
+
+/* Nomes no estilo HUD do jogo */
+.bv-muni-nome {
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  font-size: 8.6px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  fill: #dcebf0;
+  stroke: #031923;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+
+.bv-muni-nome.on {
+  fill: #f5ffe6;
+  stroke: #10445a;
+  stroke-width: 3.2px;
+  filter: drop-shadow(0 1px 4px rgba(111, 220, 67, 0.45));
+}
+
+.bv-muni-nome.sel {
+  fill: #ffffff;
+  stroke: #031923;
+  stroke-width: 3.5px;
+}
+
+/* =========================================================
+   BORDA EM GRADIENTE VERDE — MAPA, PROGRESSO E CAIXINHAS
+========================================================= */
+
+.mapa-principal-card,
+.progresso-card {
+  position: relative;
+  border: 2.5px solid transparent !important;
+  background-clip: padding-box, border-box !important;
+  background-origin: padding-box, border-box !important;
+  box-shadow:
+    0 6px 0 rgba(111, 220, 67, 0.34),
+    0 12px 24px rgba(0, 0, 0, 0.36) !important;
+}
+
+.mapa-principal-card {
+  background-image:
+    linear-gradient(145deg, rgba(7, 75, 91, 0.97), rgba(3, 40, 53, 0.99)),
+    linear-gradient(135deg, #a6ff3b, #6fdc43, #1e8b86) !important;
+}
+
+.progresso-card {
+  background-image:
+    linear-gradient(145deg, rgba(7, 75, 91, 0.97), rgba(3, 45, 58, 0.99)),
+    linear-gradient(135deg, #a6ff3b, #6fdc43, #20d98b) !important;
+}
+
+html[data-tema="claro"] .mapa-principal-card {
+  background-image:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.98),
+      rgba(232, 244, 248, 0.99)
+    ),
+    linear-gradient(135deg, #a6ff3b, #6fdc43, #157570) !important;
+}
+
+html[data-tema="claro"] .progresso-card {
+  background-image:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.98),
+      rgba(235, 246, 249, 0.99)
+    ),
+    linear-gradient(135deg, #a6ff3b, #6fdc43, #139a62) !important;
+}
+
+/* Caixinhas do mapa 3D com borda em gradiente verde (via SVG <defs>) */
+.bv-muni-tag rect {
+  fill: rgba(3, 40, 53, 0.95);
+  stroke: url(#bvBordaVerdeGrad);
+  stroke-width: 1.5;
+}
+
+.bv-muni-tag.on rect {
+  fill: #a6ff3b;
+  stroke: url(#bvBordaVerdeGrad);
+  stroke-width: 1.8;
+}
+
+.bv-muni-tag.sel rect {
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+/* =========================================================
+   AJUSTE PONTUAL — SOMBRA NO MODO CLARO
+========================================================= */
+
+html[data-tema="claro"] .mapa-principal-card,
+html[data-tema="claro"] .progresso-card,
+html[data-tema="claro"] .inicio-xp {
+  box-shadow: 0 10px 24px rgba(16, 68, 90, 0.12) !important;
+}
+
+/* =========================================================
+   SOMBRA 3D — MODO CLARO (EQUIVALENTE AO ESCURO)
+========================================================= */
+
+html[data-tema="claro"] #telaInicio .mapa-principal-card {
+  box-shadow:
+    0 6px 0 rgba(75, 158, 0, 0.34),
+    0 11px 0 rgba(16, 68, 90, 0.16),
+    0 20px 30px rgba(7, 38, 51, 0.14) !important;
+}
+
+html[data-tema="claro"] #telaInicio .progresso-card {
+  box-shadow:
+    0 5px 0 rgba(75, 158, 0, 0.28),
+    0 9px 0 rgba(16, 68, 90, 0.14),
+    0 15px 22px rgba(7, 38, 51, 0.12) !important;
+}
+
+html[data-tema="claro"] #telaInicio .inicio-xp {
+  box-shadow:
+    0 5px 0 rgba(75, 158, 0, 0.28),
+    0 9px 0 rgba(16, 68, 90, 0.12),
+    0 12px 22px rgba(7, 38, 51, 0.12) !important;
+}
+
+/* =========================================================
+   MODO CLARO — TÍTULOS DO INÍCIO EM AZUL ESCURO (#10445a)
+========================================================= */
+
+html[data-tema="claro"] #telaInicio .inicio-secao-titulo h2,
+html[data-tema="claro"] #telaInicio .inicio-boas-vindas h1 {
+  color: #10445a !important;
+  text-shadow: none !important;
 }

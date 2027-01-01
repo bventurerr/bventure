@@ -1,221 +1,140 @@
-import {
-    auth,
-    db
-} from "./firebase.js";
+import { auth, db } from "./firebase.js";
 
 import {
-    doc,
-    getDoc
+  doc,
+  getDoc,
 } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
 
-import {
-    onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 
+import { criarMapaRoraima3D } from "./inicio-mapa-3d.js";
 
 /* =========================================================
    BVENTURE
    INÍCIO
 ========================================================= */
 
-"use strict";
-
+("use strict");
 
 /* =========================================================
    ELEMENTOS
 ========================================================= */
 
-const nomeJogador =
-    document.getElementById(
-        "nomeJogador"
-    );
+const nomeJogador = document.getElementById("nomeJogador");
 
+const porcentagemExploracao = document.getElementById("porcentagemExploracao");
 
-const porcentagemExploracao =
-    document.getElementById(
-        "porcentagemExploracao"
-    );
+const estatisticaExploracao = document.getElementById("estatisticaExploracao");
 
+const estatisticaLocais = document.getElementById("estatisticaLocais");
 
-const estatisticaExploracao =
-    document.getElementById(
-        "estatisticaExploracao"
-    );
+const estatisticaMissoes = document.getElementById("estatisticaMissoes");
 
+const estatisticaRecompensas = document.getElementById(
+  "estatisticaRecompensas",
+);
 
-const estatisticaLocais =
-    document.getElementById(
-        "estatisticaLocais"
-    );
-
-
-const estatisticaMissoes =
-    document.getElementById(
-        "estatisticaMissoes"
-    );
-
-
-const estatisticaRecompensas =
-    document.getElementById(
-        "estatisticaRecompensas"
-    );
-
+const svgMapa3D = document.getElementById("roraimaMapa3D");
 
 /* =========================================================
    MUNICÍPIOS
 ========================================================= */
 
-const botoesMunicipios =
-    document.querySelectorAll(
-        ".municipio-progresso"
-    );
-
+const botoesMunicipios = document.querySelectorAll(".municipio-progresso");
 
 const TOTAL_MUNICIPIOS_RORAIMA = 15;
-
 
 /* =========================================================
    DADOS PADRÃO
 ========================================================= */
 
 const jogadorPadrao = {
+  nome: "Explorador",
 
-    nome:
-        "Explorador",
+  nick: "",
 
-    nick:
-        "",
+  idade: null,
 
-    idade:
-        null,
+  sexo: "",
 
-    sexo:
-        "",
+  avatar: null,
 
-    avatar:
-        null,
+  locaisDesbloqueados: 0,
 
-    locaisDesbloqueados:
-        0,
+  missoesExtrasConcluidas: 0,
 
-    missoesExtrasConcluidas:
-        0,
+  recompensasObtidas: 0,
 
-    recompensasObtidas:
-        0,
+  exploracaoRoraima: 0,
 
-    exploracaoRoraima:
-        0,
+  progressoMunicipios: {
+    amajari: 0,
 
-    progressoMunicipios: {
+    "alto-alegre": 0,
 
-        "amajari": 0,
+    pacaraima: 0,
 
-        "alto-alegre": 0,
+    uiramuta: 0,
 
-        "pacaraima": 0,
+    "boa-vista": 0,
 
-        "uiramuta": 0,
+    canta: 0,
 
-        "boa-vista": 0,
+    bonfim: 0,
 
-        "canta": 0,
+    mucajai: 0,
 
-        "bonfim": 0,
+    iracema: 0,
 
-        "mucajai": 0,
+    caracarai: 0,
 
-        "iracema": 0,
+    caroebe: 0,
 
-        "caracarai": 0,
+    "sao-joao-da-baliza": 0,
 
-        "caroebe": 0,
+    "sao-luiz": 0,
 
-        "sao-joao-da-baliza": 0,
+    rorainopolis: 0,
 
-        "sao-luiz": 0,
-
-        "rorainopolis": 0,
-
-        "normandia": 0
-
-    }
-
+    normandia: 0,
+  },
 };
-
 
 /* =========================================================
    CARREGAR JOGADOR
 ========================================================= */
 
 function carregarJogador() {
+  const jogadorSalvo = localStorage.getItem("bventureJogador");
 
-    const jogadorSalvo =
-        localStorage.getItem(
-            "bventureJogador"
-        );
+  if (!jogadorSalvo) {
+    return {
+      ...jogadorPadrao,
+    };
+  }
 
+  try {
+    const dados = JSON.parse(jogadorSalvo);
 
-    if (
-        !jogadorSalvo
-    ) {
+    return {
+      ...jogadorPadrao,
 
-        return {
-            ...jogadorPadrao
-        };
+      ...dados,
 
-    }
+      progressoMunicipios: {
+        ...jogadorPadrao.progressoMunicipios,
 
+        ...(dados.progressoMunicipios || {}),
+      },
+    };
+  } catch (erro) {
+    console.error("BVenture: não foi possível carregar o jogador.", erro);
 
-    try {
-
-        const dados =
-            JSON.parse(
-                jogadorSalvo
-            );
-
-
-        return {
-
-            ...jogadorPadrao,
-
-            ...dados,
-
-            progressoMunicipios: {
-
-                ...jogadorPadrao
-                    .progressoMunicipios,
-
-                ...(
-                    dados
-                        .progressoMunicipios ||
-                    {}
-                )
-
-            }
-
-        };
-
-    }
-
-    catch (
-        erro
-    ) {
-
-        console.error(
-            "BVenture: não foi possível carregar o jogador.",
-            erro
-        );
-
-
-        return {
-            ...jogadorPadrao
-        };
-
-    }
-
+    return {
+      ...jogadorPadrao,
+    };
+  }
 }
-
 
 /* =========================================================
    PROGRESSO DA CONTA
@@ -225,697 +144,341 @@ let locaisDesbloqueadosFirebase = [];
 
 let missoesExtrasConcluidasFirebase = [];
 
+let mapaRoraima3D = null;
 
 /* =========================================================
    OBTER LOCAIS DE BOA VISTA
 ========================================================= */
 
 function obterLocaisBoaVista() {
-
-    return locaisDesbloqueadosFirebase;
-
+  return locaisDesbloqueadosFirebase;
 }
-
 
 /* =========================================================
    OBTER MISSÕES EXTRAS CONCLUÍDAS
 ========================================================= */
 
 function obterMissoesExtrasConcluidas() {
-
-    return missoesExtrasConcluidasFirebase;
-
+  return missoesExtrasConcluidasFirebase;
 }
-
 
 /* =========================================================
    FIREBASE — CARREGAR PROGRESSO
 ========================================================= */
 
 async function carregarLocaisBoaVistaFirebase() {
+  return new Promise((resolve) => {
+    const pararObservacao = onAuthStateChanged(auth, async (usuario) => {
+      pararObservacao();
 
-    return new Promise(
-        (resolve) => {
+      /* =========================================
+         NENHUM USUÁRIO LOGADO
+      ========================================= */
 
-            const pararObservacao =
-                onAuthStateChanged(
-                    auth,
-                    async (usuario) => {
+      if (!usuario) {
+        locaisDesbloqueadosFirebase = [];
 
-                        pararObservacao();
+        missoesExtrasConcluidasFirebase = [];
 
+        resolve();
 
-                        /* =========================================
-                           NENHUM USUÁRIO LOGADO
-                        ========================================= */
+        return;
+      }
 
-                        if (!usuario) {
+      /* =========================================
+         CARREGAR PROGRESSO DO FIRESTORE
+      ========================================= */
 
-                            locaisDesbloqueadosFirebase =
-                                [];
+      try {
+        const referenciaUsuario = doc(db, "usuarios", usuario.uid);
 
-                            missoesExtrasConcluidasFirebase =
-                                [];
+        const documentoUsuario = await getDoc(referenciaUsuario);
 
-                            resolve();
+        if (!documentoUsuario.exists()) {
+          locaisDesbloqueadosFirebase = [];
 
-                            return;
+          missoesExtrasConcluidasFirebase = [];
 
-                        }
+          resolve();
 
-
-                        /* =========================================
-                           CARREGAR PROGRESSO DO FIRESTORE
-                        ========================================= */
-
-                        try {
-
-                            const referenciaUsuario =
-                                doc(
-                                    db,
-                                    "usuarios",
-                                    usuario.uid
-                                );
-
-
-                            const documentoUsuario =
-                                await getDoc(
-                                    referenciaUsuario
-                                );
-
-
-                            if (!documentoUsuario.exists()) {
-
-                                locaisDesbloqueadosFirebase =
-                                    [];
-
-                                missoesExtrasConcluidasFirebase =
-                                    [];
-
-                                resolve();
-
-                                return;
-
-                            }
-
-
-                            const dados =
-                                documentoUsuario.data();
-
-
-                            /* =====================================
-                               LOCAIS DESBLOQUEADOS
-                            ===================================== */
-
-                            locaisDesbloqueadosFirebase =
-                                Array.isArray(
-                                    dados.locaisDesbloqueados
-                                )
-                                    ? [
-                                        ...new Set(
-                                            dados.locaisDesbloqueados
-                                        )
-                                    ]
-                                    : [];
-
-
-                            /* =====================================
-                               MISSÕES EXTRAS CONCLUÍDAS
-                            ===================================== */
-
-                            missoesExtrasConcluidasFirebase =
-                                Array.isArray(
-                                    dados.missoesExtrasConcluidas
-                                )
-                                    ? [
-                                        ...new Set(
-                                            dados.missoesExtrasConcluidas
-                                        )
-                                    ]
-                                    : [];
-
-
-                            console.log(
-                                "Locais de Boa Vista carregados:",
-                                locaisDesbloqueadosFirebase
-                            );
-
-
-                            console.log(
-                                "Missões extras concluídas carregadas:",
-                                missoesExtrasConcluidasFirebase
-                            );
-
-                        }
-
-                        catch (erro) {
-
-                            console.error(
-                                "BVenture: não foi possível carregar o progresso da conta.",
-                                erro
-                            );
-
-
-                            locaisDesbloqueadosFirebase =
-                                [];
-
-                            missoesExtrasConcluidasFirebase =
-                                [];
-
-                        }
-
-
-                        resolve();
-
-                    }
-                );
-
+          return;
         }
-    );
 
+        const dados = documentoUsuario.data();
+
+        /* =====================================
+           LOCAIS DESBLOQUEADOS
+        ===================================== */
+
+        locaisDesbloqueadosFirebase = Array.isArray(dados.locaisDesbloqueados)
+          ? [...new Set(dados.locaisDesbloqueados)]
+          : [];
+
+        /* =====================================
+           MISSÕES EXTRAS CONCLUÍDAS
+        ===================================== */
+
+        missoesExtrasConcluidasFirebase = Array.isArray(
+          dados.missoesExtrasConcluidas,
+        )
+          ? [...new Set(dados.missoesExtrasConcluidas)]
+          : [];
+
+        console.log(
+          "Locais de Boa Vista carregados:",
+          locaisDesbloqueadosFirebase,
+        );
+
+        console.log(
+          "Missões extras concluídas carregadas:",
+          missoesExtrasConcluidasFirebase,
+        );
+      } catch (erro) {
+        console.error(
+          "BVenture: não foi possível carregar o progresso da conta.",
+          erro,
+        );
+
+        locaisDesbloqueadosFirebase = [];
+
+        missoesExtrasConcluidasFirebase = [];
+      }
+
+      resolve();
+    });
+  });
 }
-
 
 /* =========================================================
    TOTAL DE LOCAIS DE BOA VISTA
 ========================================================= */
 
 function obterTotalLocaisBoaVista() {
+  if (
+    typeof pontosTuristicos !== "undefined" &&
+    Array.isArray(pontosTuristicos)
+  ) {
+    return pontosTuristicos.length;
+  }
 
-    /*
-       Se locais.js estiver carregado,
-       usamos automaticamente a quantidade real.
-    */
-
-    if (
-        typeof pontosTuristicos !==
-            "undefined" &&
-        Array.isArray(
-            pontosTuristicos
-        )
-    ) {
-
-        return pontosTuristicos.length;
-
-    }
-
-
-    /*
-       Fallback atual.
-    */
-
-    return 22;
-
+  return 22;
 }
-
 
 /* =========================================================
    NICK DO JOGADOR
 ========================================================= */
 
-function obterNickJogador(
-    nick
-) {
+function obterNickJogador(nick) {
+  if (typeof nick !== "string" || !nick.trim()) {
+    return "Explorador";
+  }
 
-    if (
-        typeof nick !== "string" ||
-        !nick.trim()
-    ) {
-
-        return "Explorador";
-
-    }
-
-
-    return nick.trim();
-
+  return nick.trim();
 }
-
 
 /* =========================================================
    LIMITAR PORCENTAGEM
 ========================================================= */
 
-function limitarPorcentagem(
-    valor
-) {
+function limitarPorcentagem(valor) {
+  const numero = Number(valor) || 0;
 
-    const numero =
-        Number(
-            valor
-        ) || 0;
-
-
-    return Math.min(
-        100,
-        Math.max(
-            0,
-            Math.round(
-                numero
-            )
-        )
-    );
-
+  return Math.min(100, Math.max(0, Math.round(numero)));
 }
-
 
 /* =========================================================
    PROGRESSO DE BOA VISTA
 ========================================================= */
 
 function calcularProgressoBoaVista() {
+  const locais = obterLocaisBoaVista();
 
-    const locais =
-        obterLocaisBoaVista();
+  const total = obterTotalLocaisBoaVista();
 
+  if (total <= 0) {
+    return 0;
+  }
 
-    const total =
-        obterTotalLocaisBoaVista();
+  const quantidade = Math.min(locais.length, total);
 
-
-    if (
-        total <= 0
-    ) {
-
-        return 0;
-
-    }
-
-
-    const quantidade =
-        Math.min(
-            locais.length,
-            total
-        );
-
-
-    return limitarPorcentagem(
-        (
-            quantidade /
-            total
-        ) * 100
-    );
-
+  return limitarPorcentagem((quantidade / total) * 100);
 }
-
 
 /* =========================================================
    EXPLORAÇÃO TOTAL DE RORAIMA
-
-   Cada município representa uma parte do progresso geral.
-
-   Neste momento apenas Boa Vista possui exploração ativa.
 ========================================================= */
 
-function calcularExploracaoRoraima(
-    jogador
-) {
+function calcularExploracaoRoraima(jogador) {
+  let somaProgressos = 0;
 
-    let somaProgressos =
-        0;
+  const progressos = {
+    ...jogador.progressoMunicipios,
 
+    "boa-vista": calcularProgressoBoaVista(),
+  };
 
-    const progressos = {
+  Object.values(progressos).forEach((progresso) => {
+    somaProgressos += limitarPorcentagem(progresso);
+  });
 
-        ...jogador
-            .progressoMunicipios,
-
-        "boa-vista":
-            calcularProgressoBoaVista()
-
-    };
-
-
-    Object.values(
-        progressos
-    )
-        .forEach(
-            (
-                progresso
-            ) => {
-
-                somaProgressos +=
-                    limitarPorcentagem(
-                        progresso
-                    );
-
-            }
-        );
-
-
-    return limitarPorcentagem(
-        somaProgressos /
-        TOTAL_MUNICIPIOS_RORAIMA
-    );
-
+  return limitarPorcentagem(somaProgressos / TOTAL_MUNICIPIOS_RORAIMA);
 }
-
 
 /* =========================================================
    ATUALIZAR DADOS DO TOPO
 ========================================================= */
 
-function atualizarCabecalho(
-    jogador
-) {
-
-    if (
-        nomeJogador
-    ) {
-
-        /*
-           O nome exibido na tela inicial
-           é o NICK escolhido pelo jogador.
-        */
-
-        nomeJogador.textContent =
-            obterNickJogador(
-                jogador.nick
-            );
-
-    }
-
+function atualizarCabecalho(jogador) {
+  if (nomeJogador) {
+    nomeJogador.textContent = obterNickJogador(jogador.nick);
+  }
 }
-
 
 /* =========================================================
    ATUALIZAR ESTATÍSTICAS
 ========================================================= */
 
-function atualizarEstatisticas(
-    jogador
-) {
+function atualizarEstatisticas(jogador) {
+  const locaisBoaVista = obterLocaisBoaVista();
 
-    const locaisBoaVista =
-        obterLocaisBoaVista();
+  const quantidadeLocais = locaisBoaVista.length;
 
+  const missoesExtras = obterMissoesExtrasConcluidas();
 
-    const quantidadeLocais =
-        locaisBoaVista.length;
+  const quantidadeMissoesExtras = missoesExtras.length;
 
+  const exploracao = calcularExploracaoRoraima(jogador);
 
-    const missoesExtras =
-        obterMissoesExtrasConcluidas();
+  if (porcentagemExploracao) {
+    porcentagemExploracao.textContent = `${exploracao}%`;
+  }
 
+  if (estatisticaExploracao) {
+    estatisticaExploracao.textContent = `${exploracao}%`;
+  }
 
-    const quantidadeMissoesExtras =
-        missoesExtras.length;
+  if (estatisticaLocais) {
+    estatisticaLocais.textContent = quantidadeLocais;
+  }
 
+  if (estatisticaMissoes) {
+    estatisticaMissoes.textContent = quantidadeMissoesExtras;
+  }
 
-    const exploracao =
-        calcularExploracaoRoraima(
-            jogador
-        );
-
-
-    /* =====================================================
-       EXPLORAÇÃO DE RORAIMA
-    ===================================================== */
-
-    if (
-        porcentagemExploracao
-    ) {
-
-        porcentagemExploracao
-            .textContent =
-            `${exploracao}%`;
-
-    }
-
-
-    if (
-        estatisticaExploracao
-    ) {
-
-        estatisticaExploracao
-            .textContent =
-            `${exploracao}%`;
-
-    }
-
-
-    /* =====================================================
-       LOCAIS DESBLOQUEADOS
-    ===================================================== */
-
-    if (
-        estatisticaLocais
-    ) {
-
-        estatisticaLocais
-            .textContent =
-            quantidadeLocais;
-
-    }
-
-
-    /* =====================================================
-       MISSÕES EXTRAS
-    ===================================================== */
-
-    if (
-        estatisticaMissoes
-    ) {
-
-        estatisticaMissoes
-            .textContent =
-            quantidadeMissoesExtras;
-
-    }
-
-
-    /* =====================================================
-       RECOMPENSAS
-    ===================================================== */
-
-    if (
-        estatisticaRecompensas
-    ) {
-
-        estatisticaRecompensas
-            .textContent =
-            Number(
-                jogador
-                    .recompensasObtidas
-            ) || 0;
-
-    }
-
+  if (estatisticaRecompensas) {
+    estatisticaRecompensas.textContent =
+      Number(jogador.recompensasObtidas) || 0;
+  }
 }
-
 
 /* =========================================================
    ATUALIZAR MUNICÍPIOS
 ========================================================= */
 
-function atualizarMunicipios(
-    jogador
-) {
+function atualizarMunicipios(jogador) {
+  const progressoBoaVista = calcularProgressoBoaVista();
 
-    const progressoBoaVista =
-        calcularProgressoBoaVista();
+  const mapaProgressos = {
+    ...jogador.progressoMunicipios,
+    "boa-vista": progressoBoaVista,
+  };
 
+  botoesMunicipios.forEach((botao) => {
+    const municipio = botao.dataset.municipio;
 
-    botoesMunicipios.forEach(
-        (
-            botao
-        ) => {
+    const progresso =
+      municipio === "boa-vista"
+        ? progressoBoaVista
+        : limitarPorcentagem(jogador.progressoMunicipios[municipio]);
 
-            const municipio =
-                botao.dataset
-                    .municipio;
+    const texto = botao.querySelector("span");
 
+    if (texto) {
+      texto.textContent = `${progresso}%`;
+    }
 
-            let progresso;
+    botao.setAttribute("aria-label", `${municipio} - ${progresso}% explorado`);
+  });
 
-
-            /*
-               Boa Vista usa os dados reais
-               dos locais desbloqueados.
-            */
-
-            if (
-                municipio ===
-                "boa-vista"
-            ) {
-
-                progresso =
-                    progressoBoaVista;
-
-            }
-
-            else {
-
-                progresso =
-                    limitarPorcentagem(
-                        jogador
-                            .progressoMunicipios[
-                                municipio
-                            ]
-                    );
-
-            }
-
-
-            const texto =
-                botao.querySelector(
-                    "span"
-                );
-
-
-            if (
-                texto
-            ) {
-
-                texto.textContent =
-                    `${progresso}%`;
-
-            }
-
-
-            botao.setAttribute(
-                "aria-label",
-                `${municipio} - ${progresso}% explorado`
-            );
-
-        }
-    );
-
+  mapaRoraima3D?.atualizar(mapaProgressos);
 }
-
 
 /* =========================================================
    ABRIR MAPA COM LOADING
 ========================================================= */
 
 function abrirMapaComLoading() {
+  if (typeof mostrarLoading === "function") {
+    mostrarLoading();
+  }
 
-    if (
-        typeof mostrarLoading ===
-        "function"
-    ) {
-
-        mostrarLoading();
-
-    }
-
-
-    setTimeout(
-        () => {
-
-            window.location.href =
-                "mapa.html";
-
-        },
-        500
-    );
-
+  setTimeout(() => {
+    window.location.href = "mapa.html";
+  }, 500);
 }
 
+/* =========================================================
+   INICIALIZAR MAPA 3D SVG
+========================================================= */
+
+function inicializarMapa3D() {
+  if (!svgMapa3D || mapaRoraima3D) {
+    return;
+  }
+
+  mapaRoraima3D = criarMapaRoraima3D({
+    svg: svgMapa3D,
+    onMunicipioClick: (slug) => {
+      const botao = document.querySelector(
+        `.municipio-progresso[data-municipio="${slug}"]`,
+      );
+
+      botao?.click();
+    },
+  });
+}
 
 /* =========================================================
    CLIQUE NOS MUNICÍPIOS
 ========================================================= */
 
 function configurarMunicipios() {
+  botoesMunicipios.forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const municipio = botao.dataset.municipio;
 
-    botoesMunicipios.forEach(
-        (
-            botao
-        ) => {
+      if (botao.classList.contains("bloqueado")) {
+        console.log(`${municipio} ainda está bloqueado.`);
 
-            botao.addEventListener(
-                "click",
-                () => {
+        return;
+      }
 
-                    const municipio =
-                        botao.dataset
-                            .municipio;
-
-
-                    /* =====================================
-                       MUNICÍPIO BLOQUEADO
-                    ===================================== */
-
-                    if (
-                        botao.classList
-                            .contains(
-                                "bloqueado"
-                            )
-                    ) {
-
-                        console.log(
-                            `${municipio} ainda está bloqueado.`
-                        );
-
-
-                        return;
-
-                    }
-
-
-                    /* =====================================
-                       BOA VISTA
-                    ===================================== */
-
-                    if (
-                        municipio ===
-                        "boa-vista"
-                    ) {
-
-                        abrirMapaComLoading();
-
-                    }
-
-                }
-            );
-
-        }
-    );
-
+      if (municipio === "boa-vista") {
+        abrirMapaComLoading();
+      }
+    });
+  });
 }
-
 
 /* =========================================================
    INICIAR PÁGINA
 ========================================================= */
 
 async function iniciarInicio() {
+  const jogador = carregarJogador();
 
-    const jogador =
-        carregarJogador();
+  await carregarLocaisBoaVistaFirebase();
 
+  inicializarMapa3D();
 
-    /* =====================================================
-       AGUARDAR PROGRESSO DA CONTA
-    ===================================================== */
+  atualizarCabecalho(jogador);
 
-    await carregarLocaisBoaVistaFirebase();
+  atualizarEstatisticas(jogador);
 
+  atualizarMunicipios(jogador);
 
-    /* =====================================================
-       ATUALIZAR INTERFACE
-    ===================================================== */
-
-    atualizarCabecalho(
-        jogador
-    );
-
-
-    atualizarEstatisticas(
-        jogador
-    );
-
-
-    atualizarMunicipios(
-        jogador
-    );
-
-
-    configurarMunicipios();
-
+  configurarMunicipios();
 }
-
 
 /* =========================================================
    INICIAR
